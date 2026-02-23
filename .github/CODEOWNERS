@@ -1,0 +1,35 @@
+# ==========================================================
+# CODEOWNERS - Auto-requests reviewers based on files changed
+# ==========================================================
+
+# Global owner (Lauren reviews everything going to dev/master)
+* @laurenmorgenthaler
+
+# ── Design System (Lauren only) ──
+/app/globals.css @laurenmorgenthaler
+/app/layout.tsx @laurenmorgenthaler
+
+# ── Shared Components (all Git Coordinators must approve) ──
+# Update these @usernames once Git Coordinators are assigned
+/components/shared/ @laurenmorgenthaler
+
+# ── Help Team ──
+# Update @help-git-coordinator with actual username
+/app/help/ @laurenmorgenthaler
+/components/help/ @laurenmorgenthaler
+
+# ── Support Team ──
+# Update @support-git-coordinator with actual username
+/app/support/ @laurenmorgenthaler
+/components/support/ @laurenmorgenthaler
+
+# ── Learn Team ──
+# Update @learn-git-coordinator with actual username
+/app/learn/ @laurenmorgenthaler
+/components/learn/ @laurenmorgenthaler
+
+# ── Critical Files (Lauren only) ──
+/package.json @laurenmorgenthaler
+/package-lock.json @laurenmorgenthaler
+/.gitignore @laurenmorgenthaler
+/.github/ @laurenmorgenthaler

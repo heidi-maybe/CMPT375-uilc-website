@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Utah Independent Living Center Website
 
-## Getting Started
+A modern, accessible website for the Utah Independent Living Center (UILC), built by Westminster University CMPT 375 students.
 
-First, run the development server:
+**Tech Stack:** Next.js, React, TypeScript, Tailwind CSS v4
+
+## Quick Start
 
 ```bash
+git clone https://github.com/wu-cmpt375-2026spring/uilc-website.git
+cd uilc-website
+nvm use 20
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Team Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Team | Routes | Components |
+|------|--------|------------|
+| **Help** | `/help/*` | `components/help/` |
+| **Support** | `/support/*` | `components/support/` |
+| **Learn** | `/learn/*` | `components/learn/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentation
 
-## Learn More
+| Doc | What's Inside |
+|-----|---------------|
+| [Getting Started](./docs/GETTING_STARTED.md) | Prerequisites, setup, VS Code extensions, troubleshooting |
+| [Project Architecture](./docs/PROJECT_ARCHITECTURE.md) | How the codebase works — folders, routing, Tailwind, React components |
+| [Component Guide](./docs/COMPONENT_GUIDE.md) | Component assignments with full specs and examples |
+| [Git Standards](./docs/GIT_STANDARDS.md) | Branch strategy, commit format, PR workflow |
+| [GitHub Enforcement](./docs/GITHUB_ENFORCEMENT.md) | Honor code, labels, review process (Lauren only) |
 
-To learn more about Next.js, take a look at the following resources:
+## Available Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Important Rules
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Never push directly** to `main`, `dev`, or team branches
+2. **Always create feature branches** from your team branch
+3. **Use design tokens** from `globals.css` — no hardcoded colors
+4. **Read the docs** before writing code — start with [Getting Started](./docs/GETTING_STARTED.md)
