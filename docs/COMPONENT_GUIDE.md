@@ -681,7 +681,7 @@ interface ContactInfoProps {
 | 3 | Input | `components/shared/Input.tsx` | | Not started |
 | 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
 | 5 | Select | `components/shared/Select.tsx` | | Not started |
-| 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
+| 6 | LinkButton | `components/shared/LinkButton.tsx` | evan | assigned |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
 | 8 | Alert | `components/shared/Alert.tsx` | | Not started |
 | 9 | Badge | `components/shared/Badge.tsx` | | Not started |
