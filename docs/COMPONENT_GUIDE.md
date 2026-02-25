@@ -680,6 +680,9 @@ interface ContactInfoProps {
 | 2 | Heading | `components/shared/Heading.tsx` | Madie | In Progress |
 | 3 | Input | `components/shared/Input.tsx` | Scott | In-Progress |
 | 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |
+| 2 | Heading | `components/shared/Heading.tsx` | Madie | In progress |
+| 3 | Input | `components/shared/Input.tsx` | | Not started |
+| 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
 | 5 | Select | `components/shared/Select.tsx` | | Not started |
 | 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
