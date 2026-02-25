@@ -104,7 +104,7 @@ is:pr is:closed is:merged sort:updated-desc
 - **Prevention:** Emphasize in Week 1 — WAIT for "APPROVED" comment. Show the merge button and say "this is the forbidden button."
 - **Recovery:** Lauren reverts the commit, developer creates new PR with correct process.
 
-### "Someone pushed directly to dev/master"
+### "Someone pushed directly to dev/main"
 - **Prevention:** Week 1 demo — "Never use `git push origin dev`"
 - **Recovery:** Check `git log dev --oneline -10`, revert if needed.
 
