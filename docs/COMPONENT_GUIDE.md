@@ -679,7 +679,7 @@ interface ContactInfoProps {
 | 1 | Section | `components/shared/Section.tsx` | | Not started |
 | 2 | Heading | `components/shared/Heading.tsx` | | Not started |
 | 3 | Input | `components/shared/Input.tsx` | | Not started |
-| 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
+| 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |
 | 5 | Select | `components/shared/Select.tsx` | | Not started |
 | 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
@@ -690,3 +690,4 @@ interface ContactInfoProps {
 | 12 | ContactInfo | `components/shared/ContactInfo.tsx` | | Not started |
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".
+ 
