@@ -687,6 +687,6 @@ interface ContactInfoProps {
 | 9 | Badge | `components/shared/Badge.tsx` | | Not started |
 | 10 | Accordion | `components/shared/Accordion.tsx` | | Not started |
 | 11 | Tabs | `components/shared/Tabs.tsx` | | Not started |
-| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | | Not started |
+| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | Larissa Silveira | In progress |
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".
