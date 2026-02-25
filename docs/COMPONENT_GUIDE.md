@@ -756,7 +756,7 @@ interface ContactInfoProps {
 | 8 | Alert | `components/shared/Alert.tsx` | | Not started |
 | 9 | Badge | `components/shared/Badge.tsx` | Zaquel | In Progress |
 | 10 | Accordion | `components/shared/Accordion.tsx` | Heidi Andre | In progress |
-| 11 | Tabs | `components/shared/Tabs.tsx` | | Not started |
+| 11 | Tabs | `components/shared/Tabs.tsx` | Prashun Aryal | In progress |
 | 12 | ContactInfo | `components/shared/ContactInfo.tsx` | Larissa Silveira | In progress |
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".

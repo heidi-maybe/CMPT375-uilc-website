@@ -36,7 +36,7 @@
 4. **Tag the correct reviewer** in PR description
 5. **Send PR link directly** to reviewer on Slack/Discord
 6. **Only Git Coordinators** create PRs to `dev`
-7. **Only Lauren** merges to `dev` and `master`
+7. **Only Lauren** merges to `dev` and `main`
 
 **If you accidentally merge something:** Immediately notify Lauren. We can revert it.
 
@@ -84,7 +84,7 @@ is:pr is:open label:team-learn
 
 ### Branch Hierarchy
 ```
-master (protected - production deployment)
+main (protected - production deployment)
   └── dev (protected - integration & testing)
       ├── help (team branch)
       │   ├── feature/help-feature-name
@@ -98,7 +98,7 @@ master (protected - production deployment)
 ```
 
 ### Protected Branches
-- **`master`**: Only Lauren can merge. Contains production-ready code.
+- **`main`**: Only Lauren can merge. Contains production-ready code.
 - **`dev`**: Only Lauren can merge. Contains integrated code ready for testing.
 - **Team branches** (`help`, `support`, `learn`): Only Git Coordinators can merge feature branches.
 
@@ -123,7 +123,7 @@ fix/[team]-[description]
 **Example:** `fix/support-form-validation`
 
 #### 3. Hotfix Branches
-For urgent production fixes (created from `master`, merged to both `master` and `dev`).
+For urgent production fixes (created from `main`, merged to both `main` and `dev`).
 ```bash
 hotfix/[description]
 ```
@@ -321,7 +321,7 @@ Since we're on GitHub Free without branch protection rules, **we operate on the 
 3. ✅ **Send PR link directly to Lauren** on Slack/Discord
 4. ✅ **Apply label**: `needs-lauren-review`
 5. 🚫 **DO NOT merge your own PR** - wait for Lauren's approval
-6. 🚫 **DO NOT create PR to master** - only Lauren does this
+6. 🚫 **DO NOT create PR to main** - only Lauren does this
 
 #### Using GitHub Labels for Organization
 
@@ -395,7 +395,7 @@ Since we're on GitHub Free without branch protection rules, **we operate on the 
 7. **Wait for explicit approval** - DO NOT self-merge
 8. Lauren merges after approval
 9. Lauren assigns developers for unit tests in `dev`
-10. Lauren merges to `master` after tests pass
+10. Lauren merges to `main` after tests pass
 
 ### Filtering PRs (For Lauren & Git Coordinators)
 
@@ -431,9 +431,9 @@ OR
 🚫 **NEVER:**
 - Merge your own PR (wait for approval)
 - Create PR to `dev` if you're not a Git Coordinator
-- Create PR to `master` (only Lauren does this)
+- Create PR to `main` (only Lauren does this)
 - Merge without explicit approval comment
-- Push directly to `master`, `dev`, or team branches
+- Push directly to `main`, `dev`, or team branches
 
 ✅ **ALWAYS:**
 - Use correct PR title format with `[TO-BRANCH]`
@@ -626,7 +626,7 @@ Consider adding GitHub integration to auto-post:
 
 ### Project Lead (Lauren)
 - Review and approve PRs to `dev`
-- Merge `dev` into `master` after testing
+- Merge `dev` into `main` after testing
 - Manage GitHub repository settings and permissions
 - Assign rotating unit testing responsibilities
 - Handle hotfixes and emergency situations
@@ -760,7 +760,7 @@ git rebase origin/[team-branch]
 ### "GitHub says I don't have permission to push"
 
 - Make sure you've been added to the organization
-- Check you're pushing to the right branch (not `master` or `dev`)
+- Check you're pushing to the right branch (not `main` or `dev`)
 - Contact Lauren if issues persist
 
 ---
@@ -768,7 +768,7 @@ git rebase origin/[team-branch]
 ## Additional Best Practices
 
 ### General Git Hygiene
-- **Never commit directly to `master` or `dev`** (you can't, they're protected)
+- **Never commit directly to `main` or `dev`** (you can't, they're protected)
 - **Delete branches after merging** (keeps repo clean)
 - **Pull before you push** (avoid conflicts)
 - **.gitignore is your friend** (never commit node_modules, .env, etc.)
@@ -836,7 +836,7 @@ git rebase help
 
 ### Repository Settings Recommendations
 
-1. **Branch Protection Rules for `master`:**
+1. **Branch Protection Rules for `main`:**
    - Require pull request reviews before merging
    - Require status checks to pass (if CI/CD is set up)
    - Require linear history
