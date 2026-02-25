@@ -685,7 +685,7 @@ interface ContactInfoProps {
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
 | 8 | Alert | `components/shared/Alert.tsx` | | Not started |
 | 9 | Badge | `components/shared/Badge.tsx` | | Not started |
-| 10 | Accordion | `components/shared/Accordion.tsx` | | Not started |
+| 10 | Accordion | `components/shared/Accordion.tsx` | Heidi Andre | In progress |
 | 11 | Tabs | `components/shared/Tabs.tsx` | Prashun Aryal | In progress |
 | 12 | ContactInfo | `components/shared/ContactInfo.tsx` | | Not started |
 
