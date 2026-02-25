@@ -680,7 +680,7 @@ interface ContactInfoProps {
 | 2 | Heading | `components/shared/Heading.tsx` | | Not started |
 | 3 | Input | `components/shared/Input.tsx` | | Not started |
 | 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
-| 5 | Select | `components/shared/Select.tsx` | Jack| Assigned |
+| 5 | Select | `components/shared/Select.tsx` | Jack | Assigned |
 | 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
 | 8 | Alert | `components/shared/Alert.tsx` | | Not started |
