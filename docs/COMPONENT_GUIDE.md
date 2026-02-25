@@ -676,7 +676,7 @@ interface ContactInfoProps {
 
 | # | Component | File | Assigned To | Status |
 |---|-----------|------|-------------|--------|
-| 1 | Section | `components/shared/Section.tsx` | | Not started |
+| 1 | Section | `components/shared/Section.tsx` | Richard | In Progress |
 | 2 | Heading | `components/shared/Heading.tsx` | | Not started |
 | 3 | Input | `components/shared/Input.tsx` | | Not started |
 | 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
