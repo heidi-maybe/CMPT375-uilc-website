@@ -122,43 +122,31 @@ Press `Ctrl+C` in the terminal to stop the dev server.
 
 ## How to Preview a Component in Isolation
 
-Want to test a component without affecting the real pages? Create a temporary test page:
+Want to test a component without affecting the real pages? Create a test page under `app/test/`.
+
+**See `app/test/button/page.tsx` for a working example** — it shows how to test every variant, size, and edge case. Use it as a template for your own test page.
 
 ### 1. Create the folder and file
 
-```bash
-mkdir -p app/test
-```
-
-Then create `app/test/page.tsx`:
-
-```tsx
-// This is a temporary test page — delete it before merging your PR!
-import Button from "@/components/shared/Button";
-
-export default function TestPage() {
-  return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Component Playground</h1>
-
-      {/* Test your component here */}
-      <Button variant="primary">Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-    </div>
-  );
-}
-```
-
-### 2. Visit http://localhost:3000/test
-
-That's it! The folder name `test` becomes the URL path `/test`. That's how Next.js App Router works — every folder under `app/` with a `page.tsx` becomes a route.
-
-### 3. Delete it before making a PR
+Use a subfolder named after your component (kebab-case):
 
 ```bash
-rm -rf app/test
+mkdir -p app/test/contact-info
 ```
+
+Then create `app/test/contact-info/page.tsx`. Your test page should:
+- Import your component
+- Show **every variant and prop combination**
+- Test edge cases (long text, disabled state, missing props, etc.)
+- Use clear section headings so reviewers can quickly scan it
+
+### 2. Visit http://localhost:3000/test/contact-info
+
+That's it! The folder path becomes the URL path. That's how Next.js App Router works — every folder under `app/` with a `page.tsx` becomes a route.
+
+### 3. Keep your test page
+
+**Do not delete your test page.** Include it in your PR so reviewers can see and test your component. Each student's test lives in its own subfolder (e.g., `app/test/contact-info/`, `app/test/accordion/`) so they won't conflict with each other.
 
 ---
 
