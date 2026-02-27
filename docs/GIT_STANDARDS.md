@@ -36,7 +36,7 @@
 4. **Tag the correct reviewer** in PR description
 5. **Send PR link directly** to reviewer on Slack/Discord
 6. **Only Git Coordinators** create PRs to `dev`
-7. **Only Lauren** merges to `dev` and `master`
+7. **Only Lauren** merges to `dev` and `main`
 
 **If you accidentally merge something:** Immediately notify Lauren. We can revert it.
 
@@ -84,7 +84,7 @@ is:pr is:open label:team-learn
 
 ### Branch Hierarchy
 ```
-master (protected - production deployment)
+main (protected - production deployment)
   └── dev (protected - integration & testing)
       ├── help (team branch)
       │   ├── feature/help-feature-name
@@ -98,7 +98,7 @@ master (protected - production deployment)
 ```
 
 ### Protected Branches
-- **`master`**: Only Lauren can merge. Contains production-ready code.
+- **`main`**: Only Lauren can merge. Contains production-ready code.
 - **`dev`**: Only Lauren can merge. Contains integrated code ready for testing.
 - **Team branches** (`help`, `support`, `learn`): Only Git Coordinators can merge feature branches.
 
@@ -123,7 +123,7 @@ fix/[team]-[description]
 **Example:** `fix/support-form-validation`
 
 #### 3. Hotfix Branches
-For urgent production fixes (created from `master`, merged to both `master` and `dev`).
+For urgent production fixes (created from `main`, merged to both `main` and `dev`).
 ```bash
 hotfix/[description]
 ```
@@ -321,7 +321,7 @@ Since we're on GitHub Free without branch protection rules, **we operate on the 
 3. ✅ **Send PR link directly to Lauren** on Slack/Discord
 4. ✅ **Apply label**: `needs-lauren-review`
 5. 🚫 **DO NOT merge your own PR** - wait for Lauren's approval
-6. 🚫 **DO NOT create PR to master** - only Lauren does this
+6. 🚫 **DO NOT create PR to main** - only Lauren does this
 
 #### Using GitHub Labels for Organization
 
@@ -395,7 +395,7 @@ Since we're on GitHub Free without branch protection rules, **we operate on the 
 7. **Wait for explicit approval** - DO NOT self-merge
 8. Lauren merges after approval
 9. Lauren assigns developers for unit tests in `dev`
-10. Lauren merges to `master` after tests pass
+10. Lauren merges to `main` after tests pass
 
 ### Filtering PRs (For Lauren & Git Coordinators)
 
@@ -431,9 +431,9 @@ OR
 🚫 **NEVER:**
 - Merge your own PR (wait for approval)
 - Create PR to `dev` if you're not a Git Coordinator
-- Create PR to `master` (only Lauren does this)
+- Create PR to `main` (only Lauren does this)
 - Merge without explicit approval comment
-- Push directly to `master`, `dev`, or team branches
+- Push directly to `main`, `dev`, or team branches
 
 ✅ **ALWAYS:**
 - Use correct PR title format with `[TO-BRANCH]`
@@ -541,61 +541,88 @@ Consider adding GitHub integration to auto-post:
 
 ## Merge Conflict Resolution
 
-### When You Encounter Conflicts
+### What Are Merge Conflicts?
 
-1. **Don't panic** - conflicts are normal with 12 developers!
+A merge conflict happens when two branches change the **same lines** in the **same file**. Git doesn't know which version to keep, so it asks you to decide. This is normal — it's not an error, and it doesn't mean anyone did anything wrong. With 12 developers editing shared files like `COMPONENT_GUIDE.md`, conflicts will happen.
 
-2. **Pull the latest changes**
+**Example:** Two teammates both edit the Assignment Tracker table on separate branches to claim their components. When the second branch tries to merge, Git sees two different versions of the same rows and flags a conflict.
+
+### How to Recognize a Conflict
+
+When a conflict occurs, Git inserts **conflict markers** into the file:
+
+```
+<<<<<<< HEAD
+(the version on your current branch)
+=======
+(the version from the incoming branch)
+>>>>>>> branch-name
+```
+
+Your job is to:
+1. Decide what the final version should look like (often a combination of both)
+2. Delete the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
+3. Save, stage, and commit
+
+### Option 1: Resolve on GitHub (Web Browser)
+
+If a PR shows "This branch has conflicts that must be resolved," GitHub may let you resolve it in the browser:
+
+1. Click **"Resolve conflicts"** on the PR page
+2. GitHub opens a web editor showing the conflict markers
+3. Edit the file to keep what you want and remove the markers
+4. Click **"Mark as resolved"**
+5. Click **"Commit merge"**
+
+This works well for simple conflicts (like the assignment tracker table). For complex code conflicts, use your IDE instead.
+
+### Option 2: Resolve in VS Code (Recommended)
+
+VS Code has built-in merge conflict tools that make this much easier than editing markers by hand:
+
+1. **Pull the latest team branch and merge locally:**
    ```bash
    git checkout help  # your team branch
    git pull origin help
+   git checkout feature/yourname
+   git merge help
    ```
 
-3. **Rebase your feature branch**
+2. **VS Code highlights the conflicts** with color-coded blocks and gives you clickable options:
+   - **Accept Current Change** — keep your version
+   - **Accept Incoming Change** — keep their version
+   - **Accept Both Changes** — keep both (you may need to clean up)
+   - **Compare Changes** — see a side-by-side diff
+
+3. **After resolving all conflicts:**
    ```bash
-   git checkout feature/help-member-search
-   git rebase help
+   git add .
+   git commit -m "resolve merge conflicts"
+   git push
    ```
 
-4. **Git will pause at conflicts**
-   ```
-   CONFLICT (content): Merge conflict in src/components/MemberSearch.jsx
-   ```
+> **VS Code Tip:** Open the Source Control panel (Ctrl+Shift+G / Cmd+Shift+G) to see all conflicted files listed under "Merge Changes."
 
-5. **Open conflicted files** - look for conflict markers:
-   ```javascript
-   <<<<<<< HEAD (your changes)
-   const searchMembers = (query) => {
-     // your implementation
-   };
-   =======
-   const searchMembers = (searchQuery) => {
-     // their implementation
-   };
-   >>>>>>> help (incoming changes)
-   ```
+### Option 3: Resolve in Other IDEs
 
-6. **Resolve the conflict**
-   - Keep your changes, their changes, or combine both
-   - Remove conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
-   - Test that your code still works
+- **JetBrains (WebStorm, IntelliJ):** Git → Resolve Conflicts opens a 3-way merge tool
+- **GitHub Desktop:** Guides you through conflicts with a visual editor
 
-7. **Mark as resolved and continue**
-   ```bash
-   git add src/components/MemberSearch.jsx
-   git rebase --continue
-   ```
+### Helpful Resources
 
-8. **Force push your rebased branch** (only if you've already pushed)
-   ```bash
-   git push origin feature/help-member-search --force-with-lease
-   ```
+- [GitHub Docs: Resolving a merge conflict on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github)
+- [GitHub Docs: Resolving a merge conflict using the command line](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
+- [VS Code: Merge conflict handling](https://code.visualstudio.com/docs/sourcecontrol/overview#_merge-conflicts)
+- [Atlassian: Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts)
+- [Oh Shit, Git!?!](https://ohshitgit.com/) — quick fixes for common Git mistakes
 
 ### Conflict Prevention
-- Pull from your team branch frequently (daily!)
-- Communicate with team about what files you're working on
-- Keep PRs small and merge them quickly
-- Coordinate with your Git Coordinator
+
+- **Pull from your team branch frequently** (before starting work each day!)
+- **Claim your assignment on the team branch directly** or merge your `feature/yourname` claim PR quickly — the assignment tracker table is the most common source of conflicts
+- **Communicate with your team** about what files you're working on
+- **Keep PRs small** and get them merged quickly
+- **Coordinate with your Git Coordinator** when multiple people are editing shared files
 
 ---
 
@@ -626,7 +653,7 @@ Consider adding GitHub integration to auto-post:
 
 ### Project Lead (Lauren)
 - Review and approve PRs to `dev`
-- Merge `dev` into `master` after testing
+- Merge `dev` into `main` after testing
 - Manage GitHub repository settings and permissions
 - Assign rotating unit testing responsibilities
 - Handle hotfixes and emergency situations
@@ -760,7 +787,7 @@ git rebase origin/[team-branch]
 ### "GitHub says I don't have permission to push"
 
 - Make sure you've been added to the organization
-- Check you're pushing to the right branch (not `master` or `dev`)
+- Check you're pushing to the right branch (not `main` or `dev`)
 - Contact Lauren if issues persist
 
 ---
@@ -768,7 +795,7 @@ git rebase origin/[team-branch]
 ## Additional Best Practices
 
 ### General Git Hygiene
-- **Never commit directly to `master` or `dev`** (you can't, they're protected)
+- **Never commit directly to `main` or `dev`** (you can't, they're protected)
 - **Delete branches after merging** (keeps repo clean)
 - **Pull before you push** (avoid conflicts)
 - **.gitignore is your friend** (never commit node_modules, .env, etc.)
@@ -836,7 +863,7 @@ git rebase help
 
 ### Repository Settings Recommendations
 
-1. **Branch Protection Rules for `master`:**
+1. **Branch Protection Rules for `main`:**
    - Require pull request reviews before merging
    - Require status checks to pass (if CI/CD is set up)
    - Require linear history
