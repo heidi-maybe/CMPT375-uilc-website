@@ -73,27 +73,71 @@ export default function MyComponent({
 
 ## How to Build a Shared Component
 
-Follow this workflow for every component assignment:
+This assignment has two phases. Follow each step carefully.
 
-### Step 1: Create a feature branch
+### Phase 1: Claim Your Component
+
+#### Step 1: Switch to your team branch
 
 ```bash
-# Make sure you're on your team branch first
 git checkout help    # or support, or learn
 git pull origin help
-
-# Create your feature branch
-git checkout -b feature/help-section-component
 ```
 
-### Step 2: Create the component file
+#### Step 2: Create a feature branch with your name
+
+```bash
+git checkout -b feature/yourname
+```
+
+#### Step 3: Claim your component
+
+Edit this file (`docs/COMPONENT_GUIDE.md`) — find the [Assignment Tracker](#assignment-tracker) table at the bottom. Add your name in the "Assigned To" column for your chosen component and change the status to "In progress".
+
+#### Step 4: Commit, push, and create a PR
+
+```bash
+git add docs/COMPONENT_GUIDE.md
+git commit -m "docs: claim ComponentName assignment"
+git push -u origin feature/yourname
+```
+
+Create a PR targeting your team branch (e.g., `help`) and tag your team's git maven. Follow the format in [GIT_STANDARDS.md](./GIT_STANDARDS.md).
+
+#### Step 5: Wait for all claims to merge
+
+Once all your teammates' `feature/yourname` PRs have been merged into the team branch, pull the updated team branch:
+
+```bash
+git checkout help
+git pull origin help
+```
+
+> **Merge conflicts are likely here!** Multiple people are editing the same table. See [Merge Conflict Resolution](./GIT_STANDARDS.md#merge-conflict-resolution) for how to resolve them.
+
+### Phase 2: Build Your Component
+
+#### Step 1: Create a new feature branch for your component
+
+```bash
+# Make sure you're on your updated team branch
+git checkout help
+git pull origin help
+
+# Create a branch named after your component
+git checkout -b feature/component-name
+```
+
+For example, if your component is ContactInfo: `git checkout -b feature/contact-info`
+
+#### Step 2: Create the component file
 
 ```bash
 # All shared components go in components/shared/
 touch components/shared/YourComponent.tsx
 ```
 
-### Step 3: Write the component
+#### Step 3: Write the component
 
 Start from the template in the [Key Patterns](#key-patterns-to-reuse) section above. Then customize:
 
@@ -102,48 +146,35 @@ Start from the template in the [Key Patterns](#key-patterns-to-reuse) section ab
 3. Write the **JSX markup** with Tailwind classes
 4. Use **design tokens** from `globals.css` — never hardcode colors
 
-### Step 4: Test it
+Refer to `components/shared/Button.tsx` — it has extensive comments that should help.
 
-Create a temporary test page to see your component in the browser:
+#### Step 4: Test it
 
-```bash
-mkdir -p app/test
-```
+Create a test page at `app/test/your-component/page.tsx` to see your component in the browser.
 
-Create `app/test/page.tsx`:
-
-```tsx
-import YourComponent from "@/components/shared/YourComponent";
-
-export default function TestPage() {
-  return (
-    <div className="p-8 space-y-4">
-      <h1 className="text-2xl font-bold">Testing YourComponent</h1>
-      {/* Try all variants, sizes, edge cases */}
-      <YourComponent>Basic usage</YourComponent>
-      <YourComponent variant="something">With variant</YourComponent>
-    </div>
-  );
-}
-```
-
-Visit `http://localhost:3000/test` to see it.
-
-### Step 5: Clean up and PR
+**Look at `app/test/button/page.tsx` for a working example** — it demonstrates how to show every variant, size, and edge case. Use it as a template for your own test page.
 
 ```bash
-# Delete your test page
-rm -rf app/test
-
-# Stage and commit
-git add components/shared/YourComponent.tsx
-git commit -m "[TEAM] feat: add YourComponent shared component"
-
-# Push and create PR
-git push -u origin feature/help-section-component
+mkdir -p app/test/your-component
 ```
 
-Then create a PR following the format in [GIT_STANDARDS.md](./GIT_STANDARDS.md).
+Create `app/test/your-component/page.tsx`. Your test page should show every variant/prop combination and edge cases. See [GETTING_STARTED.md](./GETTING_STARTED.md#how-to-preview-a-component-in-isolation) for more details.
+
+Visit `http://localhost:3000/test/your-component` to see it.
+
+**Do not delete your test page.** It will be reviewed as part of your PR.
+
+#### Step 5: Commit, push, and PR
+
+```bash
+git add components/shared/YourComponent.tsx app/test/your-component/page.tsx
+git commit -m "feat(team): add YourComponent shared component"
+git push -u origin feature/component-name
+```
+
+Create a PR targeting your team branch and tag your team's git maven. Follow the format in [GIT_STANDARDS.md](./GIT_STANDARDS.md).
+
+**Git mavens:** Review your teammates' PRs. Check the tests and confirm components meet the acceptance criteria below before creating a PR to the `dev` branch for Lauren.
 
 ---
 
