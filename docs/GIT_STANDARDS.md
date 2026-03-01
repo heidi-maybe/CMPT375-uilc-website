@@ -541,61 +541,88 @@ Consider adding GitHub integration to auto-post:
 
 ## Merge Conflict Resolution
 
-### When You Encounter Conflicts
+### What Are Merge Conflicts?
 
-1. **Don't panic** - conflicts are normal with 12 developers!
+A merge conflict happens when two branches change the **same lines** in the **same file**. Git doesn't know which version to keep, so it asks you to decide. This is normal — it's not an error, and it doesn't mean anyone did anything wrong. With 12 developers editing shared files like `COMPONENT_GUIDE.md`, conflicts will happen.
 
-2. **Pull the latest changes**
+**Example:** Two teammates both edit the Assignment Tracker table on separate branches to claim their components. When the second branch tries to merge, Git sees two different versions of the same rows and flags a conflict.
+
+### How to Recognize a Conflict
+
+When a conflict occurs, Git inserts **conflict markers** into the file:
+
+```
+<<<<<<< HEAD
+(the version on your current branch)
+=======
+(the version from the incoming branch)
+>>>>>>> branch-name
+```
+
+Your job is to:
+1. Decide what the final version should look like (often a combination of both)
+2. Delete the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
+3. Save, stage, and commit
+
+### Option 1: Resolve on GitHub (Web Browser)
+
+If a PR shows "This branch has conflicts that must be resolved," GitHub may let you resolve it in the browser:
+
+1. Click **"Resolve conflicts"** on the PR page
+2. GitHub opens a web editor showing the conflict markers
+3. Edit the file to keep what you want and remove the markers
+4. Click **"Mark as resolved"**
+5. Click **"Commit merge"**
+
+This works well for simple conflicts (like the assignment tracker table). For complex code conflicts, use your IDE instead.
+
+### Option 2: Resolve in VS Code (Recommended)
+
+VS Code has built-in merge conflict tools that make this much easier than editing markers by hand:
+
+1. **Pull the latest team branch and merge locally:**
    ```bash
    git checkout help  # your team branch
    git pull origin help
+   git checkout feature/yourname
+   git merge help
    ```
 
-3. **Rebase your feature branch**
+2. **VS Code highlights the conflicts** with color-coded blocks and gives you clickable options:
+   - **Accept Current Change** — keep your version
+   - **Accept Incoming Change** — keep their version
+   - **Accept Both Changes** — keep both (you may need to clean up)
+   - **Compare Changes** — see a side-by-side diff
+
+3. **After resolving all conflicts:**
    ```bash
-   git checkout feature/help-member-search
-   git rebase help
+   git add .
+   git commit -m "resolve merge conflicts"
+   git push
    ```
 
-4. **Git will pause at conflicts**
-   ```
-   CONFLICT (content): Merge conflict in src/components/MemberSearch.jsx
-   ```
+> **VS Code Tip:** Open the Source Control panel (Ctrl+Shift+G / Cmd+Shift+G) to see all conflicted files listed under "Merge Changes."
 
-5. **Open conflicted files** - look for conflict markers:
-   ```javascript
-   <<<<<<< HEAD (your changes)
-   const searchMembers = (query) => {
-     // your implementation
-   };
-   =======
-   const searchMembers = (searchQuery) => {
-     // their implementation
-   };
-   >>>>>>> help (incoming changes)
-   ```
+### Option 3: Resolve in Other IDEs
 
-6. **Resolve the conflict**
-   - Keep your changes, their changes, or combine both
-   - Remove conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
-   - Test that your code still works
+- **JetBrains (WebStorm, IntelliJ):** Git → Resolve Conflicts opens a 3-way merge tool
+- **GitHub Desktop:** Guides you through conflicts with a visual editor
 
-7. **Mark as resolved and continue**
-   ```bash
-   git add src/components/MemberSearch.jsx
-   git rebase --continue
-   ```
+### Helpful Resources
 
-8. **Force push your rebased branch** (only if you've already pushed)
-   ```bash
-   git push origin feature/help-member-search --force-with-lease
-   ```
+- [GitHub Docs: Resolving a merge conflict on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github)
+- [GitHub Docs: Resolving a merge conflict using the command line](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
+- [VS Code: Merge conflict handling](https://code.visualstudio.com/docs/sourcecontrol/overview#_merge-conflicts)
+- [Atlassian: Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts)
+- [Oh Shit, Git!?!](https://ohshitgit.com/) — quick fixes for common Git mistakes
 
 ### Conflict Prevention
-- Pull from your team branch frequently (daily!)
-- Communicate with team about what files you're working on
-- Keep PRs small and merge them quickly
-- Coordinate with your Git Coordinator
+
+- **Pull from your team branch frequently** (before starting work each day!)
+- **Claim your assignment on the team branch directly** or merge your `feature/yourname` claim PR quickly — the assignment tracker table is the most common source of conflicts
+- **Communicate with your team** about what files you're working on
+- **Keep PRs small** and get them merged quickly
+- **Coordinate with your Git Coordinator** when multiple people are editing shared files
 
 ---
 
