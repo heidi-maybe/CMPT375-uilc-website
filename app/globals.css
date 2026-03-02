@@ -12,9 +12,9 @@
   --color-primary-light: #2a5a9e;   /* Lighter Blue */
   --color-primary-dark: #0f2444;    /* Darker Navy */
 
-  --color-secondary: #e8751a;       /* Orange */
-  --color-secondary-light: #f5943d; /* Light Orange */
-  --color-secondary-dark: #c25e0e;  /* Dark Orange */
+  --color-secondary: #B55B14;       /* Orange (WCAG AA: 4.7:1 with white) */
+  --color-secondary-light: #e8751a; /* Light Orange (decorative use only — not for white text) */
+  --color-secondary-dark: #8F4710;  /* Dark Orange */
 
   --color-accent: #3a8fc2;          /* Teal/Sky Blue (from logo) */
   --color-accent-light: #5db0e0;
