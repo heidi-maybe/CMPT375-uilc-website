@@ -189,7 +189,7 @@ These CSS variables are defined in `app/globals.css`. Use them in your Tailwind 
 | `--color-primary` | #1a3c6e (navy) | Headers, buttons, links |
 | `--color-primary-light` | #2a5a9e | Hover states |
 | `--color-primary-dark` | #0f2444 | Dark sections |
-| `--color-secondary` | #e8751a (orange) | CTAs, accents |
+| `--color-secondary` | #B55B14 (orange) | CTAs, accents |
 | `--color-accent` | #3a8fc2 (teal) | Supporting accents |
 | `--color-gray-50` | #f9fafb | Light backgrounds |
 | `--color-gray-200` | #e5e7eb | Borders |
