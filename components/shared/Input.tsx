@@ -30,8 +30,11 @@ const inputId =
 //STEP 3: Define styles
 
 // input styles
+// const baseStyles =
+//   "w-full px-4 py-2 border rounded-md focus:outline-none  disabled:opacity-50 ";
 const baseStyles =
-  "w-full px-4 py-2 border rounded-md focus:outline-none";
+  "w-full px-4 py-2 border rounded-md focus:outline-none  disabled:bg-gray-100 disabled:cursor-not-allowed";
+
 
 // normal border
 const normalStyles =
