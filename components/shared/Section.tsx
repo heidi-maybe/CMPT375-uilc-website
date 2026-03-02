@@ -27,10 +27,10 @@ export default function Section(props : SectionProps)
 
     return (
         <section
-            id={props.id}
-            className={bgClasses + " py-16 " + (props.className || "")}
+            id = {props.id}
+            className = {bgClasses + " py-16 " + (props.className || "")}
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {props.children}
             </div>
         </section>
