@@ -314,12 +314,12 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 ```
 
 **Acceptance criteria:**
-- [ ] Visually matches Input component (same label style, border, focus ring, error state)
-- [ ] Renders a `<label>` linked to the `<textarea>` via `id`
-- [ ] Shows red `*` when `required` is true
-- [ ] Error message renders below in red
-- [ ] Default height of ~4 rows
-- [ ] Passes through native textarea props (rows, cols, maxLength, etc.)
+- [x] Visually matches Input component (same label style, border, focus ring, error state)
+- [x] Renders a `<label>` linked to the `<textarea>` via `id`
+- [x] Shows red `*` when `required` is true
+- [x] Error message renders below in red
+- [x] Default height of ~4 rows
+- [x] Passes through native textarea props (rows, cols, maxLength, etc.)
 
 **Example usage:**
 ```tsx
