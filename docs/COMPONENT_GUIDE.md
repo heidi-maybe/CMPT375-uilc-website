@@ -718,7 +718,7 @@ interface ContactInfoProps {
 | 5 | Select | `components/shared/Select.tsx` | Jack | Assigned |
 | 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | Tawana| In Progress |
-| 8 | Alert | `components/shared/Alert.tsx` | | Not started |
+| 8 | Alert | `components/shared/Alert.tsx` | Kelii | assigned |
 | 9 | Badge | `components/shared/Badge.tsx` | | Not started |
 | 10 | Accordion | `components/shared/Accordion.tsx` | | Not started |
 | 11 | Tabs | `components/shared/Tabs.tsx` | | Not started |
