@@ -201,3 +201,4 @@ Restart the TypeScript server: press `Cmd+Shift+P` → type "TypeScript: Restart
 - Read [PROJECT_ARCHITECTURE.md](./PROJECT_ARCHITECTURE.md) to understand how the codebase is organized
 - Read [COMPONENT_GUIDE.md](./COMPONENT_GUIDE.md) for your component assignment
 - Read [GIT_STANDARDS.md](./GIT_STANDARDS.md) for the branching and PR workflow
+- Read [ACCESSIBILITY_GUIDE.md](./ACCESSIBILITY_GUIDE.md) for the accessibility review assignment (after your component is built)
