@@ -144,7 +144,7 @@ Our brand colors are defined as CSS variables in `app/globals.css`:
 ```css
 :root {
   --color-primary: #1a3c6e;      /* Dark Navy Blue */
-  --color-secondary: #e8751a;    /* Orange */
+  --color-secondary: #B55B14;    /* Orange */
   --color-accent: #3a8fc2;       /* Teal/Sky Blue */
   /* ... more tokens */
 }
