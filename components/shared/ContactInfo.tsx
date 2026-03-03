@@ -25,14 +25,14 @@ export default function ContactInfo ({
 
         <div>
             <strong>Phone: </strong>
-            <a href={`tel:${phone}`} className="text-[var(--color-primary)] hover:underline">
+            <a href={`tel:${phone}`} className="text-inherit hover:underline">
                 {phone}
             </a>
         </div>
 
         <div>
             <strong>Email: </strong>
-            <a href={`mailto:${email}`} className="text-[var(--color-primary)] hover:underline">
+            <a href={`mailto:${email}`} className="text-inherit hover:underline">
                 {email}
             </a>
         </div>
