@@ -63,7 +63,7 @@ const variantStyles = {
   //  ^ hover:bg-[...]  = background color when mouse hovers
   //  ^ focus-visible:   = styles shown when keyboard-focused (accessibility!)
   secondary:
-    "bg-[var(--color-secondary)] text-white hover:bg-[var(--color-secondary-light)] focus-visible:ring-[var(--color-secondary)]",
+    "bg-[var(--color-secondary)] text-white hover:bg-[var(--color-secondary-dark)] focus-visible:ring-[var(--color-secondary)]",
   outline:
     "border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white focus-visible:ring-[var(--color-primary)]",
   //  ^ outline variant has a border instead of a filled background
