@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { ReactNode } from "react";
+
+// 2. Define a TypeScript interface for props
+interface LinkButtonProps {
+  href: string;
+  children: ReactNode;
+  variant?: "primary" | "secondary" | "outline";
+  size?: "sm" | "md" | "lg";
+  className?: string;
+  external?: boolean;
+}
+
+// 3. Map variants (and sizes) to Tailwind class strings
+const baseStyles = "inline-flex items-center justify-center font-medium rounded-[var(--radius-md)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2";
+
+const variantStyles = {
+  primary: "bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-light)]",
+  secondary: "bg-[var(--color-secondary)] text-white hover:opacity-90",
+  outline: "border border-[var(--color-gray-200)] text-[var(--color-primary)] hover:bg-[var(--color-gray-50)]",
+};
+
+const sizeStyles = {
+  sm: "h-9 px-3 text-sm",
+  md: "h-10 px-4 text-sm",
+  lg: "h-11 px-6 text-base",
+};
+
+// 4. Export the component function with defaults
+export default function LinkButton({
+  href,
+  children,
+  variant = "primary",
+  size = "md",
+  className = "",
+  external = false,
+}: LinkButtonProps) {
+  return (
+    <Link
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}
