@@ -17,8 +17,8 @@ const variantStyles = {
     default: "bg-[var(--color-gray-200)] text-[var(--color-gray-800)]",
     primary: "bg-[var(--color-primary)] text-[var(--color-white)]",
     secondary: "bg-[var(--color-secondary)] text-[var(--color-white)]",
-    success: "bg-[var(--color-success)] text-[var(--color-white)]",
-    warning: "bg-[var(--color-warning)] text-[var(--color-white)]",
+    success: "bg-[var(--color-success)] text-[var(--color-gray-900)]",
+    warning: "bg-[var(--color-warning)] text-[var(--color-gray-900)]",
     error: "bg-[var(--color-error)] text-[var(--color-white)]",
 };
 const baseStyles =
