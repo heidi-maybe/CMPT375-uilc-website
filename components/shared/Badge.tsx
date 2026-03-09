@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-//2. Defin a typescript interface for props
+//2. Define a typescript interface for props
 interface BadgeProps {
     children: ReactNode;
     variant?:
@@ -37,3 +37,4 @@ export default function Badge({
         </span>
     );
 }
+
