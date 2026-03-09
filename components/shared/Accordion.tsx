@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, useId } from "react";
 
 interface AccordionItem {
   title: string;
@@ -30,6 +30,8 @@ export default function Accordion({
 }: AccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  const id = useId();
+
   const handleToggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
@@ -44,18 +46,23 @@ export default function Accordion({
     className={` ${groupStyle} ${className}`}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
+        const titleId = `${id}-title-${index}`;
+        const panelId = `${id}-panel-${index}`;
 
         return (
-          <div key={index} className="flex flex-col">
+          <div key={item.title} className="flex flex-col">
             <button
               type="button"
+              id={titleId}
               onClick={() => handleToggle(index)}
               aria-expanded={isOpen}
+              aria-controls={panelId}
               className={` ${rowStyle} ${variantStyles[variant]}`}
             >
               <span>{item.title}</span>
               {/* Arrow logic */}
               <svg
+                aria-hidden="true"
                 className={`${arrowStyle} ${isOpen ? "rotate-180" : ""}`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -67,6 +74,10 @@ export default function Accordion({
 
             <div
               className={`grid transition-all duration-300 ease-in-out ${itemStyle} ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+              id={panelId}
+              role="region"
+              aria-labelledby={titleId}
+              hidden={!isOpen}
             >
               <div className="overflow-hidden">
                 <div className="p-4 pt-0 mt-4 opacity-90">

@@ -45,7 +45,7 @@ export default function AccordionTestPage() {
         {/* --- Items Section --- */}
         <section className="space-y-3">
             <h2 className="text-xl font-semibold">Specific Items</h2>
-            <div className="flex gap-4 flex-wrap grid grid-cols-3">
+            <div className="gap-4 grid grid-cols-3">
                 <div><Accordion variant="primary" items={[basicItems[0]]} /></div>
                 <div><Accordion variant="secondary" items={[basicItems[1]]} /></div>
                 <div><Accordion variant="outline" items={[basicItems[2]]} /></div>
