@@ -40,6 +40,11 @@
   --color-error: #dc2626;
   --color-info: #2563eb;
 
+  --color-info-light: #DBEAFE;     /* light blue */
+  --color-success-light: #D1FAE5;  /* light green */
+  --color-warning-light: #FEF3C7;  /* light yellow */
+  --color-error-light: #FEE2E2;    /* light red */
+
   /* ── Background & Foreground ── */
   --background: var(--color-white);
   --foreground: var(--color-gray-900);
