@@ -1,29 +1,52 @@
-// 1. Import types you need
 import { ReactNode } from "react";
 
-// 2. Define a TypeScript interface for props
 interface MyComponentProps {
-  children: ReactNode;        // If wrapping content
-  variant?: "a" | "b" | "c"; // If multiple visual styles
-  className?: string;         // Always include for customization
+  label: string;
+  variant?: "a" | "b" ;
+  error?: string;
+  required?:boolean;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+  className?: string;
 }
 
-// 3. Map variants to Tailwind class strings
 const variantStyles = {
-  a: "bg-white border",
-  b: "bg-blue-50",
-  c: "bg-gray-100",
+  a: "bg-[var(--color-primary)] text-[var(--color-white)]",
+  b: "bg-[var(--color-secondary)] text-[var(--color-black)]",
 };
 
-// 4. Export the component function with defaults
-export default function MyComponent({
-  children,
+export default function Select({
+  label = "Select an option",
   variant = "a",
-  className = "",
+  error,
+  required = false,
+  options = [],
+  placeholder,
+  className
 }: MyComponentProps) {
+  const star = <span className="text-[var(--color-error)]">*</span>;
+
   return (
-    <div className={`base-styles ${variantStyles[variant]} ${className}`}>
-      {children}
+    <div className={`flex flex-col gap-1.5 font-body ${className}`}>
+        
+      <label className = {`text-sm font-medium text-[var(--color-black)]`}>
+        {label} {required && star}
+      </label>
+      
+      
+      <select
+      className={`w-full border rounded-md p-2 ${variantStyles[variant]}`} >
+        <option value="" disabled selected>{placeholder}</option>
+          {!placeholder && options.map((opt) => (
+        <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+      </select>
+
+      {error && (
+        <p className = {`text-xs font-medium mt-1 text-[var(--color-error)]`}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }
