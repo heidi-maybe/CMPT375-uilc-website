@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ReactNode } from "react";
 
-// 2. Define a TypeScript interface for props
-interface LinkButtonProps {
+// 1. Define a TypeScript interface for props
+interface LinkButtonProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "outline";
@@ -11,8 +11,8 @@ interface LinkButtonProps {
   external?: boolean;
 }
 
-// 3. Map variants (and sizes) to Tailwind class strings
-const baseStyles = "inline-flex items-center justify-center font-medium rounded-[var(--radius-md)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2";
+// 2. Map variants (and sizes) to Tailwind class strings
+const baseStyles = "inline-flex items-center justify-center font-medium rounded-[var(--radius-md)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2";
 
 const variantStyles = {
   primary: "bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-light)]",
@@ -26,7 +26,7 @@ const sizeStyles = {
   lg: "h-11 px-6 text-base",
 };
 
-// 4. Export the component function with defaults
+// 3. Export the component function with defaults
 export default function LinkButton({
   href,
   children,
@@ -34,6 +34,7 @@ export default function LinkButton({
   size = "md",
   className = "",
   external = false,
+  ...props
 }: LinkButtonProps) {
   return (
     <Link
@@ -41,6 +42,8 @@ export default function LinkButton({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+    
+      {...props}
     >
       {children}
     </Link>

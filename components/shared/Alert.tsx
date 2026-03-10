@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-interface AlertProps {
+interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   variant: "info" | "success" | "warning" | "error";
   className?: string;
@@ -20,10 +20,17 @@ const roleMap = {
   error: "alert",
 };
 
-export default function Alert({ children, variant, className = "" }: AlertProps) {
+export default function Alert({ children, variant, className = "", role, ...props }: AlertProps) {
+  const baseStyles = "p-1 flex items-start gap-2 text-sm";
+  const alertRole = role ?? roleMap[variant];
+
   return (
-    <div role={roleMap[variant]} className={`base-styles ${variantStyles[variant]} ${className}`}>
+    <div
+      role={alertRole}
+      className={`${baseStyles} ${variantStyles[variant]} ${className}`}
+      {...props}
+    >
       {children}
     </div>
-  )
+  );
 }
