@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ReactNode } from "react";
-
+import { useState, ReactNode } from "react";
+import React from "react";
 interface Tab {
   label: string;
   content: ReactNode;
@@ -16,6 +15,18 @@ interface TabsProps {
 export default function Tabs({ tabs, className = "" }: TabsProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
+  function handleKeyDown(e: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (e.key === "ArrowRight") {
+      const next = (index + 1) % tabs.length;
+      setActiveIndex(next);
+      document.getElementById(`tab-${next}`)?.focus();
+    } else if (e.key === "ArrowLeft") {
+      const prev = (index - 1 + tabs.length) % tabs.length;
+      setActiveIndex(prev);
+      document.getElementById(`tab-${prev}`)?.focus();
+    }
+  }
+
   return (
     <div className={`w-full ${className}`}>
       {/* Tab List */}
@@ -25,14 +36,17 @@ export default function Tabs({ tabs, className = "" }: TabsProps) {
           return (
             <button
               key={index}
+              id={`tab-${index}`}
               role="tab"
               aria-selected={isActive}
+              aria-controls={`panel-${index}`}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIndex(index)}
-              className={`px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
-                isActive
-                  ? "border-b-2 border-[var(--color-primary)] text-[var(--color-primary)]"
-                  : "text-[var(--color-gray-500)] hover:text-[var(--color-gray-900)]"
-              }`}
+              onKeyDown={(e) => handleKeyDown(e, index)}
+              className={`px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${isActive
+                ? "border-b-2 border-[var(--color-primary)] text-[var(--color-primary)]"
+                : "text-[var(--color-gray-500)] hover:text-[var(--color-gray-900)]"
+                }`}
             >
               {tab.label}
             </button>
@@ -41,7 +55,12 @@ export default function Tabs({ tabs, className = "" }: TabsProps) {
       </div>
 
       {/* Tab Panel */}
-      <div role="tabpanel" className="py-4">
+      <div
+        id={`panel-${activeIndex}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${activeIndex}`}
+        className="py-4"
+      >
         {tabs[activeIndex].content}
       </div>
     </div>
