@@ -708,7 +708,7 @@ interface ContactInfoProps {
 
 | # | Component | File | Assigned To | Status |
 |---|-----------|------|-------------|--------|
-| 1 | Section | `components/shared/Section.tsx` | Richard | In Progress |
+| 1 | Section | `components/shared/Section.tsx` | Richard | Finished |
 | 2 | Heading | `components/shared/Heading.tsx` | Madie | In Progress |
 | 3 | Input | `components/shared/Input.tsx` | Scott | In-Progress |
 | 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |

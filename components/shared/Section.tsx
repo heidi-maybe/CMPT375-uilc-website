@@ -1,38 +1,36 @@
-import { ReactNode } from "react";
+import { ReactNode, HTMLAttributes } from "react";
 
-interface SectionProps
-{
-    children: ReactNode;
-    className?: string;
-    background?: "white" | "light" | "primary" | "dark";
-    id?: string;
+interface SectionProps extends HTMLAttributes<HTMLElement> {
+   children: ReactNode;
+   background?: "white" | "light" | "primary" | "dark";
 }
 
-export default function Section(props : SectionProps)
-    {
-        let bgClasses = "bg-white text-black";
+export default function Section({
+   children,
+   className,
+   background,
+   id,
+   ...props
+}: SectionProps) {
+   let bgClasses = "bg-white text-black";
 
-        if (props.background === "light")
-        {
-            bgClasses = "bg-[var(--color-gray-50)] text-black";
-        }
-        else if (props.background === "primary")
-        {
-            bgClasses = "bg-[var(--color-primary)] text-white";
-        }
-        else if (props.background === "dark")
-        {
-            bgClasses = "bg-[var(--color-primary-dark)] text-white";
-        }
+   if (background === "light") {
+       bgClasses = "bg-[var(--color-gray-50)] text-black";
+   } else if (background === "primary") {
+       bgClasses = "bg-[var(--color-primary)] text-white";
+   } else if (background === "dark") {
+       bgClasses = "bg-[var(--color-primary-dark)] text-white";
+   }
 
-    return (
-        <section
-            id = {props.id}
-            className = {bgClasses + " py-16 " + (props.className || "")}
-        >
-            <div className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {props.children}
-            </div>
-        </section>
-    );
+   return (
+       <section
+           id={id}
+           className={bgClasses + " py-16 " + (className || "")}
+           {...props}
+       >
+           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               {children}
+           </div>
+       </section>
+   );
 }
