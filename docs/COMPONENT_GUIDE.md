@@ -263,7 +263,7 @@ interface SectionProps {
 
 ```tsx
 interface HeadingProps {
-  children: ReactNode;
+  children: ReactNode;2
   level?: 1 | 2 | 3 | 4;
   className?: string;
   centered?: boolean;
