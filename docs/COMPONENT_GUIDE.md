@@ -264,6 +264,7 @@ interface HeadingProps {
 ```
 
 **Responsive sizing to implement:**
+
 | Level | Mobile | Desktop (sm:) | Weight |
 |-------|--------|---------------|--------|
 | 1 | `text-4xl` | `sm:text-5xl` | `font-bold` |
@@ -346,12 +347,12 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 ```
 
 **Acceptance criteria:**
-- [ ] Visually matches Input component (same label style, border, focus ring, error state)
-- [ ] Renders a `<label>` linked to the `<textarea>` via `id`
-- [ ] Shows red `*` when `required` is true
-- [ ] Error message renders below in red
-- [ ] Default height of ~4 rows
-- [ ] Passes through native textarea props (rows, cols, maxLength, etc.)
+- [x] Visually matches Input component (same label style, border, focus ring, error state)
+- [x] Renders a `<label>` linked to the `<textarea>` via `id`
+- [x] Shows red `*` when `required` is true
+- [x] Error message renders below in red
+- [x] Default height of ~4 rows
+- [x] Passes through native textarea props (rows, cols, maxLength, etc.)
 
 **Example usage:**
 ```tsx
@@ -708,8 +709,8 @@ interface ContactInfoProps {
 
 | # | Component | File | Assigned To | Status |
 |---|-----------|------|-------------|--------|
-| 1 | Section | `components/shared/Section.tsx` | Richard | Finished |
-| 2 | Heading | `components/shared/Heading.tsx` | Madie | In Progress |
+| 1 | Section | `components/shared/Section.tsx` | Richard | In Progress |
+| 2 | Heading | `components/shared/Heading.tsx` |  Kathy | In Progress |
 | 3 | Input | `components/shared/Input.tsx` | Scott | In-Progress |
 | 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |
 | 5 | Select | `components/shared/Select.tsx` | | Not started |
