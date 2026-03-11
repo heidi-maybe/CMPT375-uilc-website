@@ -17,6 +17,7 @@ Before building anything, read these two files carefully. They're heavily commen
 ### Button.tsx — `components/shared/Button.tsx`
 
 **Concepts demonstrated:**
+
 - TypeScript interface with union types (`variant?: "primary" | "secondary" | "outline"`)
 - Extending native HTML attributes (`extends ButtonHTMLAttributes<HTMLButtonElement>`)
 - Variant pattern (one component, multiple visual styles via a lookup object)
@@ -26,6 +27,7 @@ Before building anything, read these two files carefully. They're heavily commen
 ### Card.tsx — `components/shared/Card.tsx`
 
 **Concepts demonstrated:**
+
 - The `children` pattern (`ReactNode` type for wrapping arbitrary content)
 - A simpler interface (not extending HTML attributes)
 - `className` passthrough (letting parents add custom styles)
@@ -41,9 +43,9 @@ import { ReactNode } from "react";
 
 // 2. Define a TypeScript interface for props
 interface MyComponentProps {
-  children: ReactNode;        // If wrapping content
+  children: ReactNode; // If wrapping content
   variant?: "a" | "b" | "c"; // If multiple visual styles
-  className?: string;         // Always include for customization
+  className?: string; // Always include for customization
 }
 
 // 3. Map variants to Tailwind class strings
@@ -184,24 +186,24 @@ Each component below has everything you need to build it independently. Read you
 
 These CSS variables are defined in `app/globals.css`. Use them in your Tailwind classes:
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--color-primary` | #1a3c6e (navy) | Headers, buttons, links |
-| `--color-primary-light` | #2a5a9e | Hover states |
-| `--color-primary-dark` | #0f2444 | Dark sections |
-| `--color-secondary` | #B55B14 (orange) | CTAs, accents |
-| `--color-accent` | #3a8fc2 (teal) | Supporting accents |
-| `--color-gray-50` | #f9fafb | Light backgrounds |
-| `--color-gray-200` | #e5e7eb | Borders |
-| `--color-gray-500` | #6b7280 | Muted text |
-| `--color-gray-600` | #4b5563 | Body text |
-| `--color-gray-900` | #111827 | Headings |
-| `--color-success` | #059669 | Success states |
-| `--color-warning` | #d97706 | Warning states |
-| `--color-error` | #dc2626 | Error states |
-| `--color-info` | #2563eb | Info states |
-| `--radius-sm/md/lg/xl` | 0.25–1rem | Border radius |
-| `--shadow-sm/md/lg` | box-shadow values | Elevation |
+| Token                   | Value             | Usage                   |
+| ----------------------- | ----------------- | ----------------------- |
+| `--color-primary`       | #1a3c6e (navy)    | Headers, buttons, links |
+| `--color-primary-light` | #2a5a9e           | Hover states            |
+| `--color-primary-dark`  | #0f2444           | Dark sections           |
+| `--color-secondary`     | #B55B14 (orange)  | CTAs, accents           |
+| `--color-accent`        | #3a8fc2 (teal)    | Supporting accents      |
+| `--color-gray-50`       | #f9fafb           | Light backgrounds       |
+| `--color-gray-200`      | #e5e7eb           | Borders                 |
+| `--color-gray-500`      | #6b7280           | Muted text              |
+| `--color-gray-600`      | #4b5563           | Body text               |
+| `--color-gray-900`      | #111827           | Headings                |
+| `--color-success`       | #059669           | Success states          |
+| `--color-warning`       | #d97706           | Warning states          |
+| `--color-error`         | #dc2626           | Error states            |
+| `--color-info`          | #2563eb           | Info states             |
+| `--radius-sm/md/lg/xl`  | 0.25–1rem         | Border radius           |
+| `--shadow-sm/md/lg`     | box-shadow values | Elevation               |
 
 ---
 
@@ -212,6 +214,7 @@ These CSS variables are defined in `app/globals.css`. Use them in your Tailwind 
 **What it does:** A layout wrapper for page sections. Provides consistent padding, max-width centering, and background color variants. Almost every section of every page uses this pattern.
 
 **Props Interface:**
+
 ```tsx
 interface SectionProps {
   children: ReactNode;
@@ -222,11 +225,13 @@ interface SectionProps {
 ```
 
 **Design tokens to use:**
+
 - `--color-gray-50` for "light" background
 - `--color-primary` for "primary" background
 - `--color-primary-dark` for "dark" background
 
 **Acceptance criteria:**
+
 - [ ] All 4 background variants render correctly
 - [ ] "primary" and "dark" variants switch text to white
 - [ ] Content is centered with `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`
@@ -235,6 +240,7 @@ interface SectionProps {
 - [ ] `className` passthrough works for custom overrides
 
 **Example usage:**
+
 ```tsx
 <Section background="primary" id="hero">
   <h1 className="text-4xl font-bold text-center">Page Title</h1>
@@ -254,6 +260,7 @@ interface SectionProps {
 **What it does:** A semantic heading component that renders the correct HTML element (h1-h4) with consistent, responsive sizing. Ensures headings across the site look uniform.
 
 **Props Interface:**
+
 ```tsx
 interface HeadingProps {
   children: ReactNode;
@@ -272,6 +279,7 @@ interface HeadingProps {
 | 4 | `text-xl` | `sm:text-2xl` | `font-semibold` |
 
 **Acceptance criteria:**
+
 - [ ] Renders correct HTML element (`<h1>`, `<h2>`, `<h3>`, `<h4>`)
 - [ ] Responsive font sizes per the table above
 - [ ] `centered` prop adds `text-center`
@@ -280,6 +288,7 @@ interface HeadingProps {
 - [ ] Defaults to level 2
 
 **Example usage:**
+
 ```tsx
 <Heading level={1}>Page Title</Heading>
 <Heading level={2} centered>Section Title</Heading>
@@ -295,6 +304,7 @@ interface HeadingProps {
 **What it does:** A text input field with a label, optional error message, and required indicator. Used in forms throughout the site.
 
 **Props Interface:**
+
 ```tsx
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
@@ -303,6 +313,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 ```
 
 **Design tokens to use:**
+
 - `--color-gray-200` for border
 - `--color-gray-700` for label text
 - `--color-error` for error state border and message
@@ -310,6 +321,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 - `--color-primary` for focus ring
 
 **Acceptance criteria:**
+
 - [ ] Renders a `<label>` linked to the `<input>` via `id` (use `useId()` hook)
 - [ ] Shows a red `*` next to the label when `required` is true
 - [ ] Error message renders below the input in red when `error` prop is provided
@@ -319,6 +331,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 - [ ] Works with `type="email"`, `type="tel"`, `type="text"`, etc.
 
 **Example usage:**
+
 ```tsx
 <Input label="Full Name" required placeholder="Jane Doe" />
 <Input label="Email" type="email" error="Please enter a valid email" />
@@ -326,6 +339,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 ```
 
 **Helpful links:**
+
 - [React useId hook](https://react.dev/reference/react/useId)
 - [MDN: input element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
 
@@ -338,6 +352,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 **What it does:** A multi-line text input that matches the Input component's visual style. Used for comments, messages, and long-form text entry.
 
 **Props Interface:**
+
 ```tsx
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
@@ -346,6 +361,7 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 ```
 
 **Acceptance criteria:**
+
 - [ ] Visually matches Input component (same label style, border, focus ring, error state)
 - [ ] Renders a `<label>` linked to the `<textarea>` via `id`
 - [ ] Shows red `*` when `required` is true
@@ -354,6 +370,7 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 - [ ] Passes through native textarea props (rows, cols, maxLength, etc.)
 
 **Example usage:**
+
 ```tsx
 <Textarea label="Message" required placeholder="Tell us how we can help..." />
 <Textarea label="Notes" rows={6} error="Message is too short" />
@@ -368,6 +385,7 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 **What it does:** A dropdown select field that matches the Input/Textarea visual style. Used for choosing from a list of options.
 
 **Props Interface:**
+
 ```tsx
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label: string;
@@ -378,6 +396,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 ```
 
 **Acceptance criteria:**
+
 - [ ] Visually matches Input/Textarea (same label, border, focus ring, error style)
 - [ ] Renders options from the `options` array
 - [ ] Shows a disabled placeholder option when `placeholder` is provided
@@ -386,6 +405,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 - [ ] Passes through native select props
 
 **Example usage:**
+
 ```tsx
 <Select
   label="County"
@@ -408,6 +428,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 **What it does:** A Next.js `<Link>` element styled to look like our Button component. Used for navigation actions (where a link is semantically correct but you want button styling).
 
 **Props Interface:**
+
 ```tsx
 interface LinkButtonProps {
   href: string;
@@ -420,6 +441,7 @@ interface LinkButtonProps {
 ```
 
 **Acceptance criteria:**
+
 - [ ] Uses Next.js `<Link>` component (import from `next/link`)
 - [ ] Visual styles exactly match Button component variants and sizes
 - [ ] `external` prop adds `target="_blank"` and `rel="noopener noreferrer"`
@@ -427,6 +449,7 @@ interface LinkButtonProps {
 - [ ] `className` passthrough works
 
 **Example usage:**
+
 ```tsx
 import LinkButton from "@/components/shared/LinkButton";
 
@@ -436,6 +459,7 @@ import LinkButton from "@/components/shared/LinkButton";
 ```
 
 **Helpful links:**
+
 - [Next.js Link component](https://nextjs.org/docs/app/api-reference/components/link)
 
 ---
@@ -447,10 +471,11 @@ import LinkButton from "@/components/shared/LinkButton";
 **What it does:** A navigation trail that shows the user's current location in the site hierarchy. Helps users understand where they are and navigate back.
 
 **Props Interface:**
+
 ```tsx
 interface BreadcrumbItem {
   label: string;
-  href?: string;  // Last item has no href (it's the current page)
+  href?: string; // Last item has no href (it's the current page)
 }
 
 interface BreadcrumbProps {
@@ -460,6 +485,7 @@ interface BreadcrumbProps {
 ```
 
 **Acceptance criteria:**
+
 - [ ] Renders items separated by a `/` or `>` character
 - [ ] All items except the last are clickable links (use Next.js `<Link>`)
 - [ ] Last item is plain text (current page, not clickable)
@@ -468,18 +494,20 @@ interface BreadcrumbProps {
 - [ ] `className` passthrough works
 
 **Example usage:**
+
 ```tsx
 <Breadcrumb
   items={[
     { label: "Home", href: "/" },
     { label: "Help", href: "/help" },
-    { label: "Services" },  // current page — no href
+    { label: "Services" }, // current page — no href
   ]}
 />
 // Renders: Home / Help / Services
 ```
 
 **Helpful links:**
+
 - [WAI-ARIA Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)
 
 ---
@@ -491,6 +519,7 @@ interface BreadcrumbProps {
 **What it does:** A banner component for displaying info, success, warning, or error messages to the user.
 
 **Props Interface:**
+
 ```tsx
 interface AlertProps {
   children: ReactNode;
@@ -508,6 +537,7 @@ interface AlertProps {
 | error | light red tint | `--color-error` |
 
 **Acceptance criteria:**
+
 - [ ] 4 visual variants with distinct colors
 - [ ] Each variant has a tinted background, colored left border (4px), and colored text
 - [ ] Uses `role="alert"` for error/warning variants (accessibility)
@@ -516,6 +546,7 @@ interface AlertProps {
 - [ ] Sufficient color contrast for text readability
 
 **Example usage:**
+
 ```tsx
 <Alert variant="success">Your form has been submitted!</Alert>
 <Alert variant="error">Please fix the errors below.</Alert>
@@ -532,15 +563,23 @@ interface AlertProps {
 **What it does:** A small colored label for displaying status, categories, or tags. Used inline next to other content.
 
 **Props Interface:**
+
 ```tsx
 interface BadgeProps {
   children: ReactNode;
-  variant?: "default" | "primary" | "secondary" | "success" | "warning" | "error";
+  variant?:
+    | "default"
+    | "primary"
+    | "secondary"
+    | "success"
+    | "warning"
+    | "error";
   className?: string;
 }
 ```
 
 **Acceptance criteria:**
+
 - [ ] Small, inline element (not block-level)
 - [ ] Rounded pill shape (`rounded-full`)
 - [ ] Compact padding (`px-2.5 py-0.5`)
@@ -549,6 +588,7 @@ interface BadgeProps {
 - [ ] `className` passthrough works
 
 **Example usage:**
+
 ```tsx
 <Badge variant="success">Active</Badge>
 <Badge variant="warning">Pending</Badge>
@@ -565,6 +605,7 @@ interface BadgeProps {
 **What it does:** An expandable/collapsible content section. Click the header to show/hide the content. Used for FAQs, detailed information sections, etc.
 
 **Props Interface:**
+
 ```tsx
 interface AccordionItem {
   title: string;
@@ -578,6 +619,7 @@ interface AccordionProps {
 ```
 
 **Acceptance criteria:**
+
 - [ ] Multiple items, each with a clickable title and collapsible content
 - [ ] Only one item open at a time (clicking a new one closes the previous)
 - [ ] Uses `useState` to track which item is open
@@ -587,12 +629,18 @@ interface AccordionProps {
 - [ ] `className` passthrough works
 
 **Example usage:**
+
 ```tsx
 <Accordion
   items={[
     {
       title: "What services does UILC provide?",
-      content: <p>UILC provides independent living skills training, equipment loans, advocacy support, and more.</p>,
+      content: (
+        <p>
+          UILC provides independent living skills training, equipment loans,
+          advocacy support, and more.
+        </p>
+      ),
     },
     {
       title: "How much do services cost?",
@@ -607,6 +655,7 @@ interface AccordionProps {
 ```
 
 **Helpful links:**
+
 - [React useState hook](https://react.dev/reference/react/useState)
 - [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
@@ -619,6 +668,7 @@ interface AccordionProps {
 **What it does:** A tabbed interface that shows one content panel at a time. Click a tab to switch panels. Used for organizing related content without navigating to a new page.
 
 **Props Interface:**
+
 ```tsx
 interface Tab {
   label: string;
@@ -632,6 +682,7 @@ interface TabsProps {
 ```
 
 **Acceptance criteria:**
+
 - [ ] Horizontal row of tab buttons, with content panel below
 - [ ] Active tab visually distinguished (primary color underline or background)
 - [ ] Uses `useState` to track the active tab index
@@ -641,26 +692,40 @@ interface TabsProps {
 - [ ] `className` passthrough works
 
 **Example usage:**
+
 ```tsx
 <Tabs
   tabs={[
     {
       label: "Services",
-      content: <p>Our core services include independent living skills, equipment loans, and advocacy.</p>,
+      content: (
+        <p>
+          Our core services include independent living skills, equipment loans,
+          and advocacy.
+        </p>
+      ),
     },
     {
       label: "Eligibility",
-      content: <p>Any person with a disability in Salt Lake, Tooele, or Summit County is eligible.</p>,
+      content: (
+        <p>
+          Any person with a disability in Salt Lake, Tooele, or Summit County is
+          eligible.
+        </p>
+      ),
     },
     {
       label: "Hours",
-      content: <p>Monday–Friday, 9:00 AM – 5:00 PM. Closed on federal holidays.</p>,
+      content: (
+        <p>Monday–Friday, 9:00 AM – 5:00 PM. Closed on federal holidays.</p>
+      ),
     },
   ]}
 />
 ```
 
 **Helpful links:**
+
 - [WAI-ARIA Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
 
 ---
@@ -672,6 +737,7 @@ interface TabsProps {
 **What it does:** A reusable block displaying UILC's contact information. Used on the contact page, footer, and anywhere contact details are needed.
 
 **Props Interface:**
+
 ```tsx
 interface ContactInfoProps {
   variant?: "full" | "compact";
@@ -680,6 +746,7 @@ interface ContactInfoProps {
 ```
 
 **UILC contact details to include:**
+
 - **Address:** 3445 South Main Street, Salt Lake City, UT 84115
 - **Phone:** (801) 466-5565
 - **Fax:** (801) 466-2363
@@ -688,6 +755,7 @@ interface ContactInfoProps {
 - **Hours:** Monday–Friday, 9:00 AM – 5:00 PM
 
 **Acceptance criteria:**
+
 - [ ] "full" variant shows all details with icons or labels
 - [ ] "compact" variant shows just phone, email, and address (fewer lines)
 - [ ] Phone and email are clickable links (`tel:` and `mailto:` hrefs)
@@ -696,6 +764,7 @@ interface ContactInfoProps {
 - [ ] `className` passthrough works
 
 **Example usage:**
+
 ```tsx
 <ContactInfo />                         {/* defaults to "full" */}
 <ContactInfo variant="compact" />       {/* shorter version */}
@@ -716,9 +785,9 @@ interface ContactInfoProps {
 | 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
 | 8 | Alert | `components/shared/Alert.tsx` | | Not started |
-| 9 | Badge | `components/shared/Badge.tsx` | | Not started |
-| 10 | Accordion | `components/shared/Accordion.tsx` | | Not started |
-| 11 | Tabs | `components/shared/Tabs.tsx` | | Not started |
-| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | | Not started |
+| 9 | Badge | `components/shared/Badge.tsx` | Zaquel | In Progress |
+| 10 | Accordion | `components/shared/Accordion.tsx` | Heidi Andre | In progress |
+| 11 | Tabs | `components/shared/Tabs.tsx` | Prashun Aryal | In progress |
+| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | Larissa Silveira | In progress |
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".
