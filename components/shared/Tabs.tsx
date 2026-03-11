@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, ReactNode } from "react";
-import React from "react";
+import React, { useState, ReactNode } from "react";
 interface Tab {
   label: string;
   content: ReactNode;

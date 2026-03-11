@@ -781,13 +781,13 @@ interface ContactInfoProps {
 | 2 | Heading | `components/shared/Heading.tsx` | | Not started |
 | 3 | Input | `components/shared/Input.tsx` | | Not started |
 | 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
-| 5 | Select | `components/shared/Select.tsx` | | Not started |
-| 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
-| 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
-| 8 | Alert | `components/shared/Alert.tsx` | | Not started |
-| 9 | Badge | `components/shared/Badge.tsx` | Zaquel | In Progress |
-| 10 | Accordion | `components/shared/Accordion.tsx` | Heidi Andre | In progress |
-| 11 | Tabs | `components/shared/Tabs.tsx` | Prashun Aryal | In progress |
-| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | Larissa Silveira | In progress |
+| 5 | Select | `components/shared/Select.tsx` | Jack | Assigned |
+| 6 | LinkButton | `components/shared/LinkButton.tsx` | Evan | Complete |
+| 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | Tawana | Complete |
+| 8 | Alert | `components/shared/Alert.tsx` | Kelii | Complete |
+| 9 | Badge | `components/shared/Badge.tsx` | Zaquel | Complete |
+| 10 | Accordion | `components/shared/Accordion.tsx` | Heidi Andre | Complete |
+| 11 | Tabs | `components/shared/Tabs.tsx` | Prashun Aryal | Complete |
+| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | Larissa Silveira | Complete |
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".
