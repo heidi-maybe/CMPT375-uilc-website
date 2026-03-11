@@ -710,7 +710,7 @@ interface ContactInfoProps {
 | # | Component | File | Assigned To | Status |
 |---|-----------|------|-------------|--------|
 | 1 | Section | `components/shared/Section.tsx` | Richard | In Progress |
-| 2 | Heading | `components/shared/Heading.tsx` | ~~Madie~~ Kathy | In Progress |
+| 2 | Heading | `components/shared/Heading.tsx` |  Kathy | In Progress |
 | 3 | Input | `components/shared/Input.tsx` | Scott | In-Progress |
 | 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |
 | 5 | Select | `components/shared/Select.tsx` | | Not started |
