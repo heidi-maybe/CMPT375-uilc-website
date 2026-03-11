@@ -13,6 +13,8 @@ const variantStyles = {
   error:   "bg-[var(--color-error-light)] border-l-4 border-[var(--color-error)] text-[var(--color-error)]",
 };
 
+const baseStyles = "p-1 flex items-start gap-2 text-sm";
+
 const roleMap = {
   info: "status",
   success: "status",
@@ -21,7 +23,6 @@ const roleMap = {
 };
 
 export default function Alert({ children, variant, className = "", role, ...props }: AlertProps) {
-  const baseStyles = "p-1 flex items-start gap-2 text-sm";
   const alertRole = role ?? roleMap[variant];
 
   return (
