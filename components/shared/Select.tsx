@@ -29,16 +29,21 @@ export default function Select({id, label, variant, error, required, options, pl
       </label>
       
       
+
       <select
       aria-invalid={!!error}
       aria-describedby={error ? `${selectId}-error` : undefined}
       id ={selectId}
-      className={`w-full border rounded-md p-2 ${variantStyles[variant]}`} >
+      className={`w-full border rounded-md p-2 ${variantStyles[variant]}`}
+      style ={{ outlineColor: error ? "var(--color-error)" : "var(--color-primary)" }}
+      >
         <option value=" " disabled selected>{placeholder}</option>
           {options.map((opt) => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>
           ))}
       </select>
+
+      
 
       {error && (
         <p className={`text-xs font-medium mt-1 text-[var(--color-error)]`}
@@ -50,3 +55,5 @@ export default function Select({id, label, variant, error, required, options, pl
     </div>
   );
 }
+
+
