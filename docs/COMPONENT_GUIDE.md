@@ -707,6 +707,7 @@ interface ContactInfoProps {
 
 ## Assignment Tracker
 
+<<<<<<< HEAD
 | # | Component | File | Assigned To     | Status |
 |---|-----------|------|-----------------|--------|
 | 1 | Section | `components/shared/Section.tsx` | Richard         | Started |
@@ -721,6 +722,22 @@ interface ContactInfoProps {
 | 10 | Accordion | `components/shared/Accordion.tsx` |                 | Not started |
 | 11 | Tabs | `components/shared/Tabs.tsx` |                 | Not started |
 | 12 | ContactInfo | `components/shared/ContactInfo.tsx` |                 | Not started |
+=======
+| # | Component | File | Assigned To | Status |
+|---|-----------|------|-------------|--------|
+| 1 | Section | `components/shared/Section.tsx` | Richard | In Progress |
+| 2 | Heading | `components/shared/Heading.tsx` |  Kathy | In Progress |
+| 3 | Input | `components/shared/Input.tsx` | Scott | In-Progress |
+| 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |
+| 5 | Select | `components/shared/Select.tsx` | | Not started |
+| 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
+| 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
+| 8 | Alert | `components/shared/Alert.tsx` | | Not started |
+| 9 | Badge | `components/shared/Badge.tsx` | | Not started |
+| 10 | Accordion | `components/shared/Accordion.tsx` | | Not started |
+| 11 | Tabs | `components/shared/Tabs.tsx` | | Not started |
+| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | | Not started |
+>>>>>>> origin/help
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".
  
