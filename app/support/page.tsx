@@ -1,33 +1,18 @@
-/**
- * Support Page - Main page for the Support team
- *
- * OWNER: Support Team
- * Audience: Staff, volunteers, and those wanting to get involved
- */
-export default function SupportPage() {
-  return (
-    <>
-      <section className="py-16 bg-[var(--color-primary)] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl sm:text-5xl font-bold text-center">
-            Support UILC
-          </h1>
-          <p className="text-center text-gray-200 mt-4 max-w-2xl mx-auto">
-            Get involved with UILC through volunteering, events, and staff
-            resources.
-          </p>
-        </div>
-      </section>
+export const metadata = {
+  title: "Support Team",
+  description: "Get Involved | Utah Independent Living Center",
+};
 
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* TODO: Support team - Build out this page */}
-          <p className="text-center text-[var(--color-gray-500)]">
-            Support team content coming soon. This page will include volunteer
-            opportunities, events, and staff resources.
-          </p>
-        </div>
-      </section>
-    </>
+export default function TeamPage() {
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 className="text-4xl font-bold text-[var(--color-gray-900)]">
+        Get Involved
+      </h1>
+      <p className="mt-4 text-[var(--color-gray-600)]">
+        Get involved with UILC through volunteering, events, and staff
+            resources.
+      </p>
+    </div>
   );
 }
