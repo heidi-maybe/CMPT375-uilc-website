@@ -22,31 +22,31 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/help"
+                  href="/programs"
                   className="hover:text-white transition-colors"
                 >
-                  Get Help
+                  Programs & Services
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/help/services"
+                  href="/get-involved"
                   className="hover:text-white transition-colors"
                 >
-                  Services
+                  Get Involved
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/learn/events"
+                  href="/calendar"
                   className="hover:text-white transition-colors"
                 >
-                  Events
+                  Calendar
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/learn/donate"
+                  href="/donate"
                   className="hover:text-white transition-colors"
                 >
                   Donate

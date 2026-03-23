@@ -49,8 +49,8 @@ export default function LinkButtonTestPage() {
           These use Next.js client-side navigation (no <code>target</code> or <code>rel</code> added).
         </p>
         <div className="flex gap-4 flex-wrap">
-          <LinkButton href="/help/services">View Services</LinkButton>
-          <LinkButton href="/learn/donate" variant="secondary" size="lg">Donate Now</LinkButton>
+          <LinkButton href="/programs">View Programs</LinkButton>
+          <LinkButton href="/donate" variant="secondary" size="lg">Donate Now</LinkButton>
         </div>
       </section>
 
