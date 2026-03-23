@@ -5,7 +5,7 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
   error?: string;
 }
 
-export default function Textarea({ children, label, error, className = "", ...props }: TextareaProps) {
+export default function Textarea({ label, error, className = "", ...props }: TextareaProps) {
 
 //base styles all textAreas share
 const baseStyles =
