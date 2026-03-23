@@ -152,12 +152,12 @@ Many users navigate entirely with a keyboard. Your component must work without a
 
 | Check | What you're looking for | Pass/Fail |
 |-------|------------------------|-----------|
-| **Tab order** | Does Tab move through interactive elements (links, buttons, inputs) in a logical order? | |
-| **Focus visibility** | Can you always see which element is focused? There should be a visible outline or highlight. | |
-| **Activation** | Can you activate buttons with **Enter** and **Space**? Can you follow links with **Enter**? | |
+| **Tab order** | Does Tab move through interactive elements (links, buttons, inputs) in a logical order? | Pass|
+| **Focus visibility** | Can you always see which element is focused? There should be a visible outline or highlight. |Pass |
+| **Activation** | Can you activate buttons with **Enter** and **Space**? Can you follow links with **Enter**? | Pass |
 | **Escape key** | If your component has a dropdown, modal, or popup — does **Escape** close it? | |
-| **No focus traps** | Can you Tab through the entire page without getting stuck? (Exception: modals should trap focus while open, then release it when closed.) | |
-| **Skip navigation** | Does the "Skip to main content" link at the top of the page work? (Tab once from the top of the page — it should appear.) | |
+| **No focus traps** | Can you Tab through the entire page without getting stuck? (Exception: modals should trap focus while open, then release it when closed.) | Pass |
+| **Skip navigation** | Does the "Skip to main content" link at the top of the page work? (Tab once from the top of the page — it should appear.) | Pass |
 
 ### How to record
 
@@ -220,10 +220,10 @@ WCAG requires that content is usable at 200% zoom.
 1. Press **Cmd + +** (Mac) or **Ctrl + +** (Windows) to zoom in
 2. Keep zooming until you reach 200% (check in the address bar or browser menu)
 3. Check:
-   - Does content reflow properly (no horizontal scrolling)?
-   - Is all text still readable?
-   - Are buttons and links still clickable (not overlapping or cut off)?
-   - Does the layout still make sense?
+   - Does content reflow properly (no horizontal scrolling)? Yes
+   - Is all text still readable? Yes
+   - Are buttons and links still clickable (not overlapping or cut off)? Yes
+   - Does the layout still make sense? Yes
 
 ### Color Contrast
 
