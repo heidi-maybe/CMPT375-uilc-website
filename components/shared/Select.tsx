@@ -2,6 +2,7 @@ import React from "react";
 
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   id?: string;
+  disabeled: boolean;
   label: string;
   variant: "primary" | "secondary";
   error?: string;
@@ -16,7 +17,7 @@ const variantStyles={
   secondary: "bg-[var(--color-secondary)] text-[var(--color-black)]",
 };
 
-export default function Select({id, label, variant, error, required, options, placeholder, className}: SelectProps) {
+export default function Select({id, label, variant, error, required, options, placeholder, className, disabled, ...props}: SelectProps) {
   const star=<span className="text-[var(--color-error)]">*</span>;
   const selectId=id ?? label.toLowerCase().replace(/\s+/g, "-");
   return (
@@ -36,15 +37,17 @@ export default function Select({id, label, variant, error, required, options, pl
       id ={selectId}
       className={`w-full border rounded-md p-2 ${variantStyles[variant]}`}
       style ={{ outlineColor: error ? "var(--color-error)" : "var(--color-primary)" }}
+      disabled={disabled}
+      defaultValue = {placeholder ? "": undefined}
+      {...props}
       >
-        <option value=" " disabled selected>{placeholder}</option>
+        {placeholder && <option value="" disabled >{placeholder}</option>}
           {options.map((opt) => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>
           ))}
       </select>
 
       
-
       {error && (
         <p className={`text-xs font-medium mt-1 text-[var(--color-error)]`}
         id={`${selectId}-error`}
