@@ -20,8 +20,8 @@ jobs:
 
       - name: Install dependencies
         run: |
+          rm -f package-lock.json
           npm install
-          npm rebuild lightningcss
 
       - name: Run linter
         run: npm run lint
