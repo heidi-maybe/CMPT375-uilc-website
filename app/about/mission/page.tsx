@@ -23,7 +23,6 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 import Card from "@/components/shared/Card";
 import Badge from "@/components/shared/Badge";
 import Accordion from "@/components/shared/Accordion";
-import Button from "@/components/shared/Button";
 import LinkButton from "@/components/shared/LinkButton";
 import Tabs from "@/components/shared/Tabs";
 import Alert from "@/components/shared/Alert";
