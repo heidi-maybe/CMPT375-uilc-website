@@ -19,7 +19,9 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: npm install --force
+        run: |
+          npm install
+          npm rebuild lightningcss
 
       - name: Run linter
         run: npm run lint
