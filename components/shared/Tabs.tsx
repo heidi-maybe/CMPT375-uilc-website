@@ -29,7 +29,7 @@ export default function Tabs({ tabs, className = "" }: TabsProps) {
   return (
     <div className={`w-full ${className}`}>
       {/* Tab List */}
-      <div role="tablist" className="flex border-b border-gray-200">
+      <div role="tablist" className="flex overflow-x-auto border-b border-gray-200">
         {tabs.map((tab, index) => {
           const isActive = index === activeIndex;
           return (
@@ -42,7 +42,7 @@ export default function Tabs({ tabs, className = "" }: TabsProps) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIndex(index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${isActive
+              className={`px-3 py-3 sm:px-4 text-sm font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${isActive
                 ? "border-b-2 border-[var(--color-primary)] text-[var(--color-primary)]"
                 : "text-[var(--color-gray-500)] hover:text-[var(--color-gray-900)]"
                 }`}

@@ -91,7 +91,7 @@ export default function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-[var(--radius-lg)] p-6 ${variantStyles[variant]} ${className}`}
+      className={`rounded-[var(--radius-lg)] p-4 md:p-6 ${variantStyles[variant]} ${className}`}
       //          ^ All cards get rounded corners and padding
       //          ^ Then variant styles are added
       //          ^ Then any custom className from the parent
