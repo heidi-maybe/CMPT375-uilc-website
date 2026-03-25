@@ -14,6 +14,7 @@
 
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import LinkButton from "@/components/shared/LinkButton";
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -37,16 +38,86 @@ export default function GetInvolvedPage() {
         There are many ways to support the Utah Independent Living Center and our community.
       </p>
 
-      {/* TODO: SUPPORT team - Build scrollable sections for:
-           - Donate (#donate)
-           - Volunteer (#volunteer)
-           - Partner (#partner)
-           - Advocate (#advocate)
-      */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Get Involved content coming soon</p>
-        <p className="text-gray-400 mt-2">SUPPORT team: Build donate, volunteer, partner, and advocate sections here</p>
-      </div>
+      {/* ── DONATE ───────────────────────────────────────────────────────────
+           TODO: teammate — fill this section out
+      ──────────────────────────────────────────────────────────────────────── */}
+      <section id="donate" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
+          Donate
+        </h2>
+        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
+        <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
+          <p className="text-gray-500 text-lg font-medium">Donate content coming soon</p>
+          <p className="text-gray-400 mt-2">SUPPORT team: Build the donate section here</p>
+        </div>
+      </section>
+
+      {/* ── VOLUNTEER ────────────────────────────────────────────────────────
+           TODO: teammate — fill this section out
+      ──────────────────────────────────────────────────────────────────────── */}
+      <section id="volunteer" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
+          Volunteer
+        </h2>
+        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
+        <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
+          <p className="text-gray-500 text-lg font-medium">Volunteer content coming soon</p>
+          <p className="text-gray-400 mt-2">SUPPORT team: Build the volunteer section here</p>
+        </div>
+      </section>
+
+      {/* ── PARTNER ──────────────────────────────────────────────────────────
+           TODO: teammate — fill this section out
+      ──────────────────────────────────────────────────────────────────────── */}
+      <section id="partner" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
+          Partner
+        </h2>
+        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
+        <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
+          <p className="text-gray-500 text-lg font-medium">Partner content coming soon</p>
+          <p className="text-gray-400 mt-2">SUPPORT team: Build the partner section here</p>
+        </div>
+      </section>
+
+      {/* ── ADVOCATE — Evan's section ────────────────────────────────────── */}
+      <section id="advocate" className="scroll-mt-20 py-12">
+
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
+          Advocate
+        </h2>
+        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-10" />
+
+        {/* Sub-section 1: Advocacy */}
+        <div className="mb-16">
+          <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
+            Advocacy
+          </h3>
+          <div className="w-full h-[3px] bg-[var(--color-secondary)] mb-6" />
+          <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
+            Advocacy is at the heart of everything UILC does. People with disabilities
+            have the right to live, work, and participate fully in their communities —
+            and sometimes that requires speaking up, pushing back, and demanding change.
+            UILC supports individuals in finding and using their voice at every level,
+            from personal decisions to public policy.
+          </p>
+          <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
+            Whether you are navigating a housing dispute, fighting for accessible
+            transportation, or working to change policy at the state level, UILC can
+            connect you with resources, training, and a community of advocates who
+            understand what you are going through and are ready to help.
+          </p>
+          <p className="text-[var(--color-gray-600)] leading-relaxed mb-8">
+            You do not need any experience to get started. UILC offers workshops, peer
+            support groups, and one-on-one assistance to help you understand your rights
+            and take action. Every voice matters — and yours is needed in the fight for
+            an accessible and inclusive Utah.
+          </p>
+          <LinkButton href="/contact" variant="primary">
+            Learn More
+          </LinkButton>
+        </div>
+      </section>
     </div>
   );
 }
