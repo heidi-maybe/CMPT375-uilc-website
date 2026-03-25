@@ -1,4 +1,3 @@
-
 import Section from "@/components/shared/Section";
 
 export default function SectionTestPage() {
