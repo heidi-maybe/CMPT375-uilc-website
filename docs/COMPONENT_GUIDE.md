@@ -361,13 +361,12 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 ```
 
 **Acceptance criteria:**
-
-- [ ] Visually matches Input component (same label style, border, focus ring, error state)
-- [ ] Renders a `<label>` linked to the `<textarea>` via `id`
-- [ ] Shows red `*` when `required` is true
-- [ ] Error message renders below in red
-- [ ] Default height of ~4 rows
-- [ ] Passes through native textarea props (rows, cols, maxLength, etc.)
+- [x] Visually matches Input component (same label style, border, focus ring, error state)
+- [x] Renders a `<label>` linked to the `<textarea>` via `id`
+- [x] Shows red `*` when `required` is true
+- [x] Error message renders below in red
+- [x] Default height of ~4 rows
+- [x] Passes through native textarea props (rows, cols, maxLength, etc.)
 
 **Example usage:**
 
@@ -777,17 +776,18 @@ interface ContactInfoProps {
 
 | # | Component | File | Assigned To | Status |
 |---|-----------|------|-------------|--------|
-| 1 | Section | `components/shared/Section.tsx` | Richard | Finished |
+| 1 | Section | `components/shared/Section.tsx` | Richard | Started |
 | 2 | Heading | `components/shared/Heading.tsx` | Madie | In Progress |
 | 3 | Input | `components/shared/Input.tsx` | Scott | In-Progress |
-| 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
-| 5 | Select | `components/shared/Select.tsx` | Jack | Assigned |
-| 6 | LinkButton | `components/shared/LinkButton.tsx` | Evan | Complete |
-| 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | Tawana | Complete |
-| 8 | Alert | `components/shared/Alert.tsx` | Kelii | Complete |
-| 9 | Badge | `components/shared/Badge.tsx` | Zaquel | Complete |
-| 10 | Accordion | `components/shared/Accordion.tsx` | Heidi Andre | Complete |
-| 11 | Tabs | `components/shared/Tabs.tsx` | Prashun Aryal | Complete |
-| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | Larissa Silveira | Complete |
+| 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | In Progress |
+| 5 | Select | `components/shared/Select.tsx` | | Not started |
+| 6 | LinkButton | `components/shared/LinkButton.tsx` | | Not started |
+| 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | | Not started |
+| 8 | Alert | `components/shared/Alert.tsx` | | Not started |
+| 9 | Badge | `components/shared/Badge.tsx` | | Not started |
+| 10 | Accordion | `components/shared/Accordion.tsx` | | Not started |
+| 11 | Tabs | `components/shared/Tabs.tsx` | | Not started |
+| 12 | ContactInfo | `components/shared/ContactInfo.tsx` | | Not started |
 
 **To claim an assignment:** Update this table with your name and change status to "In progress".
+ 
