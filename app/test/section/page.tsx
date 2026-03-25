@@ -1,19 +1,33 @@
-/**
- * EXAMPLE TEST PAGE — Use this as a reference for your own test page!
- *
- * This page demonstrates how to test a component by rendering every
- * variant, size, and state so you can visually verify it works correctly.
- *
- * Your test page should:
- *   1. Import your component
- *   2. Show every variant/prop combination
- *   3. Test edge cases (long text, disabled, empty, etc.)
- *   4. Live at app/test/your-component/page.tsx
- *
- * To view: run `npm run dev` and visit http://localhost:3000/test/button
- */
+import Section from "@/components/shared/Section";
 
-import Button from "@/components/shared/Button";
+export default function SectionTestPage() {
+  return (
+    <main className = "min-h-screen">
+      <Section
+          id="white-example"
+          background="white"
+          aria-label="White section example"
+      >
+          <h2 className="text-2xl font-semibold mb-4">
+              White Section
+          </h2>
+          <p>
+              This section should be black text on a white background.
+          </p>
+      </Section>
+
+      <Section
+          id="light-example"
+          background="light"
+          aria-label="Light section example"
+      >
+          <h2 className="text-2xl font-semibold mb-4">
+              Light Section
+          </h2>
+          <p>
+              This section uses <code>--color-gray-50</code> and black text.
+          </p>
+      </Section>
 
 export default function ButtonTestPage() {
   return (
