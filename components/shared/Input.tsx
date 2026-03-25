@@ -1,7 +1,5 @@
 import { InputHTMLAttributes } from "react";
 
-// STEP 1: Define props interface
-
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   //label field
   label: string;
@@ -9,9 +7,6 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
 }
 
-
-//STEP 2: Component function
- 
 export default function Input({
   label,
   error,
@@ -21,29 +16,20 @@ export default function Input({
   ...props
 }: InputProps) {
 
-  
-// This connects <label htmlFor> to <input id>.
-const inputId =
+  // This connects <label htmlFor> to <input id>.
+  const inputId =
     id ?? label.toLowerCase().replace(/\s+/g, "-");
 
+  const baseStyles =
+    "w-full px-4 py-2 border rounded-md focus-visible:outline-none disabled:bg-gray-100 disabled:cursor-not-allowed";
 
-//STEP 3: Define styles
+  // normal border
+  const normalStyles =
+    "border-gray-300 focus-visible:border-blue-500";
 
-// input styles
-// const baseStyles =
-//   "w-full px-4 py-2 border rounded-md focus:outline-none  disabled:opacity-50 ";
-const baseStyles =
-  "w-full px-4 py-2 border rounded-md focus:outline-none  disabled:bg-gray-100 disabled:cursor-not-allowed";
-
-
-// normal border
-const normalStyles =
-  "border-gray-300 focus:border-blue-500";
-
-// error border
-const errorStyles =
-  "border-red-500 focus:border-red-500";
-
+  // error border
+  const errorStyles =
+    "border-red-500 focus-visible:border-red-500";
 
   return (
     <div className="flex flex-col gap-1">
@@ -54,7 +40,7 @@ const errorStyles =
       >
         {label}
         {required && (
-          <span className="text-[var(--color-error)]"> *</span>
+          <span className="text-[var(--color-error)]"></span>
         )}
       </label>
 
@@ -62,6 +48,8 @@ const errorStyles =
       <input
         id={inputId}
         required={required}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${inputId}-error` : undefined}
         className={`${baseStyles} ${
           error ? errorStyles : normalStyles
         } ${className}`}
@@ -70,7 +58,7 @@ const errorStyles =
 
       {/* Error Message */}
       {error && (
-        <p className="text-sm text-[var(--color-error)]">
+        <p id={`${inputId}-error`} className="text-sm text-[var(--color-error)]">
           {error}
         </p>
       )}
