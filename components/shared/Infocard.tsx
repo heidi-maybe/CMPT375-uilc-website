@@ -57,7 +57,7 @@ export default function Infocard({
         className,
       ].join(" ")}
     >
-      <div className="bg-[var(--color-primary)] text-white px-6 pt-10 pb-12 text-center">
+      <div className="bg-[var(--color-primary)] text-white px-6 pt-10 pb-12 text-center shadow-gray-700/50">
         <Image
           src={iconSrc}
           alt={iconAlt}
