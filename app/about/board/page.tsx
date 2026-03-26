@@ -40,7 +40,7 @@ export default function BoardPage() {
         ]}
       />
       <section className="mt-8 mb-16">
-        <h1 className="relative font-['Roboto'] font-[900] text-black text-[48px] leading-[100%] pb-4 mb-10 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-3/4 after:bg-black">
+        <h1 className="relative font-['Roboto'] font-[900] text-black text-[48px] leading-[100%] pb-4 mb-10 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-3/4 after:bg-primary">
           Board of Directors
         </h1>
         <div className="w-full h-[500px] overflow-hidden shadow-xl mb-12">
