@@ -777,11 +777,11 @@ interface ContactInfoProps {
 
 | # | Component | File | Assigned To | Status |
 |---|-----------|------|-------------|--------|
-| 1 | Section | `components/shared/Section.tsx` | | Not started |
-| 2 | Heading | `components/shared/Heading.tsx` | | Not started |
-| 3 | Input | `components/shared/Input.tsx` | | Not started |
-| 4 | Textarea | `components/shared/Textarea.tsx` | | Not started |
-| 5 | Select | `components/shared/Select.tsx` | Jack | Assigned |
+| 1 | Section | `components/shared/Section.tsx` | Richard | Complete |
+| 2 | Heading | `components/shared/Heading.tsx` | Madie | In Progress |
+| 3 | Input | `components/shared/Input.tsx` | Scott | Complete |
+| 4 | Textarea | `components/shared/Textarea.tsx` | Brody Glenn | Complete |
+| 5 | Select | `components/shared/Select.tsx` | Jack | Complete |
 | 6 | LinkButton | `components/shared/LinkButton.tsx` | Evan | Complete |
 | 7 | Breadcrumb | `components/shared/Breadcrumb.tsx` | Tawana | Complete |
 | 8 | Alert | `components/shared/Alert.tsx` | Kelii | Complete |
