@@ -28,10 +28,12 @@ export default function BoardPage() {
     { id: 9, name: "Howard Wilkerson", role: "Role Title", bio: "Bio", img: "/images/headshot-placeholder.png" },
   ];
 
-  const headerStyle = "relative font-['Roboto'] font-[900] text-black text-[48px] leading-[100%] tracking-[0%] pb-4 mb-10 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-3/4 after:bg-[var(--color-secondary)]"
+  const headerStyle = "relative text-black text-4xl font-[900] leading-[100%] pb-4 mb-10 " +
+    "after:absolute after:bottom-0 after:h-1 after:bg-[var(--color-secondary)] " +
+    "after:w-screen after:left-1/2 after:-ml-[50vw]"
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-x-hidden ">
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -40,7 +42,9 @@ export default function BoardPage() {
         ]}
       />
       <section className="mt-8 mb-16">
-        <h1 className="relative font-['Roboto'] font-[900] text-black text-[48px] leading-[100%] pb-4 mb-10 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-3/4 after:bg-primary">
+        <h1 className="relative font-[900] text-black text-5xl leading-[100%] pb-4 mb-10
+                       after:absolute after:bottom-0 after:h-1 after:bg-primary 
+                       after:w-screen after:left-1/2 after:-ml-[50vw]">
           Board of Directors
         </h1>
         <div className="w-full h-[500px] overflow-hidden shadow-xl mb-12">
