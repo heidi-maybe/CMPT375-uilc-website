@@ -18,27 +18,27 @@ export const metadata: Metadata = {
 
 export default function AdvocacyPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "About Us", href: "/about" },
-          { label: "Advocacy" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
-        Advocacy
-      </h1>
-      <p className="text-lg text-gray-600 mb-8">
-        Our advocacy efforts champion disability rights and promote accessibility in our communities.
-      </p>
-
-      {/* TODO: LEARN team - Add advocacy content, campaigns, legislative updates */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Advocacy content coming soon</p>
-        <p className="text-gray-400 mt-2">LEARN team: Build advocacy content here</p>
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "About Us", href: "/about" },
+            { label: "Advocacy" },
+          ]}
+        />
       </div>
-    </div>
+      
+      <div className="w-full max-w-[65%] h-auto relative border-b-[5px] border-[var(--color-primary-dark)] pb-2">
+        <h1 className="max-w-[986px] mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black">
+          Advocacy
+        </h1>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <p className="text-lg text-gray-600 mb-8">
+          Our advocacy efforts champion disability rights and promote accessibility in our communities.
+        </p>
+      </div>
+    </>
   );
 }
