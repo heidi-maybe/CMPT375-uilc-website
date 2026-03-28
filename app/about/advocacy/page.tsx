@@ -30,26 +30,34 @@ export default function AdvocacyPage() {
         />
       </div>
       
-      <div className="w-full max-w-[65%] h-auto relative border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-        <h1 className="max-w-[986px] mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black">
-          Advocacy
-        </h1>
-      </div>
+      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
+          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
+            Advocacy
+          </h1>
+      </header>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="gap-4 grid grid-cols-2">
-            <div><Image
+          <div className="gap-4 grid grid-cols-1 md:grid-cols-2">
+            <div className="min-w-[200] max-w-[500]">
+              <Image
               src="/images/sample-advocacy.png"
               alt="Group of people, some in wheelchairs, holding up signs advocating for disability rights."
               width={500}
               height={500}
-              className="mx-auto mb-4"
+              className="w-full h-auto"
               aria-hidden="true"
               />
             </div>
             <div>
-              <p>Advocacy is central to Utah Center for Independent Living&apos;s mission. UILC offers both individual, group, and systems advocacy. Individual advocacy is assisting an individual with a disability to protect his or her rights or to fight for the needed resources. Systems advocacy advances civil rights and equals access for all persons with disabilities on the local, state, and federal levels.</p>
-              <p>Individual Advocacy is done by teaching the individual self-advocacy skills. Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations.</p>
-              <p>Systems Advocacy is done when UILC works for a positive change in the community. Through public awarness acitivites, UILC works to promote and affect changes on the local, state, and federal level.</p>
+              <p className="text-black mb-4 leading-relaxed">
+                Advocacy is central to Utah Center for Independent Living&apos;s mission. UILC offers both individual, group, and systems advocacy. Individual advocacy is assisting an individual with a disability to protect his or her rights or to fight for the needed resources. Systems advocacy advances civil rights and equals access for all persons with disabilities on the local, state, and federal levels.
+              </p>
+              <p className="text-black mb-4 leading-relaxed">
+                Individual Advocacy is done by teaching the individual self-advocacy skills. Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations.
+              </p>
+              <p className="text-black mb-4 leading-relaxed">
+                Systems Advocacy is done when UILC works for a positive change in the community. Through public awarness acitivites, UILC works to promote and affect changes on the local, state, and federal level.
+              </p>
             </div>
           </div>
       </div>
