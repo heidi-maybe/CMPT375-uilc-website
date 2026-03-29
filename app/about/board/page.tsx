@@ -9,6 +9,7 @@
 
 import type { Metadata } from 'next';
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Board of Directors",
@@ -47,11 +48,13 @@ export default function BoardPage() {
           </h1>
         </header>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
-          <div className="w-full h-[500px] overflow-hidden shadow-xl mb-12">
-            <img
+          <div className="overflow-hidden shadow-xl mb-12">
+            <Image
               src="/images/board-of-directors.png"
               alt="UILC Board of Directors"
-              className="w-full h-full object-cover"
+              width={1215}
+              height={500}
+              className="object-cover"
             />
           </div>
           <p className="text-black leading-relaxed">
@@ -75,16 +78,15 @@ export default function BoardPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
           {boardMembers.map((member) => (
             <div key={member.id} className="flex flex-col items-center">
-              <div className="w-[250px] h-[250px] aspect-square overflow-hidden rounded-lg bg-gray-100 mb-4 shadow-sm border border-gray-200">
-                <img
+              <div className="aspect-square overflow-hidden rounded-lg bg-gray-100 mb-4 shadow-sm border border-gray-200">
+                <Image
                   src={member.img}
                   alt={member.name}
-
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  width={250}
+                  height={250}
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-
-
               <h3 className="text-xl font-bold text-black">
                 {member.name}
               </h3>
