@@ -10,6 +10,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import Link from "next/link";
+import Button from "@/components/shared/Button";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -52,26 +53,26 @@ export default function AboutPage() {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_180px] gap-6 items-center">
+          
           <div className="w-full bg-black aspect-video flex items-center justify-center text-white text-sm">
             Add video here
           </div>
 
           <div className="flex flex-col gap-3">
             {quickLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="bg-[var(--color-primary)] text-white text-sm font-semibold text-center py-3 px-4 rounded-md hover:opacity-90 transition"
-              >
-                {link.label}
+              <Link key={link.label} href={link.href}>
+                <Button variant="primary" size="md" className="w-full">
+                  {link.label}
+                </Button>
               </Link>
             ))}
           </div>
         </div>
 
         <section className="mt-8">
-          <div className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+          <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">Who Are We</h2>
           </div>
           <p className="text-black leading-relaxed">
@@ -83,7 +84,7 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-8">
-          <div className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+          <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">History</h2>
           </div>
           <p className="text-black leading-relaxed">
@@ -92,19 +93,18 @@ export default function AboutPage() {
             Center for Independent Living in the State of Utah. The center was
             founded on the belief that all people matter and should have the
             opportunity to control their own lives with the same opportunity and
-            civil rights afforded to everyone else. These beliefs continue to be
-            core beliefs of the UILC.
+            civil rights afforded to everyone else.
           </p>
         </section>
 
         <section className="mt-8">
-          <div className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+          <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">Philosophy</h2>
           </div>
           <p className="text-black leading-relaxed">
             The Independent Living Movement has historical roots in the social
             justice movement, and of other self-empowerment movements in the
-            early 1960s. Control over one&apos;s life and choosing for one&apos;s
+            early 1960s. Control over one's life and choosing for one's
             self are central themes in the Independent Living Movement. These
             are the foundation for services available at the Utah Independent
             Living Center.
@@ -112,13 +112,13 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-8">
-          <div className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+          <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">Eligibility</h2>
           </div>
           <p className="text-black leading-relaxed">
             A person must have a physical or mental disability which impairs
             activities of daily living and a reasonable expectation must exist
-            that UILC&apos;s services will increase independence.
+            that UILC's services will increase independence.
           </p>
           <p className="text-black leading-relaxed">
             Our services are provided at no cost. We are funded through State
@@ -131,7 +131,7 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-8">
-          <div className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+          <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">Our Core Services</h2>
           </div>
 
@@ -147,7 +147,7 @@ export default function AboutPage() {
           </p>
 
           <p className="text-black leading-relaxed mb-4">
-            Controlling one&apos;s life and minimizing dependence on other are
+            Controlling one's life and minimizing dependence on other are
             central themes in the Independent Living movement. Thus, consumers
             have a say in the services they receive from the UILC. Elimination
             barriers in the community enables people with disabilities to be
