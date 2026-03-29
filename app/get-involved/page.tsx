@@ -84,36 +84,35 @@ export default function GetInvolvedPage() {
       <section id="advocate" className="scroll-mt-20 py-12">
 
         <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Advocate
+          Advocacy
         </h2>
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-10" />
 
         {/* Sub-section 1: Advocacy */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-            Advocacy
-          </h3>
-          <div className="w-full h-[3px] bg-[var(--color-secondary)] mb-6" />
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Advocacy is at the heart of everything UILC does. People with disabilities
-            have the right to live, work, and participate fully in their communities —
-            and sometimes that requires speaking up, pushing back, and demanding change.
-            UILC supports individuals in finding and using their voice at every level,
-            from personal decisions to public policy.
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex 
+            sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis 
+            convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla 
+            lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+            Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra 
+            inceptos himenaeos.
           </p>
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Whether you are navigating a housing dispute, fighting for accessible
-            transportation, or working to change policy at the state level, UILC can
-            connect you with resources, training, and a community of advocates who
-            understand what you are going through and are ready to help.
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae 
+            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean 
+            sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa 
+            nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
+            Ad litora torquent per conubia nostra inceptos himenaeos.
           </p>
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-8">
-            You do not need any experience to get started. UILC offers workshops, peer
-            support groups, and one-on-one assistance to help you understand your rights
-            and take action. Every voice matters — and yours is needed in the fight for
-            an accessible and inclusive Utah.
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae 
+            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean 
+            sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa 
+            nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
+            Ad litora torquent per conubia nostra inceptos himenaeos.
           </p>
-          <LinkButton href="/contact" variant="primary">
+          <LinkButton href="/app/about/advocacy" variant="primary">
             Learn More
           </LinkButton>
         </div>
