@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import LinkButton from "@/components/shared/LinkButton";
 import Card from "@/components/shared/Card"
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -54,12 +55,12 @@ export default function GetInvolvedPage() {
         <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
         <div className="inline flex">
           <div className="flex flex-wrap gap-6">
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></img><Card variant="elevated" className="rounded-none w-[298.8px] p-0"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation1" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px] p-0"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation2" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation3" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation4" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation5" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation6" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
 
           </div>
         </div>
