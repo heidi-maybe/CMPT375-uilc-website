@@ -47,19 +47,21 @@ export default function BoardPage() {
           </h1>
         </header>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
-        <div className="w-full h-[500px] overflow-hidden shadow-xl mb-12">
-          <img
-            src="/images/board-of-directors.png"
-            alt="UILC Board of Directors"
-            className="w-full h-full object-cover"
-          />
+          <div className="w-full h-[500px] overflow-hidden shadow-xl mb-12">
+            <img
+              src="/images/board-of-directors.png"
+              alt="UILC Board of Directors"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <p className="text-black leading-relaxed">
+            Meets monthly, providing governance and direction for the Utah Independent Living Center.
+            Membership must be at least 51% people with disabilities.
+          </p>
+          <p className="text-black leading-relaxed">
+            We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565">801-466-5565</a>.
+          </p>
         </div>
-        <p className="text-lg text-gray-600 mb-8">
-          Meets monthly, providing governance and direction for the Utah Independent Living Center.
-          Membership must be at least 51% people with disabilities.
-        </p>
-        <p className="text-lg text-gray-600 mb-8">We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at 801-466-5565.</p>
-      </div>
       </section>
 
 
@@ -83,9 +85,15 @@ export default function BoardPage() {
               </div>
 
 
-              <h3 className="text-xl font-bold text-gray-900">{member.name}</h3>
-              <p className="text-[var(--color-gray-800)] font-medium italic">{member.role}</p>
-              <p className="text-[var(--color-gray-800)] font-medium italic">{member.bio}</p>
+              <h3 className="text-xl font-bold text-black">
+                {member.name}
+              </h3>
+              <p className="text-[var(--color-gray-800)] font-medium italic">
+                {member.role}
+              </p>
+              <p className="text-[var(--color-gray-800)] font-medium italic">
+                {member.bio}
+              </p>
             </div>
           ))}
         </div>
