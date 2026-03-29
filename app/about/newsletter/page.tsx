@@ -10,6 +10,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import Button from "@/components/shared/Button";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Newsletter",
@@ -28,25 +29,26 @@ export default function NewsletterPage() {
           ]}
         />
       </div>
-
-        <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-            <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
-              Newsletter
-            </h1>
-        </header>
+      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
+          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
+            Newsletter
+          </h1>
+      </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col items-center text-center py-8 border border-gray-200 rounded-lg mb-12">
-          <img
+          <Image
             src="/images/current-logo.png"
             alt="Utah Independent Living Center logo"
-            className="h-16 mb-4"
+            width={51}
+            height={64}
+            className="mb-4"
           />
           <div className="flex items-center gap-6 mb-6">
             <Button variant="primary">Preview of Latest Issue</Button>
             <span className="text-gray-500 text-sm">Q1 2025</span>
           </div>
-          <h2 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
+          <h2 className="text-2xl font-bold text-black">
             Welcome to the UILC newsletter!
           </h2>
           <p className="text-gray-600 mb-6 max-w-lg">
@@ -55,13 +57,12 @@ export default function NewsletterPage() {
           <Button variant="primary">Subscribe</Button>
         </div>
 
-        {/* Archive Section */}
         <div>
-          <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
+          <header className="border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">
-              Our Core Services
+              Archieve of Latest Issues
             </h2>
-          </div>
+          </header>
           <ul className="space-y-2 list-disc list-inside text-[var(--color-primary)]">
             <li><a href="#" className="hover:underline">Link to past issue</a></li>
             <li><a href="#" className="hover:underline">Link to past issue</a></li>
