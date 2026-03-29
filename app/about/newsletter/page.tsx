@@ -9,6 +9,7 @@
 
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import Button from "@/components/shared/Button";
 
 export const metadata: Metadata = {
   title: "Newsletter",
@@ -26,17 +27,42 @@ export default function NewsletterPage() {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
+      <h1 className="text-4xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
         Newsletter
       </h1>
-      <p className="text-lg text-gray-600 mb-8">
-        Stay connected with the latest news, events, and stories from UILC.
-      </p>
+      <hr className="border-t-2 border-[var(--color-primary)] w-64 mb-8" />
 
-      {/* TODO: LEARN team - Add newsletter signup form and issue archive */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Newsletter content coming soon</p>
-        <p className="text-gray-400 mt-2">LEARN team: Add signup form and newsletter archive here</p>
+      {/* Preview Section */}
+      <div className="flex flex-col items-center text-center py-8 border border-gray-200 rounded-lg mb-12">
+        <img
+          src="/images/current-logo.png"
+          alt="Utah Independent Living Center logo"
+          className="h-16 mb-4"
+        />
+        <div className="flex items-center gap-6 mb-6">
+          <Button variant="primary">Preview of Latest Issue</Button>
+          <span className="text-gray-500 text-sm">Q1 2025</span>
+        </div>
+        <h2 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
+          Welcome to the UILC newsletter!
+        </h2>
+        <p className="text-gray-600 mb-6 max-w-lg">
+          Stay updated with UILC news, community events, resources, and program updates.
+        </p>
+        <Button variant="primary">Subscribe</Button>
+      </div>
+
+      {/* Archive Section */}
+      <div>
+        <h2 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
+          Archive of Latest Issues
+        </h2>
+        <hr className="border-t-2 border-[var(--color-secondary)] w-64 mb-6" />
+        <ul className="space-y-2 list-disc list-inside text-[var(--color-primary)]">
+          <li><a href="#" className="hover:underline">Link to past issue</a></li>
+          <li><a href="#" className="hover:underline">Link to past issue</a></li>
+          <li><a href="#" className="hover:underline">Link to past issue</a></li>
+        </ul>
       </div>
     </div>
   );
