@@ -15,7 +15,8 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import LinkButton from "@/components/shared/LinkButton";
-import Card from "@/components/shared/Card";
+import Card from "@/components/shared/Card"
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -43,14 +44,34 @@ export default function GetInvolvedPage() {
            TODO: teammate — fill this section out
       ──────────────────────────────────────────────────────────────────────── */}
       <section id="donate" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2 ">
           Donate
         </h2>
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
-        <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-          <p className="text-gray-500 text-lg font-medium">Donate content coming soon</p>
-          <p className="text-gray-400 mt-2">SUPPORT team: Build the donate section here</p>
+        <video className="bg-black w-full"></video>
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
+          Specific Donations
+        </h2>
+        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
+        <div className="inline flex">
+          <div className="flex flex-wrap gap-6">
+            <div><Image src="" alt="donation1" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px] p-0"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation2" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation3" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation4" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation5" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+            <div><Image src="" alt="donation6" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+
+          </div>
         </div>
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
+          General Donations
+        </h2>
+        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
+          <div className="flex flex-wrap gap-6">
+            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
+          </div>
+
       </section>
 
       {/* ── VOLUNTEER — Tawana's section ───────────────────────────────────── */}
@@ -207,36 +228,35 @@ export default function GetInvolvedPage() {
       <section id="advocate" className="scroll-mt-20 py-12">
 
         <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Advocate
+          Advocacy
         </h2>
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-10" />
 
         {/* Sub-section 1: Advocacy */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-            Advocacy
-          </h3>
-          <div className="w-full h-[3px] bg-[var(--color-secondary)] mb-6" />
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Advocacy is at the heart of everything UILC does. People with disabilities
-            have the right to live, work, and participate fully in their communities —
-            and sometimes that requires speaking up, pushing back, and demanding change.
-            UILC supports individuals in finding and using their voice at every level,
-            from personal decisions to public policy.
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex 
+            sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis 
+            convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla 
+            lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+            Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra 
+            inceptos himenaeos.
           </p>
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Whether you are navigating a housing dispute, fighting for accessible
-            transportation, or working to change policy at the state level, UILC can
-            connect you with resources, training, and a community of advocates who
-            understand what you are going through and are ready to help.
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae 
+            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean 
+            sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa 
+            nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
+            Ad litora torquent per conubia nostra inceptos himenaeos.
           </p>
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-8">
-            You do not need any experience to get started. UILC offers workshops, peer
-            support groups, and one-on-one assistance to help you understand your rights
-            and take action. Every voice matters — and yours is needed in the fight for
-            an accessible and inclusive Utah.
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae 
+            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean 
+            sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa 
+            nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
+            Ad litora torquent per conubia nostra inceptos himenaeos.
           </p>
-          <LinkButton href="/contact" variant="primary">
+          <LinkButton href="/app/about/advocacy" variant="primary">
             Learn More
           </LinkButton>
         </div>
