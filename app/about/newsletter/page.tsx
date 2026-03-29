@@ -48,10 +48,10 @@ export default function NewsletterPage() {
             <Button variant="primary">Preview of Latest Issue</Button>
             <span className="text-gray-500 text-sm">Q1 2025</span>
           </div>
-          <h2 className="text-2xl font-bold text-black">
+          <h2 className="text-3xl md:text-4xl font-bold text-black">
             Welcome to the UILC newsletter!
           </h2>
-          <p className="text-gray-600 mb-6 max-w-lg">
+          <p className="text-black leading-relaxed py-4">
             Stay updated with UILC news, community events, resources, and program updates.
           </p>
           <Button variant="primary">Subscribe</Button>
@@ -59,7 +59,7 @@ export default function NewsletterPage() {
 
         <div>
           <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-            <h2 className="text-2xl font-bold text-black">
+            <h2 className="text-3xl md:text-4xl font-bold text-black">
               Archieve of Latest Issues
             </h2>
           </header>

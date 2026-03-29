@@ -70,7 +70,7 @@ export default function BoardPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
         <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-          <h2 className="text-2xl font-bold text-black">
+          <h2 className="text-3xl md:text-4xl font-bold text-black">
             Board Members
           </h2>
         </header>
