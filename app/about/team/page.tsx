@@ -159,8 +159,8 @@ export default function TeamPage() {
         <div className="space-y-12">
           {departments.map((dept) => (
             <div key={dept.name}>
-              <header className="border-b-[3px] border-secondary-light pb-2 mb-4">
-                <h2 className="text-2xl font-bold text-black">
+              <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-black">
                   {dept.name}
                 </h2>
               </header>
