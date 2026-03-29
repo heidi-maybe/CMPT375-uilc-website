@@ -44,7 +44,7 @@ export default function BoardPage() {
       <section>
         <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
           <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
-            Advocacy
+            Board of Directors
           </h1>
         </header>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
@@ -69,11 +69,11 @@ export default function BoardPage() {
 
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
-        <div className="border-b-[3px] border-secondary-light pb-2 mb-4">
+        <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
           <h2 className="text-2xl font-bold text-black">
-            Our Core Services
+            Board Members
           </h2>
-        </div>
+        </header>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
           {boardMembers.map((member) => (
