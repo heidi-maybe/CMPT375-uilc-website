@@ -58,7 +58,7 @@ export default function NewsletterPage() {
         </div>
 
         <div>
-          <header className="border-b-[3px] border-secondary-light pb-2 mb-4">
+          <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
             <h2 className="text-2xl font-bold text-black">
               Archieve of Latest Issues
             </h2>
