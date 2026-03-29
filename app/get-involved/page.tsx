@@ -50,7 +50,8 @@ export default function GetInvolvedPage() {
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
         <div className="bg-black  min-h-[280px] sm:min-h-[480px] flex items-center justify-center mb-12">
           <p className="text-white text-3xl font-semibold">Video</p>
-        </div>        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
+        </div>       
+         <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
           Specific Donations
         </h2>
         <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
