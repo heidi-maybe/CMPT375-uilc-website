@@ -15,8 +15,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import LinkButton from "@/components/shared/LinkButton";
-import Card from "@/components/shared/Card"
-import Image from 'next/image';
+import Card from "@/components/shared/Card";
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -36,44 +35,51 @@ export default function GetInvolvedPage() {
       <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
         Get Involved
       </h1>
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-lg text-[var(--color-gray-600)] mb-8">
         There are many ways to support the Utah Independent Living Center and our community.
       </p>
 
-      {/* ── DONATE ───────────────────────────────────────────────────────────
-           TODO: teammate — fill this section out
-      ──────────────────────────────────────────────────────────────────────── */}
+      {/* ── DONATE ── */}
       <section id="donate" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2 ">
+        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
           Donate
         </h2>
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
-        <div className="bg-black  min-h-[280px] sm:min-h-[480px] flex items-center justify-center mb-12">
+
+        {/* Video placeholder */}
+        <div className="bg-[var(--color-gray-900)] min-h-[280px] sm:min-h-[480px] flex items-center justify-center mb-12 rounded-[var(--radius-lg)]">
           <p className="text-white text-3xl font-semibold">Video</p>
-        </div>       
-         <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
-          Specific Donations
-        </h2>
-        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
-        <div className="inline flex">
-          <div className="flex flex-wrap gap-6">
-            <div><Image src="" alt="donation1" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px] p-0"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><Image src="" alt="donation2" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><Image src="" alt="donation3" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><Image src="" alt="donation4" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><Image src="" alt="donation5" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-            <div><Image src="" alt="donation6" className="bg-[var(--color-primary-dark)] h-50 w-full shadow-[var(--shadow-lg)]"></Image><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-
-          </div>
         </div>
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
-          General Donations
-        </h2>
-        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
-          <div className="flex flex-wrap gap-6">
-            <div><img className="bg-[var(--color-primary-dark)] h-50 w-full"></img><Card variant="elevated" className="rounded-none w-[298.8px]"><p>Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations</p></Card></div>
-          </div>
 
+        <h3 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
+          Specific Donations
+        </h3>
+        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {/* TODO: Replace placeholders with real donation categories and images */}
+          {["Advocacy Services", "Equipment Loans", "Skills Training", "Youth Programs", "Housing Assistance", "Peer Support"].map((label) => (
+            <Card key={label} variant="elevated">
+              <div className="bg-[var(--color-primary-dark)] h-48 w-full flex items-center justify-center mb-4 rounded-[var(--radius-md)]">
+                <p className="text-white text-sm">Image placeholder</p>
+              </div>
+              <p className="text-[var(--color-gray-700)] text-sm">{label} — Your donation directly supports this program and the people it serves.</p>
+            </Card>
+          ))}
+        </div>
+
+        <h3 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
+          General Donations
+        </h3>
+        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
+        <Card variant="elevated">
+          <div className="bg-[var(--color-primary-dark)] h-48 w-full flex items-center justify-center mb-4 rounded-[var(--radius-md)]">
+            <p className="text-white text-sm">Image placeholder</p>
+          </div>
+          <p className="text-[var(--color-gray-700)] text-sm">
+            General donations support UILC&apos;s overall mission and allow us to direct funds
+            where they are needed most across all of our programs and services.
+          </p>
+        </Card>
       </section>
 
       {/* ── VOLUNTEER — Tawana's section ───────────────────────────────────── */}
@@ -84,7 +90,7 @@ export default function GetInvolvedPage() {
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
 
         {/* Wireframe-style hero image block */}
-        <div className="bg-black rounded-[var(--radius-lg)] min-h-[280px] sm:min-h-[360px] flex items-center justify-center mb-12">
+        <div className="bg-[var(--color-gray-900)] rounded-[var(--radius-lg)] min-h-[280px] sm:min-h-[360px] flex items-center justify-center mb-12">
           <p className="text-white text-3xl font-semibold">Image</p>
         </div>
 
@@ -234,31 +240,24 @@ export default function GetInvolvedPage() {
         </h2>
         <div className="w-full h-[3px] bg-[var(--color-primary)] mb-10" />
 
-        {/* Sub-section 1: Advocacy */}
         <div className="mb-16">
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex 
-            sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis 
-            convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla 
-            lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
-            Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra 
-            inceptos himenaeos.
+            Advocacy is central to UILC&apos;s mission. We work at the individual, group, and
+            systems level to advance civil rights and equal access for all persons with
+            disabilities on local, state, and federal levels.
           </p>
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae 
-            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean 
-            sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa 
-            nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
-            Ad litora torquent per conubia nostra inceptos himenaeos.
+            Individual advocacy means teaching self-advocacy skills — learning how to
+            communicate and negotiate with agencies, service providers, employers, and others
+            to obtain needed benefits, services, or accommodations.
           </p>
           <p className="text-[var(--color-gray-600)] leading-relaxed mb-8">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae 
-            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean 
-            sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa 
-            nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
-            Ad litora torquent per conubia nostra inceptos himenaeos.
+            Systems advocacy is how UILC works for positive change in the community. Through
+            public awareness activities, we promote and affect changes at every level of
+            government to ensure people with disabilities can participate fully in their
+            communities.
           </p>
-          <LinkButton href="/app/about/advocacy" variant="primary">
+          <LinkButton href="/about/advocacy" variant="primary">
             Learn More
           </LinkButton>
         </div>
