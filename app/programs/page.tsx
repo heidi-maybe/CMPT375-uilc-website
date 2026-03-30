@@ -17,12 +17,13 @@ import transitionIcon from "../../images/nursing-home-transition.svg";
 import placeholderIcon from "../../images/need-image.svg";
 import youthIcon from "../../images/youth-programs.svg";
 import peerIcon from "../../images/peer-support.svg";
+import { StaticImageData } from "next/dist/shared/lib/image-external";
 
 type Service = {
   id: string;
   title: string;
   description: string;
-  icon: any; 
+  icon: StaticImageData; 
 };
 
 const services: Service[] = [
