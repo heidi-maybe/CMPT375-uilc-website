@@ -1,6 +1,6 @@
 "use client";
 
-import Textarea from "@/components/shared/Textarea";
+import Textarea from "@/components/shared/textArea";
 
 export default function TextareaTestPage() {
   return (
