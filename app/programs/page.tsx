@@ -148,7 +148,7 @@ export default function ProgramsPage() {
         Programs & Services
       </h1>
       <p className="text-lg text-gray-600 mb-8">
-        Explore UILC's programs and services for people with disabilities.
+        Explore UILCs programs and services for people with disabilities.
       </p>
 
       {/* TODO: HELP team - Build glossary/directory pattern with:
