@@ -5,19 +5,19 @@
  *
  * NOT a dropdown. Glossary/directory pattern with search bar + alpha sidebar.
  * Contains scroll-to anchors for each program/service:
- *   - Advocacy (#advocacy)
+ *   - Advocacy (#advocacy)---
  *   - Advocacy and Rights (#advocacy-and-rights)
  *   - Assistive Equipment Loans (#assistive-equipment-loans)
  *   - Assistive Technology (#assistive-technology)
  *   - Benefits & Info Counseling (#benefits-info-counseling)
  *   - Classes & Community Outings (#classes-community-outings)
- *   - Community Integration (#community-integration)
- *   - Deaf & ASL Services (#deaf-asl-services)
- *   - Housing Assistance (#housing-assistance)
- *   - Independent Living Training (#independent-living-training)
- *   - Nursing Home Transition (#nursing-home-transition)
- *   - Peer Support (#peer-support)
- *   - Youth Programs (#youth-programs)
+ *   - Community Integration (#community-integration)---
+ *   - Deaf & ASL Services (#deaf-asl-services)---
+ *   - Housing Assistance (#housing-assistance)---
+ *   - Independent Living Training (#independent-living-training)---
+ *   - Nursing Home Transition (#nursing-home-transition) ---
+ *   - Peer Support (#peer-support) ---
+ *   - Youth Programs (#youth-programs)---
  */
 
 import type { Metadata } from "next";
