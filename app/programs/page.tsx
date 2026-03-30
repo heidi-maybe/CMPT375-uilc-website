@@ -30,73 +30,73 @@ const services: Service[] = [
   {
     id: "advocacy",
     title: "Advocacy",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: advocacyIcon,
   },
   {
     id: "assistive-technology",
     title: "Assistive Technology",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: techIcon,
   },
   {
     id: "benefits-counseling",
     title: "Benefits & Counseling",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: benefitsIcon,
   },
   {
     id: "community-integration",
     title: "Community Integration",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: communityIcon,
   },
   {
     id: "classes-outings",
     title: "Classes & Outings",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: classesIcon,
   },
   {
     id: "deaf-asl-services",
     title: "Deaf & ASL Services",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: placeholderIcon,
   },
   {
     id: "equipment-loan-bank",
     title: "Equipment Loan Bank",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: equipmentIcon,
   },
   {
     id: "housing-assistance",
     title: "Housing Assistance",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: housingIcon,
   },
   {
     id: "independent-living-training",
     title: "Independent Living Training",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: trainingIcon,
   },
   {
     id: "nursing-home-transition",
     title: "Nursing Home Transition",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: transitionIcon,
   },
   {
     id: "peer-support",
     title: "Peer Support",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: peerIcon,
   },
   {
     id: "youth-programs",
     title: "Youth Programs",
-    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accomodations.",
+    description: "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
     icon: youthIcon,
   },
 ];
@@ -126,7 +126,7 @@ export default function ProgramsPage() {
       <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
         Programs & Services
       </h1>
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-lg text-[var(--color-gray-600)] mb-8">
         Explore UILCs programs and services for people with disabilities.
       </p>
 
@@ -140,7 +140,7 @@ export default function ProgramsPage() {
           placeholder="Search programs and services..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm"
+          className="w-full rounded-lg border border-[var(--color-gray-300)] px-4 py-3 text-sm"
         />
       </div>
 
@@ -175,7 +175,7 @@ export default function ProgramsPage() {
               </div>
             ))
           ) : (
-            <p className="text-gray-500 text-lg">No matching services found.</p>
+            <p className="text-[var(--color-gray-500)] text-lg">No matching services found.</p>
           )}
         </section>
       </div>

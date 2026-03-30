@@ -1,11 +1,7 @@
 /**
- * Equipment Loans Page
- * Route: /equipment-loans
+ * Nursing Home Transition Page
+ * Route: /programs/nursing-home-transition
  * Team: HELP
- *
- * Utility link (persistent in header).
- * NOTE: Also appears in Programs & Services glossary (/programs#assistive-equipment-loans).
- * This may serve as a shortcut to that section or a standalone page.
  */
 
 import type { Metadata } from "next";
@@ -29,14 +25,14 @@ export default function NursingHomeTransitionPage() {
       <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
         Nursing Home Transition
       </h1>
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-lg text-[var(--color-gray-600)] mb-8">
         This program provides services to people living in nursing homes who want to move out into the community. Services available also help divert individuals living in the community from having to enter a nursing home. The program identifies the needs of participants, helping them make the transition and connects them to appropriate agencies and support systems in the community.
       </p>
 
-      {/* TODO: HELP team - Add equipment catalog, loan process info, request form */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Nursing Home Transition content coming soon</p>
-        <p className="text-gray-400 mt-2">HELP team: Build equipment catalog and loan info here</p>
+      {/* TODO: HELP team - Add detailed transition process info */}
+      <div className="bg-[var(--color-gray-50)] border-2 border-dashed border-[var(--color-gray-300)] rounded-lg p-12 text-center">
+        <p className="text-[var(--color-gray-500)] text-lg font-medium">Nursing Home Transition content coming soon</p>
+        <p className="text-[var(--color-gray-400)] mt-2">HELP team: Build detailed transition info here</p>
       </div>
     </div>
   );
