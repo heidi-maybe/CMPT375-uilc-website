@@ -186,7 +186,7 @@ nvm use 20
 
 ### Changes not showing in the browser
 
-1. Make sure `npm run dev` is still running in your terminal
+1. Make sure ` runnpm dev` is still running in your terminal
 2. Try a hard refresh: `Cmd+Shift+R` (Mac) or `Ctrl+Shift+R` (Windows)
 3. If that doesn't work, stop the server and restart: `Ctrl+C` then `npm run dev`
 
