@@ -43,7 +43,7 @@ export default function BoardPage() {
       </div>
       <section>
         <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
+          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
             Board of Directors
           </h1>
         </header>
@@ -57,11 +57,11 @@ export default function BoardPage() {
               className="object-cover"
             />
           </div>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             Meets monthly, providing governance and direction for the Utah Independent Living Center.
             Membership must be at least 51% people with disabilities.
           </p>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565">801-466-5565</a>.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function BoardPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
         <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-black">
+          <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
             Board Members
           </h2>
         </header>
@@ -78,16 +78,16 @@ export default function BoardPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
           {boardMembers.map((member) => (
             <div key={member.id} className="flex flex-col items-center">
-              <div className="aspect-square overflow-hidden rounded-lg bg-gray-100 mb-4 shadow-sm border border-gray-200">
+              <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)]">
                 <Image
                   src={member.img}
                   alt={member.name}
                   width={250}
                   height={250}
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover"
                 />
               </div>
-              <h3 className="text-xl font-bold text-black">
+              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
                 {member.name}
               </h3>
               <p className="text-[var(--color-gray-800)] font-medium italic">

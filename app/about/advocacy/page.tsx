@@ -31,7 +31,7 @@ export default function AdvocacyPage() {
       </div>
       
       <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
+          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
             Advocacy
           </h1>
       </header>
@@ -45,18 +45,17 @@ export default function AdvocacyPage() {
               width={500}
               height={500}
               className="w-full h-auto"
-              aria-hidden="true"
               />
             </div>
             <div>
-              <p className="text-black mb-4 leading-relaxed">
+              <p className="text-[var(--color-gray-900)] mb-4 leading-relaxed">
                 Advocacy is central to Utah Center for Independent Living&apos;s mission. UILC offers both individual, group, and systems advocacy. Individual advocacy is assisting an individual with a disability to protect his or her rights or to fight for the needed resources. Systems advocacy advances civil rights and equals access for all persons with disabilities on the local, state, and federal levels.
               </p>
-              <p className="text-black mb-4 leading-relaxed">
+              <p className="text-[var(--color-gray-900)] mb-4 leading-relaxed">
                 Individual Advocacy is done by teaching the individual self-advocacy skills. Individuals learn how to communicate and negotiate with agencies, service providers, employers and others in order to obtain needed benefits, services or accommodations.
               </p>
-              <p className="text-black mb-4 leading-relaxed">
-                Systems Advocacy is done when UILC works for a positive change in the community. Through public awarness acitivites, UILC works to promote and affect changes on the local, state, and federal level.
+              <p className="text-[var(--color-gray-900)] mb-4 leading-relaxed">
+                Systems Advocacy is done when UILC works for a positive change in the community. Through public awareness activities, UILC works to promote and affect changes on the local, state, and federal level.
               </p>
             </div>
           </div>

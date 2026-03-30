@@ -105,7 +105,7 @@ const departments: Department[] = [
 function StaffCard({ member }: { member: StaffMember }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="flex-shrink-0 bg-gray-200 rounded overflow-hidden">
+      <div className="flex-shrink-0 bg-[var(--color-gray-200)] rounded overflow-hidden">
         {member.image ? (
           <Image
             src={member.image}
@@ -116,7 +116,7 @@ function StaffCard({ member }: { member: StaffMember }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="w-24 h-24 text-gray-400" fill="currentColor">
+            <svg viewBox="0 0 100 100" className="w-24 h-24 text-[var(--color-gray-400)]" fill="currentColor">
               <circle cx="50" cy="35" r="20" />
               <ellipse cx="50" cy="85" rx="35" ry="25" />
             </svg>
@@ -125,9 +125,9 @@ function StaffCard({ member }: { member: StaffMember }) {
       </div>
       <div className="pt-2">
         <p className="font-semibold text-[var(--color-gray-900)]">{member.name}</p>
-        <p className="text-sm text-gray-600">{member.title}</p>
-        {member.ext && <p className="text-sm text-gray-500">{member.ext}</p>}
-        {member.phone && <p className="text-sm text-gray-500">{member.phone}</p>}
+        <p className="text-sm text-[var(--color-gray-600)]">{member.title}</p>
+        {member.ext && <p className="text-sm text-[var(--color-gray-500)]">{member.ext}</p>}
+        {member.phone && <p className="text-sm text-[var(--color-gray-500)]">{member.phone}</p>}
         {member.email && (
           <a href={`mailto:${member.email}`} className="text-sm text-[var(--color-primary)] hover:underline">
             {member.email}
@@ -151,7 +151,7 @@ export default function TeamPage() {
           />
       </div>
       <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
+          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
             Our Team
           </h1>
       </header>
@@ -160,7 +160,7 @@ export default function TeamPage() {
           {departments.map((dept) => (
             <div key={dept.name}>
               <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-                <h2 className="text-3xl md:text-4xl font-bold text-black">
+                <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
                   {dept.name}
                 </h2>
               </header>

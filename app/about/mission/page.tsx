@@ -52,7 +52,7 @@ export default function MissionPage() {
       </div>
 
       <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-        <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-black inline-block">
+        <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
           Mission & History
         </h1>
       </header>
@@ -61,7 +61,7 @@ export default function MissionPage() {
         
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_180px] gap-6 items-center">
           
-          <div className="w-full bg-black aspect-video flex items-center justify-center text-white text-sm">
+          <div className="w-full bg-[var(--color-gray-900)] aspect-video flex items-center justify-center text-white text-sm">
             Add video here
           </div>
 
@@ -78,9 +78,9 @@ export default function MissionPage() {
 
         <section className="mt-8">
           <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-black">Who Are We</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">Who Are We</h2>
           </header>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             The Utah Independent Living Center (UILC) is part of a nationwide
             network of community-based, non-residential organizations that
             empower people with disabilities to live independently and
@@ -90,9 +90,9 @@ export default function MissionPage() {
 
         <section className="mt-8">
           <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-black">History</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">History</h2>
           </header>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             The UILC was established in 1981 and opened its doors to serve
             people with disabilities in April of 1982. The UILC was the first
             Center for Independent Living in the State of Utah. The center was
@@ -104,9 +104,9 @@ export default function MissionPage() {
 
         <section className="mt-8">
           <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-black">Philosophy</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">Philosophy</h2>
           </header>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             The Independent Living Movement has historical roots in the social
             justice movement, and of other self-empowerment movements in the
             early 1960s. Control over one&apos;s life and choosing for one&apos;s
@@ -118,18 +118,18 @@ export default function MissionPage() {
 
         <section className="mt-8">
           <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-black">Eligibility</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">Eligibility</h2>
           </header>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             A person must have a physical or mental disability which impairs
             activities of daily living and a reasonable expectation must exist
             that UILC&apos;s services will increase independence.
           </p>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             Our services are provided at no cost. We are funded through State
             and Federal Grants and private donations.
           </p>
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             UILC is a 501(c)3 private, non-profit agency. Financial donations
             are gladly accepted. Most donations are tax deductible.
           </p>
@@ -137,29 +137,29 @@ export default function MissionPage() {
 
         <section className="mt-8">
           <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-black">Our Core Services</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">Our Core Services</h2>
           </header>
 
-          <ul className="list-disc pl-6 text-black leading-relaxed mb-4">
+          <ul className="list-disc pl-6 text-[var(--color-gray-900)] leading-relaxed mb-4">
             {coreServices.map((service) => (
               <li key={service}>{service}</li>
             ))}
           </ul>
 
-          <p className="text-black leading-relaxed mb-4">
+          <p className="text-[var(--color-gray-900)] leading-relaxed mb-4">
             We provide our services both at the individual and community levels.
             All services are demand-driven, through our consumers.
           </p>
 
-          <p className="text-black leading-relaxed mb-4">
+          <p className="text-[var(--color-gray-900)] leading-relaxed mb-4">
             Controlling one&apos;s life and minimizing dependence on other are
             central themes in the Independent Living movement. Thus, consumers
-            have a say in the services they receive from the UILC. Elimination
+            have a say in the services they receive from the UILC. Eliminating
             barriers in the community enables people with disabilities to be
             active participants.
           </p>
 
-          <p className="text-black leading-relaxed">
+          <p className="text-[var(--color-gray-900)] leading-relaxed">
             Our services assist people with disabilities to achieve increased
             independence, and include both family and community integration.
             Community advocacy is an essential component of our independent
