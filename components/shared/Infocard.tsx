@@ -23,28 +23,31 @@ export default function Infocard({
         "overflow-hidden ",
         "border border-[var(--color-primary)]",
         "shadow-[var(--shadow-lg)]",
-        "max-w-md",
+        "w-[300px]",
+        "h-[526px]",
         className,
       ].join(" ")}
     >
 
-    // created outline for card with shadow and border  
-      <div className="bg-[var(--color-primary)] text-white px-6 pt-10 pb-12 text-center shadow-gray-700/50">
-        // added image to the card with alt text and size
+    
+      <div className="bg-[var(--color-primary)] text-white px-6 pt-10 pb-12 text-center shadow-gray-700/50 h-[300px]">
+        
         <Image
           src={iconSrc}
           alt={iconAlt}
           width={130}
           height={130}
-          className="mx-auto mb-8"
+          className="mx-auto mb-8 object-contain"
           aria-hidden={iconAlt ? undefined : true}
         />
-        //added title of the card
-        <h3 className="text-5xl font-[var(--font-heading)] font-bold">{title}</h3>
+        
+        <h3 className="text-[36px] leading-[1.2] font-[var(--font-heading)] font-bold pb-6">
+          {title}
+        </h3>
       </div>
-      // Added body portion of the card
-      <div className="bg-[var(--color-gray-100)] px-10 py-14">
-        <p className="text-[25px] line-height-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)]">
+      
+      <div className="bg-[var(--color-gray-100)] px-6 py-6 flex-1 ">
+        <p className="text-[16px] line-height-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)] ">
           {children}
         </p>
       </div>

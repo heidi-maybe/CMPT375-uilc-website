@@ -28,6 +28,16 @@ export default function InfocardTestPage() {
             services or accommodations
           </Infocard>
 
+          <Infocard
+            title="Assistive Technology"
+          > Individuals learn how to communicate and negotiate with agencies, service
+            providers, employers and others in order to obtain needed benefits,
+            services or accommodations blah blah blah blah blah blahblah blah blah blah 
+            blah blahblah blah blah blah blah blahblah blah blah blah blah blah
+            blah blah blah blah blah blah blah blah blah blah blah blah
+            blah blah blah blah blah blah blah blah blah blah blah blah 
+          </Infocard>
+
         </div>
       </section>
 
