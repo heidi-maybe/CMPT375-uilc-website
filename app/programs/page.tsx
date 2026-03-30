@@ -167,7 +167,7 @@ export default function ProgramsPage() {
               <div id={service.id} key={service.id}>
                 <Infocard
                   title={service.title}
-                  iconSrc={service.icon}
+                  iconSrc={service.icon.src}
                   iconAlt={service.title}
                 >
                   {service.description}
