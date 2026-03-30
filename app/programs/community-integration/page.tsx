@@ -13,7 +13,7 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 
 export const metadata: Metadata = {
   title: "Community Integration",
-  description: "Learn about UILC's community integration program.",
+  description: "Learn about UILC&apos;s community integration program.",
 };
 
 export default function CommunityIntegrationPage() {
@@ -47,7 +47,7 @@ export default function CommunityIntegrationPage() {
          </p>
 
         <p className="text-lg text-gray-600 mb-8">
-        *TRAX If you do NOT have a Paratransit pass, bring money for fare: $2.50 each way (exact change). If you absolutely can't ride TRAX, please call UILC.
+        *TRAX If you do NOT have a Paratransit pass, bring money for fare: $2.50 each way (exact change). If you absolutely can&apos;t ride TRAX, please call UILC.
         </p>
 
     </div>
