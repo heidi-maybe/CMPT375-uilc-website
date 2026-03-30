@@ -1,11 +1,7 @@
 /**
- * Equipment Loans Page
- * Route: /equipment-loans
+ * Youth Programs Page
+ * Route: /programs/youth-programs
  * Team: HELP
- *
- * Utility link (persistent in header).
- * NOTE: Also appears in Programs & Services glossary (/programs#assistive-equipment-loans).
- * This may serve as a shortcut to that section or a standalone page.
  */
 
 import type { Metadata } from "next";
@@ -29,26 +25,25 @@ export default function YouthProgramsPage() {
       <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
         Youth Programs
       </h1>
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-lg text-[var(--color-gray-600)] mb-8">
         Assists students with disabilities ages 14 to 22 gain independent living skills for successful transition from high school to community participation.
       </p>
-        <p className="text-lg text-gray-600 mb-4">
-            Some topics this program teaches are:
-        </p>
-        <ul className="list-disc ml-8 mb-8 text-lg text-gray-600 space-y-1">
-            <li>Life skills</li>
-            <li>Money and time management</li>
-            <li>Dating and shopping</li>
-            <li>How to look for and maintain a job</li>
-            <li>Community safety</li>
-            <li>Completing forms for jobs</li>
-            <li>General hygiene</li>
-            <li>Riding the bus, trax, and reading bus schedules</li>
-        </ul>
-        <p className="text-lg text-gray-600">
-        These skills are taught on location in high school classrooms and post-high school classrooms.        </p>
+      <p className="text-lg text-[var(--color-gray-600)] mb-4">
+        Some topics this program teaches are:
+      </p>
+      <ul className="list-disc ml-8 mb-8 text-lg text-[var(--color-gray-600)] space-y-1">
+        <li>Life skills</li>
+        <li>Money and time management</li>
+        <li>Dating and shopping</li>
+        <li>How to look for and maintain a job</li>
+        <li>Community safety</li>
+        <li>Completing forms for jobs</li>
+        <li>General hygiene</li>
+        <li>Riding the bus, trax, and reading bus schedules</li>
+      </ul>
+      <p className="text-lg text-[var(--color-gray-600)]">
+        These skills are taught on location in high school classrooms and post-high school classrooms.
+      </p>
     </div>
   );
 }
-
-       
