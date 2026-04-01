@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import Button from "@/components/shared/Button";
 import Image from "next/image";
-import { Section } from '@/components/shared/Section';
+import Section from '@/components/shared/Section';
 import { NewsletterForm } from '@/components/support/NewsletterForm';
 
 export const metadata: Metadata = {
