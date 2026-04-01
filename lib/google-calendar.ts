@@ -58,7 +58,7 @@ export async function getUpcomingEvents(
     }
 
     const apiKey = process.env.GOOGLE_CALENDAR_API_KEY;
-    const calendarId = process.env.GOOGLE_CALENDAR_ID;
+    const calendarId = process.env.GOOGLE_CALENDAR_SLC_ID;
 
     if (!apiKey || !calendarId) {
         throw new Error(
