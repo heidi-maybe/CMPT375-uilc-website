@@ -13,7 +13,12 @@
 
 > **Project Note:** This codebase currently has **no API routes, no authentication, and no database**. These PRDs include setup instructions for creating your first API routes using the Next.js App Router (`app/api/` convention). The project uses **Next.js 16**, **React 19**, **TypeScript (strict)**, **Tailwind CSS v4**, and the `@/` import alias. Reuse existing shared components from `components/shared/` (Input, Textarea, Select, Button, Card, Alert, etc.) wherever possible.
 
-> **Current Website Context:** The existing uilc.org displays events using **JEvents** (a Joomla calendar extension) on the homepage, with separate sections for Salt Lake and Tooele office calendars. Events include programs like "Pre-Employment Skills", "Connection Core", "Read to Lead", etc. The new site will pull events from **Google Calendar** instead of JEvents, giving UILC a platform-independent event source that works regardless of the CMS. UILC already manages some scheduling in Google Calendar — this integration makes it the single source of truth.
+> **Current Website Context:** The existing uilc.org displays events using **JEvents** (a Joomla calendar extension) on the homepage, with separate sections for Salt Lake and Tooele office calendars. The current site also links out to two **Google Calendars** that are already in use:
+> - **Salt Lake Calendar ID:** `uilc@uilc.org`
+> - **Tooele Calendar ID:** `c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com`
+> - **Timezone:** `America/Denver`
+>
+> The new site will pull events directly from these existing Google Calendars instead of JEvents, making Google Calendar the single source of truth. No new calendars need to be created — the IDs are already known.
 
 ---
 
@@ -113,9 +118,12 @@ This integration makes Google Calendar the single source of truth for events. Th
 | Variable | Description |
 |----------|-------------|
 | `GOOGLE_CALENDAR_API_KEY` | API key for the Google Calendar API (restricted to Calendar API only) |
-| `GOOGLE_CALENDAR_ID` | The public calendar ID (looks like an email: `abc123@group.calendar.google.com`) |
+| `GOOGLE_CALENDAR_SLC_ID` | Salt Lake calendar ID — known value: `uilc@uilc.org` |
+| `GOOGLE_CALENDAR_TOOELE_ID` | Tooele calendar ID — known value: `c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com` |
 
 > ℹ️ **Tip:** For the read-only public calendar path, a simple API key is sufficient — no OAuth required. OAuth is only needed if you implement the staff write path. For the initial version, use API key auth and add OAuth later if the write path is needed.
+>
+> ℹ️ **Calendar IDs are already known** — they were pulled from the current uilc.org website. The only credential that needs to be created is the Google Calendar API key (see Phase 1, Step 1 for instructions).
 
 #### Security Considerations
 
@@ -224,7 +232,8 @@ Content-Type: application/json
 ```bash
 # .env.example — add these lines
 GOOGLE_CALENDAR_API_KEY=
-GOOGLE_CALENDAR_ID=
+GOOGLE_CALENDAR_SLC_ID=uilc@uilc.org
+GOOGLE_CALENDAR_TOOELE_ID=c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com
 ```
 
 **Step 2:** Create the Google Calendar client module.
