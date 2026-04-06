@@ -10,6 +10,8 @@
 
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import  Section  from '@/components/shared/Section';
+import { DonationWidget } from '@/components/support/DonationWidget';
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -17,8 +19,13 @@ export const metadata: Metadata = {
 };
 
 export default function DonatePage() {
+  // The form ID comes from an environment variable so it can differ
+  // between staging and production Bonterra accounts.
+  const formId = process.env.NEXT_PUBLIC_BONTERRA_FORM_ID || '';
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <Section background="white">
+
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -26,18 +33,32 @@ export default function DonatePage() {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
-        Donate
-      </h1>
-      <p className="text-lg text-gray-600 mb-8">
-        Your generous support helps us empower people with disabilities to live independently.
+      <h1 className="mb-4 text-3xl font-bold">Support Our Mission</h1>
+      <p className="mb-8 max-w-2xl text-gray-700">
+        Your donation helps the Utah Independent Living Center provide essential
+        services to people with disabilities in Salt Lake, Tooele, and Summit
+        counties. Every gift makes a difference — thank you for your generosity.
       </p>
 
-      {/* TODO: SUPPORT team - Add donation form/options, impact stats */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Donation page coming soon</p>
-        <p className="text-gray-400 mt-2">SUPPORT team: Build donation form and impact info here</p>
+      {formId ? (
+        <DonationWidget formId={formId} />
+      ) : (
+        <p className="text-gray-600">
+          Online donations are temporarily unavailable. Please call{' '}
+          <a href="tel:8014665900" className="underline">
+            (801) 466-5900
+          </a>{' '}
+          to make a gift.
+        </p>
+      )}
+
+      <div className="mt-8 rounded border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
+        <p>
+          The Utah Independent Living Center is a 501(c)(3) nonprofit
+          organization. Your donation is tax-deductible to the extent allowed
+          by law.
+        </p>
       </div>
-    </div>
+    </Section>
   );
 }
