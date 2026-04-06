@@ -9,6 +9,8 @@
 
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import ContactForm from "@/components/learn/ContactForm";
+import ContactInfo from "@/components/shared/ContactInfo";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -32,11 +34,43 @@ export default function ContactPage() {
         We&apos;d love to hear from you. Reach out by phone, email, or visit us in person.
       </p>
 
-      {/* TODO: ALL teams - Add contact form, phone, email, location map, hours */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Contact page coming soon</p>
-        <p className="text-gray-400 mt-2">Add phone, email, location, and hours here</p>
+
+      {/* Main Contact Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        {/* Left Column: Contact Details (4/12 width) */}
+        <div className="lg:col-span-5 space-y-8">
+          <div>
+            <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-4">
+              Get in Touch
+            </h2>
+            <p className="text-[var(--color-gray-600)]">
+              Have questions about our services in Salt Lake, Tooele, or Summit counties?
+              Reach out and our team will get back to you shortly.
+            </p>
+          </div>
+
+          {/* Use your shared ContactInfo component here */}
+          <div className="bg-white p-6 rounded-xl border border-[var(--color-gray-200)] shadow-sm">
+            <ContactInfo />
+          </div>
+
+          {/* Optional: Add a small note about response times */}
+          <p className="text-sm text-[var(--color-gray-500)] italic">
+            Typical response time: Within 1-2 business days.
+          </p>
+        </div>
+
+        {/* Right Column: The Form (7/12 width) */}
+        <div className="lg:col-span-7 bg-[var(--color-gray-50)] p-8 rounded-xl border border-[var(--color-gray-200)]">
+          <h3 className="text-xl font-semibold text-[var(--color-gray-900)] mb-6">
+            Send an Inquiry
+          </h3>
+          <ContactForm />
+        </div>
+
       </div>
+
     </div>
   );
 }
