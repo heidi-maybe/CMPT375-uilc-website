@@ -20,7 +20,7 @@ export default function InfocardTestPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">infoCard</h2>
-        <div className="flex gap-4 flex-wrap">
+        <div className="flex gap-4">
           <Infocard
             title="Advocacy"
           > Individuals learn how to communicate and negotiate with agencies, service
