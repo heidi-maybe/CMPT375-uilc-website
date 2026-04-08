@@ -10,8 +10,8 @@ export interface CalendarEvent {
     title: string;
     description: string;
     location: string;
-    startDateTime: string; // ISO 8601
-    endDateTime: string;   // ISO 8601
+    startDateTime: string; 
+    endDateTime: string;   
     isAllDay: boolean;
 }
 
@@ -20,19 +20,17 @@ export interface CalendarEvent {
 // For longer caching, consider Vercel KV or ISR (Incremental Static Regeneration).
 let cachedEvents: CalendarEvent[] | null = null;
 let cacheTimestamp = 0;
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const CACHE_TTL_MS = 5 * 60 * 1000; 
 
 function isCacheValid(): boolean {
     return cachedEvents !== null && Date.now() - cacheTimestamp < CACHE_TTL_MS;
 }
 
-// Maps a Google Calendar API event to our CalendarEvent type.
-function mapGoogleEvent(
-    event: Record<string, unknown>
-): CalendarEvent {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapGoogleEvent(event: Record<string, any>): CalendarEvent {
     const start = event.start as { dateTime?: string; date?: string } | undefined;
     const end = event.end as { dateTime?: string; date?: string } | undefined;
-
+   
     // Google uses `dateTime` for timed events and `date` for all-day events
     const isAllDay = !start?.dateTime;
 
@@ -58,57 +56,56 @@ export async function getUpcomingEvents(
     }
 
     const apiKey = process.env.GOOGLE_CALENDAR_API_KEY;
-    const calendarId = process.env.GOOGLE_CALENDAR_SLC_ID;
+    const calendarIds: string[] = [
+        process.env.GOOGLE_CALENDAR_SLC_ID || '',
+        process.env.GOOGLE_CALENDAR_TOOELE_ID || ''
+    ].filter(id => id !== '');
 
-    if (!apiKey || !calendarId) {
-        throw new Error(
-            'Missing GOOGLE_CALENDAR_API_KEY or GOOGLE_CALENDAR_ID. Check .env.local.'
-        );
+    if (!apiKey || calendarIds.length === 0) {
+        throw new Error('Missing GOOGLE_CALENDAR_API_KEY or Calendar IDs.');
     }
 
     try {
-        // Build the Google Calendar API URL.
-        // timeMin: only future events. singleEvents=true: expand recurring events.
-        // orderBy=startTime: chronological order (requires singleEvents=true).
-        const url = new URL(
-            `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`
-        );
-        url.searchParams.set('key', apiKey);
-        url.searchParams.set('timeMin', new Date().toISOString());
-        url.searchParams.set('maxResults', String(maxResults));
-        url.searchParams.set('singleEvents', 'true');
-        url.searchParams.set('orderBy', 'startTime');
+        // 1. Fetch from all calendars in parallel
+        const fetchPromises = calendarIds.map(async (id) => {
+            const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events`);
+            url.searchParams.set('key', apiKey);
+            url.searchParams.set('timeMin', new Date().toISOString());
+            url.searchParams.set('maxResults', String(maxResults));
+            url.searchParams.set('singleEvents', 'true');
+            url.searchParams.set('orderBy', 'startTime');
 
-        const response = await fetch(url.toString());
+            const response = await fetch(url.toString());
+            if (!response.ok) throw new Error(`API error: ${response.status}`);
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error(`[Google Calendar] API error (${response.status}):`, errorText);
-            throw new Error(`Google Calendar API returned ${response.status}`);
-        }
+            const data = await response.json();
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const items = (data.items || []) as Record<string, any>[];
 
-        const data = await response.json();
-        const items = (data.items || []) as Record<string, unknown>[];
+            return items
+                .filter((item) => item.status !== 'cancelled')
+                .map(mapGoogleEvent);
+        });
 
-        // Filter out cancelled events and map to our type
-        const events = items
-            .filter((item) => item.status !== 'cancelled')
-            .map(mapGoogleEvent);
+        // 2. Wait and Flatten
+        const results = await Promise.all(fetchPromises);
+        const combinedEvents = results.flat();
 
-        // Update cache
-        cachedEvents = events;
+        // 3. Sort using the properties from YOUR interface
+        combinedEvents.sort((a, b) => {
+            return new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime();
+        });
+
+        // 4. Final slice and cache update
+        const finalEvents = combinedEvents.slice(0, maxResults);
+        cachedEvents = finalEvents;
         cacheTimestamp = Date.now();
 
-        return events;
+        return finalEvents;
+        
     } catch (error) {
         console.error('[Google Calendar] Failed to fetch events:', error);
-
-        // If we have stale cached data, return it rather than nothing
-        if (cachedEvents) {
-            console.warn('[Google Calendar] Returning stale cached events');
-            return cachedEvents;
-        }
-
+        if (cachedEvents) return cachedEvents;
         return [];
     }
 }
