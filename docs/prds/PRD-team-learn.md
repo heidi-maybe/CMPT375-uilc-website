@@ -264,7 +264,6 @@ This section outlines **what to build and in what order**. Refer to the codebase
 
 1. **Add environment variables** to `.env.local` (with real values) and `.env.example` (with placeholder/known values). See the Environment Variables table above.
 
-<<<<<<< HEAD
 2. **Create `lib/google-calendar.ts`** — a server-side module that fetches events from the Google Calendar API using `fetch` (no SDK needed for read-only access).
    - Define a `CalendarEvent` interface with fields: `id`, `title`, `description`, `location`, `startDateTime` (ISO 8601), `endDateTime` (ISO 8601), `isAllDay` (boolean). This is your app's typed shape, decoupled from Google's response format.
    - Implement a mapping function that converts a raw Google Calendar API event object into your `CalendarEvent` type. Google uses `start.dateTime` for timed events and `start.date` for all-day events — handle both.
@@ -272,14 +271,6 @@ This section outlines **what to build and in what order**. Refer to the codebase
    - Export a `getUpcomingEvents(maxResults?: number)` function that builds the Google Calendar API URL (using the `events.list` endpoint with `timeMin`, `maxResults`, `singleEvents=true`, `orderBy=startTime`), calls it with `fetch`, maps the response, caches it, and returns `CalendarEvent[]`.
    - Filter out cancelled events (where `status === 'cancelled'`).
    - **Reference:** [Google Calendar API events.list docs](https://developers.google.com/calendar/api/v3/reference/events/list), see the Sample Request/Response in section 5 above.
-=======
-```bash
-# .env.example — add these lines
-GOOGLE_CALENDAR_API_KEY=
-GOOGLE_CALENDAR_SLC_ID=uilc@uilc.org
-GOOGLE_CALENDAR_TOOELE_ID=c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com
-```
->>>>>>> 4f5201a (docs(prd): add Google Calendar IDs for SLC and Tooele)
 
 3. **Create `app/api/events/route.ts`** — a `GET` route handler that calls `getUpcomingEvents()` and returns the result as JSON.
    - Set `Cache-Control` headers for CDN caching (e.g., `public, s-maxage=300, stale-while-revalidate=600`).
