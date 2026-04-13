@@ -1,68 +1,44 @@
-// app/equipment-loans/page.tsx
-// Public equipment listing page. Fetches data from the internal API route
-// on the server side (this is a Server Component by default in Next.js App Router).
+/**
+ * Equipment Loans Page
+ * Route: /equipment-loans
+ * Team: HELP
+ *
+ * Utility link (persistent in header).
+ * NOTE: Also appears in Programs & Services glossary (/programs#assistive-equipment-loans).
+ * This may serve as a shortcut to that section or a standalone page.
+ */
 
-import  Section  from '@/components/shared/Section';
-import  Alert  from '@/components/shared/Alert';
-import { EquipmentCard } from '@/components/help/EquipmentCard';
-import type { EquipmentRecord } from '@/lib/airtable';
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import Breadcrumb from "@/components/shared/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: 'Equipment Loan Bank | Utah Independent Living Center',
-  description:
-    'Browse assistive equipment available for loan from the Utah Independent Living Center.',
+  title: "Equipment Loans",
+  description: "Learn about UILC's assistive equipment loan program.",
 };
 
-// Fetch equipment data server-side. This runs at request time (dynamic rendering)
-// because the data changes when staff update loan statuses.
-async function fetchEquipment(): Promise<EquipmentRecord[]> {
-  try {
-    // Use absolute URL in server components. NEXT_PUBLIC_BASE_URL should be set,
-    // but we fall back to localhost for local development.
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/equipment`, {
-      next: { revalidate: 60 }, // ISR: revalidate every 60 seconds
-    });
-
-    if (!res.ok) {
-      throw new Error(`Equipment API returned ${res.status}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error('[EquipmentLoans] Failed to fetch:', error);
-    return [];
-  }
-}
-
-export default async function EquipmentLoansPage() {
-  const equipment = await fetchEquipment();
-
+export default function EquipmentLoansPage() {
   return (
-    <Section background="white">
-      <h1 className="mb-4 text-3xl font-bold">Equipment Loan Bank</h1>
-      <p className="mb-8 max-w-2xl text-gray-700">
-        The UILC maintains a library of assistive equipment available for loan to
-        community members. Browse available items below, then call us at{' '}
-        <a href="tel:8014665900" className="underline">
-          (801) 466-5900
-        </a>{' '}
-        to arrange a loan.
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Equipment Loans" },
+        ]}
+      />
+
+      <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
+        Equipment Loans
+      </h1>
+      <p className="text-lg text-gray-600 mb-8">
+        UILC provides assistive equipment loans to help individuals with disabilities
+        maintain their independence.
       </p>
 
-      {equipment.length === 0 ? (
-        <Alert variant="info">
-          No equipment is currently available. Please check back later or call our
-          office for assistance.
-        </Alert>
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {equipment.map((item) => (
-            <EquipmentCard key={item.id} item={item} />
-          ))}
-        </div>
-      )}
-    </Section>
+      {/* TODO: HELP team - Add equipment catalog, loan process info, request form */}
+      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
+        <p className="text-gray-500 text-lg font-medium">Equipment Loans content coming soon</p>
+        <p className="text-gray-400 mt-2">HELP team: Build equipment catalog and loan info here</p>
+      </div>
+    </div>
   );
 }

@@ -21,15 +21,15 @@ export default function Input({
     id ?? label.toLowerCase().replace(/\s+/g, "-");
 
   const baseStyles =
-    "w-full px-4 py-2 border rounded-md focus-visible:outline-none disabled:bg-[var(--color-gray-100)] disabled:cursor-not-allowed";
+    "w-full px-4 py-2 border rounded-md focus-visible:outline-none disabled:bg-gray-100 disabled:cursor-not-allowed";
 
   // normal border
   const normalStyles =
-    "border-[var(--color-gray-300)] focus-visible:border-[var(--color-primary)]";
+    "border-gray-300 focus-visible:border-blue-500";
 
   // error border
   const errorStyles =
-    "border-[var(--color-error)] focus-visible:border-[var(--color-error)]";
+    "border-red-500 focus-visible:border-red-500";
 
   return (
     <div className="flex flex-col gap-1">
@@ -40,7 +40,7 @@ export default function Input({
       >
         {label}
         {required && (
-          <span className="text-[var(--color-error)]"> *</span>
+          <span className="text-[var(--color-error)]"></span>
         )}
       </label>
 
