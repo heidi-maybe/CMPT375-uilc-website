@@ -24,7 +24,7 @@ export default function Infocard({
         "border border-[var(--color-primary)]",
         "shadow-[var(--shadow-lg)]",
         "w-full sm:w-[300px]",                   // full width on mobile, fixed on sm+
-        "h-[293px] sm:h-[556px]", 
+        "h-[250px] sm:h-[500px]", 
         // "w-[300px]",
         // "h-[526px]",
         className,
@@ -48,7 +48,7 @@ export default function Infocard({
         </h3>
       </div>
       
-      <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-3 sm:py-6 flex-1 h-[143px] sm:h-[256px]">
+      <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-3 sm:py-6 flex-1 h-[100px] sm:h-[200px]">
         <p className="text-[11px] sm:text-[20px] line-height-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)] ">
           {children}
         </p>
