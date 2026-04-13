@@ -31,73 +31,50 @@ interface Department {
 
 const departments: Department[] = [
   {
-    name: "Administration and Management",
+    name: "Leadership & Administrative",
     members: [
-      { name: "Justin Arftsen", title: "Executive Director", ext: "Ext. 202", email: "justina@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Kim Melchie", title: "Executive Director", ext: "Ext. 207", email: "kimm@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Tina Stuart", title: "Fiscal Officer/Transition Coordinator", phone: "Phone: (440) 841-7365", email: "tinas@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Jon Bigelow", title: "IL Program and Resource/Fiscal Manager", ext: "Ext. 273", email: "jonb@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Kathy Self", title: "Grants Manager", ext: "Ext. 21", email: "kathys@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Heather Juarez", title: "Executive and Office Manager", ext: "Ext. 20", email: "heatherj@uilc.org", image:"/images/headshot-placeholder.png"},
+      { name: "Justin Anfinsen", title: "Executive Director", ext: "Ext. 202", email: "justina@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Kim Meichle", title: "Assistant Director", ext: "Ext. 207", email: "kimm@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Kathy Self", title: "Program Director", ext: "Ext. 21", email: "kathys@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Jan Bigelow", title: "IL Program Manager, Office Manager", ext: "Ext. 273", email: "janb@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Heather Devlin-Juarez", title: "Communications & Development Manager", ext: "Ext. 20", email: "heatherj@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Tiffany Montoya", title: "Receptionist", email: "tiffanym@uilc.org", image: "/images/headshot-placeholder.png" }
     ],
   },
   {
-    name: "Deaf Services",
+    name: "Independent Living",
     members: [
-      { name: "Sari Williams", title: "Deaf Acquired IL Specialist", phone: "ASL Video Phone: (385) 346-9501", email: "sariw@uilc.org", image:"/images/headshot-placeholder.png"},
+
+      { name: "Andy Andersen", title: "Independent Living Coordinator, Housing", email: "andya@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Jena van Frankenhijsen", title: "Independent Living Specialist", image: "/images/headshot-placeholder.png", email: "jenaf@uilc.org" },
+      { name: "Nick Reeves", title: "Loan Bank Specialist / Transportation", ext: "Ext. 208", email: "nickr@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Sariah Dowdakin", title: "Community Integration Specialist", ext: "Ext. 219", email: "sariahe@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Sari Williams", title: "Peer Support / Deaf Specialist", phone: "ASL Video Phone: (385) 346-9501", email: "sariw@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Steve Rydalch", title: "Assistive Technology Coordinator", image: "/images/headshot-placeholder.png", email: "stever@uilc.org" },
+      { name: "Susan Andersen", title: "Independent Living Specialist", ext: "Ext. 108", email: "susana@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Toni Makoff", title: "Nursing Home Transition", ext: "Ext. 209", email: "tonim@uilc.org", image: "/images/headshot-placeholder.png" },
+
     ],
   },
+
   {
-    name: "CIP IL Specialist",
+    name: "Youth",
     members: [
-      { name: "Sariah Dewiskin", title: "CIP IL Specialist", ext: "Ext. 219", email: "sariahe@uilc.org", image:"/images/headshot-placeholder.png"},
+      { name: "Annabelle Durham", title: "Youth Specialist", ext: "Ext. 621", email: "annabelled@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Kayla Williams", title: "Youth Specialist", ext: "Ext. 124", email: "kaylaw@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Kathy Self", title: "Youth Program Director", ext: "Ext. 21", email: "kathys@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "KG Oyler", title: "Youth Specialist", ext: "Ext. 621", image: "/images/headshot-placeholder.png", email: "kgo@uilc.org" },
+      { name: "Ryan Barnett", title: "Youth Specialist", ext: "Ext. 108", email: "ryanb@uilc.org", image: "/images/headshot-placeholder.png" },
     ],
   },
+
+
   {
-    name: "Nursing Home Transition Program",
+    name: "Tooele Office",
     members: [
-      { name: "Toni Mekoff", title: "Transition and Outreach Specialist", ext: "Ext. 209", email: "tonim@uilc.org", image:"/images/headshot-placeholder.png"},
-    ],
-  },
-  {
-    name: "Youth Services",
-    members: [
-      { name: "Annabelle Durham", title: "Independent Living Specialist", ext: "Ext. 621", email: "annabelled@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Kayla Williams", title: "Youth Transition Specialist", ext: "Ext. 124", email: "kaylaw@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "KG Dyler", title: "Youth Transition Specialist", ext: "Ext. 621", email: "kgd@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Ryan Barnett", title: "Youth Transition Specialist", ext: "Ext. 108", email: "ryanb@uilc.org", image:"/images/headshot-placeholder.png"},
-    ],
-  },
-  {
-    name: "Outreach & Independent Living Program",
-    members: [
-      { name: "Andy Andersen", title: "Independent Living Services Coordinator", email: "andya@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Susan Andersen", title: "Independent Living Services Specialist", ext: "Ext. 108", email: "susana@uilc.org", image:"/images/headshot-placeholder.png"},
-      { name: "Louann Dittmyer", title: "Independent Living Skills Instructor", ext: "Ext. 205", email: "louannd@uilc.org", image:"/images/headshot-placeholder.png"},
-    ],
-  },
-  {
-    name: "Assistive Technology Program",
-    members: [
-      { name: "NAME", title: "Assistive Technology Coordinator", ext: "Ext. 215", email: "info@uilc.org", image:"/images/headshot-placeholder.png"},
-    ],
-  },
-  {
-    name: "Loan Bank Program",
-    members: [
-      { name: "Tiffany Montoya", title: "Equipment Loan Bank/Driver Dispatcher", ext: "Ext. 201", email: "tiffanym@uilc.org", image:"/images/headshot-placeholder.png"},
-    ],
-  },
-  {
-    name: "Driver",
-    members: [
-      { name: "Nick Reaves", title: "Driver/Community Response", ext: "Ext. 208", email: "nickr@uilc.org", image:"/images/headshot-placeholder.png"},
-    ],
-  },
-  {
-    name: "Tooele Branch",
-    members: [
-      { name: "Teressa Perkins", title: "Independent Living Specialist/Tooele Specialist", phone: "Phone: (435) 843-7353", email: "tooele@uilc.org", image:"/images/headshot-placeholder.png"},
+      { name: "Teresa Perkins", title: "Independent Living Specialist", phone: "Phone: (435) 843-7353", email: "tooele@uilc.org", image: "/images/headshot-placeholder.png" },
+      { name: "Tina Stuart", title: "Office Manager", email: "tinas@uilc.org", image: "/images/headshot-placeholder.png" },
+
     ],
   },
 ];
@@ -148,12 +125,12 @@ export default function TeamPage() {
             { label: "About Us", href: "/about" },
             { label: "Our Team" },
           ]}
-          />
+        />
       </div>
       <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
-            Our Team
-          </h1>
+        <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
+          Our Team
+        </h1>
       </header>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="space-y-12">
