@@ -1,4 +1,3 @@
-
 type QuickLookItem = {
   id: string;
   title: string;
@@ -22,7 +21,7 @@ export default function QuickLook({
         {items.map((item) => (
           <li key={item.id}>
             <a
-              href={'#${item.id}'}
+              href={`#${item.id}`}
               className="text-[var(--color-primary)] hover:underline"
             >
               {item.title}
