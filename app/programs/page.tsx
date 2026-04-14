@@ -18,6 +18,7 @@ import transitionIcon from "../../images/nursing-home-transition.svg";
 import deafIcon from "../../images/deaf-and-asl.svg";
 import youthIcon from "../../images/youth-programs.svg";
 import peerIcon from "../../images/peer-support.svg";
+import referralsIcon from "../../images/information-and-referrals.svg";
 import { StaticImageData } from "next/dist/shared/lib/image-external";
 
 type Service = {
@@ -28,90 +29,69 @@ type Service = {
 };
 
 const services: Service[] = [
-  {
-    id: "advocacy",
-    title: "Advocacy",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: advocacyIcon,
-  },
-  {
-    id: "assistive-technology",
-    title: "Assistive Technology",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: techIcon,
-  },
-  {
-    id: "benefits-counseling",
-    title: "Benefits & Counseling",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: benefitsIcon,
-  },
-  {
-    id: "community-integration",
-    title: "Community Integration",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: communityIcon,
-  },
-  {
-    id: "classes-outings",
-    title: "Classes & Outings",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: classesIcon,
-  },
-  {
-    id: "deaf-asl-services",
-    title: "Deaf & ASL Services",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: deafIcon,
-  },
-  {
-    id: "equipment-loan-bank",
-    title: "Equipment Loan Bank",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: equipmentIcon,
-  },
-  {
-    id: "housing-assistance",
-    title: "Housing Assistance",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: housingIcon,
-  },
-  {
-    id: "independent-living-training",
-    title: "Independent Living Training",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: trainingIcon,
-  },
-  {
-    id: "nursing-home-transition",
-    title: "Nursing Home Transition",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: transitionIcon,
-  },
-  {
-    id: "peer-support",
-    title: "Peer Support",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: peerIcon,
-  },
-  {
-    id: "youth-programs",
-    title: "Youth Programs",
-    description:
-      "Individuals learn how to communicate and negotiate with agencies, service providers, employers, and others in order to obtain needed benefits, services, or accommodations.",
-    icon: youthIcon,
-  },
+ {
+   id: "advocacy",
+   title: "Advocacy",
+   description:
+     "Our Advocacy initiatives help people with disabilities protect their rights and access essential community resources.",
+   icon: advocacyIcon,
+ },
+ {
+   id: "assistive-technology",
+   title: "Assistive Technology",
+   description:
+     "We help individuals to access and fund customized assistive technology.",
+   icon: techIcon,
+ },
+ {
+   id: "community-integration",
+   title: "Community Integration",
+   description:
+     "Recreational and social activities that build community connection and develop skills to access local resources.",
+   icon: communityIcon,
+ },
+ {
+   id: "equipment-loan",
+   title: "Equipment Loan",
+   description:
+     "Individuals can access short-term loans from our extensive inventory of assistive equipment.",
+   icon: equipmentIcon,
+ },
+ {
+   id: "independent-living-skills",
+   title: "Independent Living Skills",
+   description:
+     "We offer classes to build skills, connect with peers, and receive support to live more independently.",
+   icon: trainingIcon,
+ },
+ {
+   id: "information-and-referrals",
+   title: "Information & Referrals",
+   description:
+     "We connect members to vital resources, including: food, transportation, healthcare, housing, and legal support.",
+   icon: referralsIcon,
+ },
+ {
+   id: "nursing-home-transition",
+   title: "Nursing Home Transition & Diversion",
+   description:
+     "Supports individuals in nursing homes transition to independent life and assists those at risk of entering institutional care.",
+   icon: transitionIcon,
+ },
+ {
+   id: "peer-support",
+   title: "Peer Support",
+   description:
+     "Provides peer support that helps individuals participate fully in community life and access the resources they need.",
+   icon: peerIcon,
+ },
+ {
+   id: "youth-programs",
+   title: "Youth Programming",
+   description:
+     "We serve youth with disabilities ages 14–22 across Salt Lake, Summit, and Tooele Counties. We meet young people where they are — going directly into schools to teach independent living skills, and offering our own hands-on classes and social activities that build confidence, community, and job readiness. Our annual summer program for ages 16–22 takes it further with real-world experiences in bus training, job exploration, and community connection.",
+   icon: youthIcon,
+ },
 ];
 
 export default function ProgramsPage() {
@@ -155,7 +135,7 @@ export default function ProgramsPage() {
           placeholder="Search programs and services..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-[var(--color-gray-300)] px-4 py-3 text-sm"
+          className="w-full rounded-lg border border-[var(--color-gray-300)] px-4 py-3 text-lg"
         />
       </div>
 
