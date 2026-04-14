@@ -41,7 +41,7 @@ export default function ContactPage() {
         {/* Left Column: Contact Details (4/12 width) */}
         <div className="lg:col-span-5 space-y-8">
           <div>
-            <p className="text-[var(--color-gray-900)] text-2xl">
+            <p className="text-[var(--color-gray-900)] text-xl">
               We'd love to hear from you. Reach out by phone, email, or visit us in person.
             </p>
           </div>
@@ -69,10 +69,11 @@ export default function ContactPage() {
         </div>
 
         {/* Right Column: The Form (7/12 width) */}
-        <div className="lg:col-span-7 bg-[var(--color-gray-50)] p-8 rounded-xl border border-[var(--color-gray-200)]">
-          <h3 className="text-xl font-semibold text-[var(--color-gray-900)] mb-6">
+        <div className="lg:col-span-7 bg-blue-50 p-8 rounded-xl border border-[var(--color-gray-200)]">
+          <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-6">
             Send an Inquiry
           </h3>
+          <p className="text-200 font-semibold text-[var(--color-gray-900)] mb-6">Typical response time: within 1-2 business days.</p>
           <ContactForm />
         </div>
 
