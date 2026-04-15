@@ -13,7 +13,12 @@
 
 > **Project Note:** This codebase currently has **no API routes, no authentication, and no database**. These PRDs include setup instructions for creating your first API routes using the Next.js App Router (`app/api/` convention). The project uses **Next.js 16**, **React 19**, **TypeScript (strict)**, **Tailwind CSS v4**, and the `@/` import alias. Reuse existing shared components from `components/shared/` (Input, Textarea, Select, Button, Card, Alert, etc.) wherever possible.
 
-> **Current Website Context:** The existing uilc.org displays events using **JEvents** (a Joomla calendar extension) on the homepage, with separate sections for Salt Lake and Tooele office calendars. Events include programs like "Pre-Employment Skills", "Connection Core", "Read to Lead", etc. The new site will pull events from **Google Calendar** instead of JEvents, giving UILC a platform-independent event source that works regardless of the CMS. UILC already manages some scheduling in Google Calendar — this integration makes it the single source of truth.
+> **Current Website Context:** The existing uilc.org displays events using **JEvents** (a Joomla calendar extension) on the homepage, with separate sections for Salt Lake and Tooele office calendars. The current site also links out to two **Google Calendars** that are already in use:
+> - **Salt Lake Calendar ID:** `uilc@uilc.org`
+> - **Tooele Calendar ID:** `c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com`
+> - **Timezone:** `America/Denver`
+>
+> The new site will pull events directly from these existing Google Calendars instead of JEvents, making Google Calendar the single source of truth. No new calendars need to be created — the IDs are already known.
 
 ---
 
@@ -23,7 +28,7 @@
 **Effort Rating:** ⭐ 1
 **Status:** Draft
 **Author:**
-**Last Updated:** 2026-03-30
+**Last Updated:** 2026-04-06
 
 ---
 
@@ -113,9 +118,19 @@ This integration makes Google Calendar the single source of truth for events. Th
 | Variable | Description |
 |----------|-------------|
 | `GOOGLE_CALENDAR_API_KEY` | API key for the Google Calendar API (restricted to Calendar API only) |
-| `GOOGLE_CALENDAR_ID` | The public calendar ID (looks like an email: `abc123@group.calendar.google.com`) |
+| `GOOGLE_CALENDAR_SLC_ID` | Salt Lake calendar ID — known value: `uilc@uilc.org` |
+| `GOOGLE_CALENDAR_TOOELE_ID` | Tooele calendar ID — known value: `c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com` |
+
+```bash
+# .env.example — add these lines
+GOOGLE_CALENDAR_API_KEY=
+GOOGLE_CALENDAR_SLC_ID=uilc@uilc.org
+GOOGLE_CALENDAR_TOOELE_ID=c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com
+```
 
 > ℹ️ **Tip:** For the read-only public calendar path, a simple API key is sufficient — no OAuth required. OAuth is only needed if you implement the staff write path. For the initial version, use API key auth and add OAuth later if the write path is needed.
+>
+> ℹ️ **Calendar IDs are already known** — they were pulled from the current uilc.org website. The only credential that needs to be created is the Google Calendar API key (see Coordinator Setup below).
 
 #### Security Considerations
 
@@ -213,167 +228,54 @@ Content-Type: application/json
 
 ---
 
-### 6. Implementation Guide
+### 6. Coordinator Setup (Lauren)
+
+Before the team can begin development, the following needs to be in place:
+
+1. **Create a Google Cloud project** (or use the existing one) and **enable the Google Calendar API** in the API Library.
+2. **Create an API key** in APIs & Services → Credentials. Restrict it to:
+   - **API restriction:** Google Calendar API only
+   - **Application restriction:** HTTP referrers — add the deployment domain(s) (e.g., `uilc.org`, `*.vercel.app`, `localhost:3000` for local dev)
+3. **Verify the Google Calendars are public.** In Google Calendar settings for both calendars, confirm "Make available to public" is enabled:
+   - **SLC:** `uilc@uilc.org`
+   - **Tooele:** `c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com`
+4. **Test the calendar IDs** with a direct API call to confirm they return events:
+   ```
+   https://www.googleapis.com/calendar/v3/calendars/uilc%40uilc.org/events?key=YOUR_KEY&maxResults=5&singleEvents=true&orderBy=startTime&timeMin=2026-01-01T00:00:00Z
+   ```
+5. **Add environment variables** to the deployment environment (hosting provider env vars):
+   - `GOOGLE_CALENDAR_API_KEY` — the API key created in step 2
+   - `GOOGLE_CALENDAR_SLC_ID` — `uilc@uilc.org`
+   - `GOOGLE_CALENDAR_TOOELE_ID` — `c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com`
+6. **If implementing the write path (Phase 3):**
+   - Create a Google service account in the same Cloud project
+   - Share both Google Calendars with the service account email address (grant "Make changes to events" permission)
+   - Add `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_SERVICE_ACCOUNT_KEY` (base64-encoded private key) to the deployment environment
+
+---
+
+### 7. Implementation Guide
+
+This section outlines **what to build and in what order**. Refer to the codebase and API documentation (linked in Resources) for implementation details. Do not copy-paste scaffolds — write each module yourself so you understand the code.
 
 #### Phase 1: Google Calendar Client & API Route (Day 1)
 
 **Goal:** Create a server-side Google Calendar client and an API route that returns upcoming events.
 
-**Step 1:** Add environment variables to `.env.local` and `.env.example`.
+1. **Add environment variables** to `.env.local` (with real values) and `.env.example` (with placeholder/known values). See the Environment Variables table above.
 
-```bash
-# .env.example — add these lines
-GOOGLE_CALENDAR_API_KEY=
-GOOGLE_CALENDAR_ID=
-```
+2. **Create `lib/google-calendar.ts`** — a server-side module that fetches events from the Google Calendar API using `fetch` (no SDK needed for read-only access).
+   - Define a `CalendarEvent` interface with fields: `id`, `title`, `description`, `location`, `startDateTime` (ISO 8601), `endDateTime` (ISO 8601), `isAllDay` (boolean). This is your app's typed shape, decoupled from Google's response format.
+   - Implement a mapping function that converts a raw Google Calendar API event object into your `CalendarEvent` type. Google uses `start.dateTime` for timed events and `start.date` for all-day events — handle both.
+   - Implement simple in-memory caching with a 5-minute TTL. Store the cached events array and a timestamp. Return cached data if it's still fresh. If the API fails and you have stale cached data, return the stale data rather than nothing.
+   - Export a `getUpcomingEvents(maxResults?: number)` function that builds the Google Calendar API URL (using the `events.list` endpoint with `timeMin`, `maxResults`, `singleEvents=true`, `orderBy=startTime`), calls it with `fetch`, maps the response, caches it, and returns `CalendarEvent[]`.
+   - Filter out cancelled events (where `status === 'cancelled'`).
+   - **Reference:** [Google Calendar API events.list docs](https://developers.google.com/calendar/api/v3/reference/events/list), see the Sample Request/Response in section 5 above.
 
-**Step 2:** Create the Google Calendar client module.
-
-```typescript
-// lib/google-calendar.ts
-// Server-side only — fetches events from Google Calendar API.
-// Uses a simple API key (no OAuth) for read-only public calendar access.
-
-// Represents one event as displayed on the website.
-// Decoupled from Google's API response shape so the rest of the app
-// doesn't depend on Google's field naming.
-export interface CalendarEvent {
-  id: string;
-  title: string;
-  description: string;
-  location: string;
-  startDateTime: string; // ISO 8601
-  endDateTime: string;   // ISO 8601
-  isAllDay: boolean;
-}
-
-// Simple in-memory cache. In a serverless environment (Vercel),
-// this cache lives for the duration of the function instance.
-// For longer caching, consider Vercel KV or ISR (Incremental Static Regeneration).
-let cachedEvents: CalendarEvent[] | null = null;
-let cacheTimestamp = 0;
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-
-function isCacheValid(): boolean {
-  return cachedEvents !== null && Date.now() - cacheTimestamp < CACHE_TTL_MS;
-}
-
-// Maps a Google Calendar API event to our CalendarEvent type.
-function mapGoogleEvent(
-  event: Record<string, unknown>
-): CalendarEvent {
-  const start = event.start as { dateTime?: string; date?: string } | undefined;
-  const end = event.end as { dateTime?: string; date?: string } | undefined;
-
-  // Google uses `dateTime` for timed events and `date` for all-day events
-  const isAllDay = !start?.dateTime;
-
-  return {
-    id: event.id as string,
-    title: (event.summary as string) || 'Untitled Event',
-    description: (event.description as string) || '',
-    location: (event.location as string) || '',
-    startDateTime: start?.dateTime || start?.date || '',
-    endDateTime: end?.dateTime || end?.date || '',
-    isAllDay,
-  };
-}
-
-// Fetches upcoming events from the public Google Calendar.
-// Returns cached data if available and fresh; otherwise fetches from the API.
-export async function getUpcomingEvents(
-  maxResults: number = 20
-): Promise<CalendarEvent[]> {
-  // Return cached events if they're still fresh
-  if (isCacheValid()) {
-    return cachedEvents!;
-  }
-
-  const apiKey = process.env.GOOGLE_CALENDAR_API_KEY;
-  const calendarId = process.env.GOOGLE_CALENDAR_ID;
-
-  if (!apiKey || !calendarId) {
-    throw new Error(
-      'Missing GOOGLE_CALENDAR_API_KEY or GOOGLE_CALENDAR_ID. Check .env.local.'
-    );
-  }
-
-  try {
-    // Build the Google Calendar API URL.
-    // timeMin: only future events. singleEvents=true: expand recurring events.
-    // orderBy=startTime: chronological order (requires singleEvents=true).
-    const url = new URL(
-      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`
-    );
-    url.searchParams.set('key', apiKey);
-    url.searchParams.set('timeMin', new Date().toISOString());
-    url.searchParams.set('maxResults', String(maxResults));
-    url.searchParams.set('singleEvents', 'true');
-    url.searchParams.set('orderBy', 'startTime');
-
-    const response = await fetch(url.toString());
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error(`[Google Calendar] API error (${response.status}):`, errorText);
-      throw new Error(`Google Calendar API returned ${response.status}`);
-    }
-
-    const data = await response.json();
-    const items = (data.items || []) as Record<string, unknown>[];
-
-    // Filter out cancelled events and map to our type
-    const events = items
-      .filter((item) => item.status !== 'cancelled')
-      .map(mapGoogleEvent);
-
-    // Update cache
-    cachedEvents = events;
-    cacheTimestamp = Date.now();
-
-    return events;
-  } catch (error) {
-    console.error('[Google Calendar] Failed to fetch events:', error);
-
-    // If we have stale cached data, return it rather than nothing
-    if (cachedEvents) {
-      console.warn('[Google Calendar] Returning stale cached events');
-      return cachedEvents;
-    }
-
-    return [];
-  }
-}
-```
-
-**Step 3:** Create the API route.
-
-```typescript
-// app/api/events/route.ts
-// Public API route — returns upcoming events from Google Calendar.
-
-import { NextResponse } from 'next/server';
-import { getUpcomingEvents } from '@/lib/google-calendar';
-
-export async function GET() {
-  try {
-    const events = await getUpcomingEvents();
-
-    return NextResponse.json(events, {
-      headers: {
-        // Cache at the CDN level for 5 minutes
-        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
-      },
-    });
-  } catch (error) {
-    console.error('[API /events] Error:', error);
-    return NextResponse.json(
-      { error: 'Unable to load events. Please try again later.' },
-      { status: 500 }
-    );
-  }
-}
-```
+3. **Create `app/api/events/route.ts`** — a `GET` route handler that calls `getUpcomingEvents()` and returns the result as JSON.
+   - Set `Cache-Control` headers for CDN caching (e.g., `public, s-maxage=300, stale-while-revalidate=600`).
+   - Return a 500 with a user-friendly error message if the calendar client throws.
+   - **Reference:** [Next.js Route Handlers docs](https://nextjs.org/docs/app/building-your-application/routing/route-handlers).
 
 ---
 
@@ -381,184 +283,41 @@ export async function GET() {
 
 **Goal:** Build the events listing page using existing shared components.
 
-**Step 1:** Create an event card component.
+1. **Create an `EventCard` component** (e.g., `components/learn/EventCard.tsx`) that displays a single calendar event.
+   - Use the shared `Card` and `Badge` components from `components/shared/`. Browse that directory to see what's available and how they're used elsewhere.
+   - Display: event title (as an `<h3>`), formatted date, time range, location, and description.
+   - Format dates in human-readable form (e.g., "Saturday, April 5, 2026 at 10:00 AM") using `toLocaleDateString` / `toLocaleTimeString` with the `en-US` locale. All times should display in Mountain Time (`America/Denver`).
+   - Handle all-day events (show "All Day" instead of a time range) and events with missing optional fields (location, description).
 
-```typescript
-// components/learn/EventCard.tsx
-'use client';
+2. **Create the events page** at `app/calendar/page.tsx` (or `app/learn/events/page.tsx`).
+   - Check if a placeholder page already exists at that route before creating a new file.
+   - This should be a server component that fetches events from `GET /api/events` using `fetch` with `next: { revalidate: 300 }` for ISR.
+   - Render a list of `EventCard` components.
+   - Handle the empty state: when no events are returned, show the shared `Alert` component with a message like "No upcoming events at this time."
+   - Set page metadata (`title`, `description`) for SEO.
+   - **Reference:** Look at other page components in the `app/` directory for the established patterns.
 
-// Displays a single calendar event. Uses the shared Card component.
-// Formats dates in a human-readable way for the UILC audience.
-
-import { Card } from '@/components/shared/Card';
-import { Badge } from '@/components/shared/Badge';
-import type { CalendarEvent } from '@/lib/google-calendar';
-
-interface EventCardProps {
-  event: CalendarEvent;
-}
-
-// Formats an ISO date string into a readable format.
-// Example: "Saturday, April 5, 2026 at 10:00 AM"
-function formatEventDate(isoString: string, isAllDay: boolean): string {
-  if (!isoString) return 'Date TBD';
-
-  const date = new Date(isoString);
-
-  if (isAllDay) {
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-  }
-
-  return date.toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-}
-
-// Formats a time range like "10:00 AM – 12:00 PM"
-function formatTimeRange(start: string, end: string, isAllDay: boolean): string {
-  if (isAllDay) return 'All Day';
-
-  const startTime = new Date(start).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-  const endTime = new Date(end).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-
-  return `${startTime} – ${endTime}`;
-}
-
-export function EventCard({ event }: EventCardProps) {
-  return (
-    <Card variant="bordered" className="flex flex-col gap-3 p-5">
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="text-lg font-semibold">{event.title}</h3>
-        {event.isAllDay && <Badge variant="default">All Day</Badge>}
-      </div>
-
-      <div className="flex flex-col gap-1 text-sm text-gray-600">
-        <p>
-          <strong>Date:</strong>{' '}
-          {formatEventDate(event.startDateTime, event.isAllDay)}
-        </p>
-        <p>
-          <strong>Time:</strong>{' '}
-          {formatTimeRange(event.startDateTime, event.endDateTime, event.isAllDay)}
-        </p>
-        {event.location && (
-          <p>
-            <strong>Location:</strong> {event.location}
-          </p>
-        )}
-      </div>
-
-      {event.description && (
-        <p className="text-sm text-gray-700">{event.description}</p>
-      )}
-    </Card>
-  );
-}
-```
-
-**Step 2:** Create the events listing page.
-
-```typescript
-// app/calendar/page.tsx (or app/learn/events/page.tsx)
-// Public events page. Fetches upcoming events from the internal API route.
-
-import { Section } from '@/components/shared/Section';
-import { Alert } from '@/components/shared/Alert';
-import { EventCard } from '@/components/learn/EventCard';
-import type { CalendarEvent } from '@/lib/google-calendar';
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Events & Workshops | Utah Independent Living Center',
-  description:
-    'View upcoming workshops, training sessions, and community events from the Utah Independent Living Center.',
-};
-
-async function fetchEvents(): Promise<CalendarEvent[]> {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/events`, {
-      next: { revalidate: 300 }, // ISR: revalidate every 5 minutes
-    });
-
-    if (!res.ok) {
-      throw new Error(`Events API returned ${res.status}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error('[Events Page] Failed to fetch:', error);
-    return [];
-  }
-}
-
-export default async function EventsPage() {
-  const events = await fetchEvents();
-
-  return (
-    <Section background="white">
-      <h1 className="mb-4 text-3xl font-bold">Upcoming Events & Workshops</h1>
-      <p className="mb-8 max-w-2xl text-gray-700">
-        Join us for workshops, training sessions, and community events. All
-        events are free and open to the public unless otherwise noted. Contact us
-        at{' '}
-        <a href="tel:8014665900" className="underline">
-          (801) 466-5900
-        </a>{' '}
-        for more information or to request accommodations.
-      </p>
-
-      {events.length === 0 ? (
-        <Alert variant="info">
-          No upcoming events at this time. Check back soon or follow us on social
-          media for announcements.
-        </Alert>
-      ) : (
-        <div className="flex flex-col gap-6">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
-      )}
-    </Section>
-  );
-}
-```
-
-> ℹ️ **Tip:** The `app/calendar/` route already exists in the codebase as a placeholder. Check its current contents before creating this file.
+> ℹ️ **Tip:** The `app/calendar/` route may already exist in the codebase as a placeholder. Check its current contents before creating this file.
 
 ---
 
-#### Phase 3: Optional — Staff Event Creation Form (Day 2–3, stretch goal)
+#### Phase 3: Optional — Staff Event Creation Form (Days 2–3, stretch goal)
 
 **Goal:** Allow staff to create Google Calendar events from the website.
 
 > ⚠️ **Note:** This phase requires OAuth 2.0 with a Google service account, which is more complex than the API key used for reading. Consider this a stretch goal — the read-only integration (Phases 1–2) is the core deliverable.
 
-**Step 1:** Set up a Google service account.
+1. **Set up a Google service account** (non-code setup):
+   - Go to Google Cloud Console → APIs & Services → Credentials
+   - Create a Service Account
+   - Download the JSON key file
+   - In Google Calendar, share the public calendar with the service account's email address (with "Make changes to events" permission)
+   - Add the service account credentials to environment variables (see Coordinator Setup)
 
-> ℹ️ **Setup steps (non-code):**
-> 1. Go to Google Cloud Console → APIs & Services → Credentials
-> 2. Create a Service Account
-> 3. Download the JSON key file
-> 4. In Google Calendar, share the public calendar with the service account's email address (with "Make changes to events" permission)
-> 5. Add the service account credentials to environment variables
+2. **Create a `POST /api/events` route** (or `POST /api/events/create`) that accepts event details (title, description, location, startDateTime, endDateTime), validates required fields, and calls Google Calendar API `events.insert` using the service account.
+   - Use the `googleapis` npm package for service account authentication (JWT auth with the `calendar.events` scope).
+   - Sanitize all text inputs (strip HTML tags).
+   - **Reference:** [googleapis npm package docs](https://www.npmjs.com/package/googleapis), [Google service account setup guide](https://developers.google.com/calendar/api/quickstart/nodejs).
 
 **Additional Environment Variables for Write Path:**
 
@@ -567,217 +326,40 @@ export default async function EventsPage() {
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | The service account email (e.g., `uilc-calendar@project.iam.gserviceaccount.com`) |
 | `GOOGLE_SERVICE_ACCOUNT_KEY` | The private key from the service account JSON (base64 encoded) |
 
-**Step 2:** Create the event creation API route.
-
-```typescript
-// app/api/events/create/route.ts
-// Staff-only endpoint for creating events in Google Calendar.
-// Requires a Google service account with write access to the calendar.
-// TODO: Add proper staff authentication before deploying.
-
-import { NextRequest, NextResponse } from 'next/server';
-import { google } from 'googleapis';
-
-interface CreateEventRequest {
-  title: string;
-  description: string;
-  location: string;
-  startDateTime: string; // ISO 8601
-  endDateTime: string;   // ISO 8601
-}
-
-export async function POST(request: NextRequest) {
-  try {
-    const body: CreateEventRequest = await request.json();
-
-    // Validate required fields
-    if (!body.title || !body.startDateTime || !body.endDateTime) {
-      return NextResponse.json(
-        { error: 'Title, start date, and end date are required.' },
-        { status: 400 }
-      );
-    }
-
-    // Set up service account auth
-    const auth = new google.auth.JWT(
-      process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-      undefined,
-      // The key is base64-encoded in the env var to handle newlines
-      Buffer.from(process.env.GOOGLE_SERVICE_ACCOUNT_KEY || '', 'base64').toString('utf-8'),
-      ['https://www.googleapis.com/auth/calendar.events']
-    );
-
-    const calendar = google.calendar({ version: 'v3', auth });
-
-    const event = await calendar.events.insert({
-      calendarId: process.env.GOOGLE_CALENDAR_ID,
-      requestBody: {
-        summary: body.title.replace(/<[^>]*>/g, '').trim(),
-        description: body.description?.replace(/<[^>]*>/g, '').trim() || '',
-        location: body.location?.replace(/<[^>]*>/g, '').trim() || '',
-        start: {
-          dateTime: body.startDateTime,
-          timeZone: 'America/Denver',
-        },
-        end: {
-          dateTime: body.endDateTime,
-          timeZone: 'America/Denver',
-        },
-      },
-    });
-
-    console.info(`[Calendar] Event created: ${event.data.id}`);
-
-    return NextResponse.json({
-      success: true,
-      eventId: event.data.id,
-      message: 'Event created successfully.',
-    });
-  } catch (error) {
-    console.error('[Calendar] Failed to create event:', error);
-    return NextResponse.json(
-      { error: 'Failed to create event. Please try again.' },
-      { status: 500 }
-    );
-  }
-}
-```
-
-> ⚠️ **Security note (OWASP A01 — Broken Access Control):** The event creation endpoint has no authentication. Before deploying the write path, add staff authentication (e.g., NextAuth.js session check or a shared staff API key). Without this, anyone could create events on UILC's calendar.
+> ⚠️ **Security note (OWASP A01 — Broken Access Control):** The event creation endpoint must have authentication before deploying. Add staff authentication (e.g., NextAuth.js session check or a shared staff API key). Without this, anyone could create events on UILC's calendar.
 
 ---
 
-### 7. Testing Requirements
+#### Phase 4: Testing (Day 2–3)
+
+**Goal:** Verify the integration works correctly and handles edge cases.
+
+1. **Unit test `lib/google-calendar.ts`:**
+   - Test the mapping function with: a timed event, an all-day event, an event with missing optional fields (no description, no location), and a cancelled event (should be filtered out).
+   - Test `getUpcomingEvents`: mock `fetch` to return a sample Google Calendar response, assert the returned array has the correct length and typed shape. Test API error (mock a 500 response) — should return empty array or stale cache. Test cache behavior — call twice, assert `fetch` is only called once.
+
+2. **Unit test the `EventCard` component** (or its date-formatting helpers):
+   - Test date formatting with various inputs: timed event, all-day event, missing date string.
+   - Test time range formatting.
+
+3. **Integration test `GET /api/events`:**
+   - Mock `getUpcomingEvents`. Assert the response is a JSON array with a 200 status. Assert a 500 status when the calendar client throws.
+
+4. **E2E test the events page:**
+   - Navigate to `/calendar` (or wherever the page lives), verify event cards render with title, date, and location.
+   - Test the empty state: when no events are returned, verify the "no upcoming events" message appears.
 
 > ℹ️ **Note:** This project does not currently have Jest or Playwright installed. See the Help team PRD for testing framework setup instructions.
-
-#### Unit Tests
-
-- **`lib/google-calendar.ts` — `mapGoogleEvent`:** Test with timed events, all-day events, events with missing fields, and cancelled events.
-- **`lib/google-calendar.ts` — `getUpcomingEvents`:** Mock `fetch`. Test successful response, API error, and cache behavior (second call returns cached data).
-- **`components/learn/EventCard.tsx` — date formatting:** Test `formatEventDate` and `formatTimeRange` with various date strings, time zones, and the all-day flag.
-
-#### Integration Tests
-
-- **`GET /api/events`:** Mock `getUpcomingEvents`. Assert the response is a JSON array. Assert 500 when the Google API is unreachable.
-- **`POST /api/events/create` (if implemented):** Mock the Google Calendar API. Assert valid input returns 200. Assert missing title returns 400.
-
-#### E2E Tests
-
-- **Events page happy path:** Navigate to `/calendar` (or `/learn/events`), verify event cards render with title, date, and location.
-- **Empty state:** When no events are returned, verify the "no upcoming events" message appears.
-
-#### Example Test File
-
-```typescript
-// __tests__/lib/google-calendar.test.ts
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
-
-// Mock fetch globally for these tests
-const mockFetch = jest.fn() as jest.MockedFunction<typeof fetch>;
-global.fetch = mockFetch;
-
-// Set required env vars
-process.env.GOOGLE_CALENDAR_API_KEY = 'test-api-key';
-process.env.GOOGLE_CALENDAR_ID = 'test-calendar@group.calendar.google.com';
-
-describe('getUpcomingEvents', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    // Reset the module to clear the in-memory cache between tests
-    jest.resetModules();
-  });
-
-  it('returns mapped events from the Google Calendar API', async () => {
-    const { getUpcomingEvents } = await import('@/lib/google-calendar');
-
-    mockFetch.mockResolvedValueOnce(
-      new Response(
-        JSON.stringify({
-          items: [
-            {
-              id: 'evt001',
-              summary: 'Workshop',
-              description: 'A test workshop',
-              location: 'UILC Office',
-              status: 'confirmed',
-              start: { dateTime: '2026-04-05T10:00:00-06:00' },
-              end: { dateTime: '2026-04-05T12:00:00-06:00' },
-            },
-          ],
-        }),
-        { status: 200 }
-      )
-    );
-
-    const events = await getUpcomingEvents();
-
-    expect(events).toHaveLength(1);
-    expect(events[0].title).toBe('Workshop');
-    expect(events[0].location).toBe('UILC Office');
-    expect(events[0].isAllDay).toBe(false);
-  });
-
-  it('returns an empty array when the API fails', async () => {
-    const { getUpcomingEvents } = await import('@/lib/google-calendar');
-
-    mockFetch.mockResolvedValueOnce(
-      new Response('Internal Server Error', { status: 500 })
-    );
-
-    const events = await getUpcomingEvents();
-    expect(events).toEqual([]);
-  });
-});
-```
-
-#### Mock Data Guidance
-
-```typescript
-// __tests__/fixtures/google-calendar.ts
-// Synthetic Google Calendar API responses for testing.
-
-export const mockGoogleCalendarResponse = {
-  kind: 'calendar#events',
-  summary: 'UILC Test Calendar',
-  items: [
-    {
-      id: 'evt_test_001',
-      summary: 'Assistive Technology Workshop',
-      description: 'Learn about AT tools.',
-      location: 'UILC Main Office, 3445 S Main St, SLC',
-      status: 'confirmed',
-      start: { dateTime: '2026-04-05T10:00:00-06:00', timeZone: 'America/Denver' },
-      end: { dateTime: '2026-04-05T12:00:00-06:00', timeZone: 'America/Denver' },
-    },
-    {
-      id: 'evt_test_002',
-      summary: 'Annual Open House',
-      description: 'Come visit!',
-      location: 'UILC Main Office',
-      status: 'confirmed',
-      start: { date: '2026-04-12' },
-      end: { date: '2026-04-12' },
-    },
-  ],
-};
-
-export const mockEmptyCalendarResponse = {
-  kind: 'calendar#events',
-  summary: 'UILC Test Calendar',
-  items: [],
-};
-```
 
 ---
 
 ### 8. Accessibility & Compliance Notes
 
-- **Event cards:** Each event card uses proper heading hierarchy (`<h3>` for event title under the page's `<h1>`). Date, time, and location are wrapped in `<p>` elements with bold labels for clarity.
-- **Time formatting:** Dates are formatted in plain English (e.g., "Saturday, April 5, 2026 at 10:00 AM") rather than ISO format. This benefits all users, especially those using screen readers.
-- **Empty state:** The "no upcoming events" message uses the Alert component with `role="alert"`, ensuring screen readers announce it.
+- **Event cards:** Each event card should use proper heading hierarchy (`<h3>` for event title under the page's `<h1>`). Date, time, and location should be wrapped in `<p>` elements with bold labels for clarity.
+- **Time formatting:** Dates should be formatted in plain English (e.g., "Saturday, April 5, 2026 at 10:00 AM") rather than ISO format. This benefits all users, especially those using screen readers.
+- **Empty state:** The "no upcoming events" message should use the Alert component with `role="alert"`, ensuring screen readers announce it.
 - **Keyboard navigation:** Event cards are not interactive (no click handlers), so they don't need to be focusable. If links are added to events (e.g., "Register" links), those links must be keyboard-accessible.
-- **Color and contrast:** All text uses the project's design tokens, which have been verified for WCAG 2.1 AA compliance. The Badge component's text is readable on its background.
+- **Color and contrast:** All text should use the project's design tokens, which have been verified for WCAG 2.1 AA compliance.
 - **No PII:** This integration only displays event data (titles, dates, locations, descriptions). No personal information is collected or displayed. No special data handling requirements.
 
 ---
@@ -807,4 +389,212 @@ export const mockEmptyCalendarResponse = {
 - [Google Cloud Console — API Credentials](https://console.cloud.google.com/apis/credentials) — Where to create and restrict API keys
 - [Google Calendar API — Events: list](https://developers.google.com/calendar/api/v3/reference/events/list) — Specific endpoint documentation for listing events
 - [googleapis npm package](https://www.npmjs.com/package/googleapis) — Official Google API client for Node.js (needed if implementing the write path with service account auth)
+- [Next.js Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers) — How API routes work in the App Router
 - [Next.js ISR (Incremental Static Regeneration)](https://nextjs.org/docs/app/building-your-application/data-fetching/incremental-static-regeneration) — How to cache and revalidate server-rendered data in Next.js
+
+---
+---
+
+## PRD: Email Inquiry Form — Contact Page Integration
+
+**Team:** Learn
+**Effort Rating:** ⭐⭐ 2
+**Status:** Draft
+**Author:**
+**Last Updated:** 2026-04-06
+
+---
+
+### 1. Overview
+
+The UILC contact page currently provides address, phone, and office hours but does not offer a way for visitors to submit inquiries directly from the website. This integration adds an embedded email inquiry form to the `/contact` page, powered by a free transactional email service. When a visitor fills out the form and submits it, the message is delivered to UILC's designated inbox so staff can respond.
+
+The goal is a simple, accessible contact form — not a full marketing email platform. The form collects a visitor's name, email, subject, and message, then sends it server-side via the email service's API.
+
+> ℹ️ **Service Selection:** The team should evaluate free-tier email services and recommend one. Good options include:
+> - **Resend** — 3,000 emails/month free, simple REST API, excellent developer docs
+> - **Brevo (formerly Sendinblue)** — 300 emails/day free, REST API + SMTP
+> - **SendGrid** — 100 emails/day free forever
+> - **Mailchimp Transactional (Mandrill)** — 500 emails/day on free tier (requires Mailchimp account)
+>
+> Choose based on: free tier limits, API simplicity, and ease of setup. Document your choice and reasoning in your PR description.
+
+---
+
+### 2. Goals & Non-Goals
+
+**Goals:**
+- Add a contact/inquiry form to the existing `/contact` page
+- Send form submissions as emails to UILC's designated contact inbox via an email service API
+- Validate inputs on both client and server side (name, email, subject, message are all required)
+- Provide clear success/error feedback to the user after submission
+- Protect the form from spam using a honeypot field and/or rate limiting (no CAPTCHAs — accessibility concern)
+
+**Non-Goals:**
+- Building a newsletter signup form — that's handled by the Brevo integration (Help team)
+- Storing inquiry data in a database — emails are the record
+- Auto-responding to the sender — staff will reply manually from their inbox
+- Building a ticketing or case management system
+
+---
+
+### 3. User Stories
+
+> As a **community member**, I want to send a question or request to UILC directly from their website so that I don't have to open my own email client or make a phone call.
+
+> As a **UILC staff member**, I want website inquiries to arrive in our regular email inbox so that I can respond using the tools I already use without learning a new system.
+
+> As a **developer maintaining this integration**, I want the email service API key to be managed server-side and the form to include spam protection so that the endpoint cannot be abused to send unsolicited emails.
+
+> As a **community member with a disability**, I want the contact form to be fully accessible with proper labels, error messages, and keyboard navigation so that I can submit my inquiry regardless of how I interact with websites.
+
+---
+
+### 4. Technical Architecture
+
+#### System Diagram (Data Flow)
+
+1. Visitor navigates to the `/contact` page.
+2. The page renders a contact form using existing shared components (Input, Textarea, Button, Alert).
+3. Visitor fills out the form: name, email, subject, message. A hidden honeypot field is included for spam detection.
+4. Browser sends `POST /api/contact` with the form data.
+5. The API route validates all fields server-side (required fields, email format, honeypot check).
+6. If validation passes, the API route calls the email service's REST API to send the message to UILC's inbox.
+7. The email service delivers the message.
+8. The API route returns success/error to the browser.
+9. The form displays a confirmation message or error alert.
+
+#### Data Flow Table
+
+| Step | Actor | Action | System | Data Passed |
+|------|-------|--------|--------|-------------|
+| 1 | Visitor | Loads contact page | Browser → Next.js | Page request |
+| 2 | Visitor | Fills out form | Browser | Name, email, subject, message |
+| 3 | Browser | Submits form | Browser → API Route | `POST` with form fields + honeypot |
+| 4 | API Route | Validates input | Next.js Server | Field checks, honeypot check |
+| 5 | API Route | Sends email | API Route → Email Service API | API call with to/from/subject/body |
+| 6 | Email Service | Delivers message | Email Service → UILC Inbox | Email |
+| 7 | API Route | Returns result | API Route → Browser | Success or error JSON |
+
+#### Client-Side vs. Server-Side Responsibilities
+
+| Responsibility | Side | Rationale |
+|----------------|------|-----------|
+| Form rendering and client validation | **Client** | Interactive form with real-time feedback |
+| Email service API calls | **Server only** | API key must never reach the browser |
+| Input validation and sanitization | **Server** | Never trust client-side validation alone |
+| Honeypot / spam detection | **Server** | Check the hidden field value server-side |
+| Rate limiting | **Server** | Prevent abuse of the email endpoint |
+
+#### Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `EMAIL_SERVICE_API_KEY` | API key for the chosen email service |
+| `CONTACT_EMAIL_TO` | UILC's designated inbox for receiving inquiries (e.g., `info@uilc.org`) |
+| `CONTACT_EMAIL_FROM` | The "from" address for sent emails (e.g., `noreply@uilc.org` — must be a verified sender domain) |
+
+#### Security Considerations
+
+> ⚠️ **Security note:** The email API key grants the ability to send emails. Store it exclusively in `.env.local` and verify it is listed in `.gitignore`. Never import the email client in a `"use client"` file.
+
+> ⚠️ **Security note (OWASP A07 — Injection):** Sanitize all form inputs before including them in the email body. Strip HTML tags and limit field lengths to prevent injection or abuse.
+
+> ⚠️ **Security note:** Implement rate limiting on the `POST /api/contact` endpoint (e.g., max 5 submissions per IP per hour) to prevent the form from being used as a spam relay.
+
+---
+
+### 5. Implementation Guide
+
+This section outlines **what to build and in what order**. Refer to the codebase and service documentation (linked in Resources) for implementation details.
+
+#### Phase 1: Service Selection & Setup (Day 1)
+
+1. **Research email services.** Compare the free-tier options listed in the Overview. Read each provider's quickstart docs. Pick one and document why in your PR.
+2. **Sign up for the chosen service.** Create an account and generate an API key.
+3. **Submit the API key and service details to Lauren** so she can add them to the deployment environment. Add the variable names to `.env.example` (without real values).
+
+> 📋 **Coordinator Setup (Lauren):** Once the team selects a service, the following needs to happen:
+> - Create the email service account (or have the team do it and share the API key securely)
+> - Verify the sender domain (`uilc.org`) in the email service's dashboard — this is required for deliverability
+> - Add the `EMAIL_SERVICE_API_KEY`, `CONTACT_EMAIL_TO`, and `CONTACT_EMAIL_FROM` values to the deployment environment (`.env.local` or hosting provider env vars)
+> - Confirm which inbox should receive inquiries (e.g., `info@uilc.org`)
+
+#### Phase 2: API Route (Day 1)
+
+1. **Create `lib/email.ts`** — a server-side utility that wraps the email service's REST API. This module should export a `sendEmail` function that accepts `to`, `from`, `replyTo`, `subject`, and `text` parameters.
+   - **Reference:** Look at how `lib/google-calendar.ts` (from the Calendar PRD) structures its API client — same pattern of a server-side module that calls an external API with env-var credentials.
+   - **Reference:** Your chosen email service's Node.js quickstart will show the exact `fetch` call or SDK usage.
+2. **Create `app/api/contact/route.ts`** — the `POST` handler that receives form data, validates it, and calls `sendEmail`.
+   - **Reference:** Look at the `app/api/events/route.ts` pattern from the Calendar PRD for how API routes are structured in this project.
+   - Include: required field validation, basic email format regex, HTML tag stripping on all text fields, field length limits.
+   - Include: a honeypot check — if a field named `_honeypot` has a value, return 200 silently without sending (bots fill hidden fields).
+   - Include: simple rate limiting per IP (in-memory map is fine for this scale).
+3. **Set the `replyTo` field** to the visitor's email address so staff can hit "Reply" and respond directly.
+
+#### Phase 3: Contact Form UI (Day 2)
+
+1. **Create `components/learn/ContactForm.tsx`** — a `"use client"` form component.
+   - **Reference:** Browse `components/shared/` for existing `Input`, `Textarea`, `Button`, and `Alert` components. Use these — do not build your own form elements.
+   - Fields: name (text), email (email), subject (text), message (textarea), plus a hidden honeypot input.
+   - Handle loading, success, and error states. Show the Alert component for feedback.
+2. **Add the form to the existing `/contact` page.** Find the current contact page (`app/contact/page.tsx` or similar) and add `<ContactForm />` alongside the existing address/phone/hours content.
+
+#### Phase 4: Testing (Day 2–3)
+
+1. **Unit test** the API route: mock `sendEmail`, test valid submission, missing fields (→ 400), honeypot filled (→ silent 200), rate limiting.
+2. **E2E test:** Navigate to `/contact`, fill out the form, submit, verify the success message appears.
+   - **Reference:** See the testing setup instructions in the Help team PRD if Jest/Playwright aren't installed yet.
+
+---
+
+### 6. Testing Requirements
+
+#### Unit Tests
+
+- **`lib/email.ts`:** Mock the email service API. Test successful send and error handling.
+- **`app/api/contact/route.ts`:** Test validation (missing fields → 400), honeypot detection (filled → 200 but no email), rate limiting (6th request → 429), and successful submission.
+
+#### E2E Tests
+
+- **Contact form happy path:** Navigate to `/contact`, fill all fields, submit, verify success alert.
+- **Validation:** Submit with empty fields, verify error feedback.
+
+---
+
+### 7. Accessibility & Compliance Notes
+
+- **Form labels:** Every input must have an associated `<label>` — use the shared Input/Textarea components which handle this.
+- **Honeypot field:** Must be hidden with `aria-hidden="true"` and `tabIndex={-1}` so it's invisible to screen readers and keyboard users.
+- **Error/success messages:** Use the Alert component (`role="alert"`) so screen readers announce them.
+- **No CAPTCHA:** CAPTCHAs are accessibility barriers. Use honeypot + rate limiting instead.
+- **No PII stored:** Form data is sent as email only, not persisted in any database.
+
+---
+
+### 8. Definition of Done (DoD)
+
+- [ ] Email service selected and documented (with reasoning for the choice)
+- [ ] All environment variables documented in `.env.example`
+- [ ] No API keys committed to source control
+- [ ] Contact form renders on the `/contact` page with name, email, subject, and message fields
+- [ ] Form submission sends an email to UILC's designated inbox
+- [ ] Staff can reply directly to the visitor's email (via `replyTo`)
+- [ ] Honeypot spam protection implemented and tested
+- [ ] Rate limiting on the API endpoint
+- [ ] Server-side input validation and HTML sanitization
+- [ ] Success and error feedback displayed to the user
+- [ ] Accessible: form passes axe-core scan with zero critical violations
+- [ ] Unit and integration tests pass
+- [ ] Code reviewed by at least one other team member
+
+---
+
+### 9. Resources & Further Reading
+
+- [Resend Documentation](https://resend.com/docs) — Simple email API with generous free tier (3,000/month)
+- [Brevo SMTP & API Docs](https://developers.brevo.com/) — REST API for transactional email
+- [SendGrid Email API Quickstart (Node.js)](https://docs.sendgrid.com/for-developers/sending-email/quickstart-nodejs) — Node.js quickstart for transactional email
+- [Mailchimp Transactional API](https://mailchimp.com/developer/transactional/api/) — Transactional email API docs
+- [Next.js Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers) — How API routes work in the App Router
+- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — Server-side validation best practices

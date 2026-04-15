@@ -7,10 +7,10 @@ interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const variantStyles = {
-  info:    "bg-[var(--color-info-light)] border-l-4 border-[var(--color-info)] text-[var(--color-info)]",
+  info: "bg-[var(--color-info-light)] border-l-4 border-[var(--color-info)] text-[var(--color-black)]",
   success: "bg-[var(--color-success-light)] border-l-4 border-[var(--color-success)] text-[var(--color-success)]",
   warning: "bg-[var(--color-warning-light)] border-l-4 border-[var(--color-warning)] text-[var(--color-warning)]",
-  error:   "bg-[var(--color-error-light)] border-l-4 border-[var(--color-error)] text-[var(--color-error)]",
+  error: "bg-[var(--color-error-light)] border-l-4 border-[var(--color-error)] text-[var(--color-error)]",
 };
 
 const baseStyles = "p-3 md:p-4 flex items-start gap-2 text-sm";
