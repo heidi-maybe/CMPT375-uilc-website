@@ -22,6 +22,7 @@ export default function Infocard({
       className={[
         "overflow-hidden ",
         "border border-[var(--color-primary)]",
+        "rounded-lg",
         "shadow-[var(--shadow-lg)]",
         "w-full sm:w-[300px]",                   // full width on mobile, fixed on sm+
         "h-[250px] sm:h-[500px]", 
@@ -32,24 +33,24 @@ export default function Infocard({
     >
 
     
-      <div className="bg-[var(--color-primary)] text-white px-3 sm:px-6 pt-5 sm:pt-10 pb-3 sm:pb-12 text-center shadow-gray-700/50 h-[150px] sm:h-[300px]">
+      <div className="bg-[var(--color-primary)] text-white px-3 sm:px-6 pt-5 sm:pt-10 pb-3 sm:pb-12 text-center shadow-[var(--shadow-lg)] h-[150px] sm:h-[300px]">
         
         <Image
           src={iconSrc}
           alt={iconAlt}
-          width={130}
-          height={130}
-          className="mx-auto mb-4 sm:mb-8 object-contain w-[65px] h-[65px] sm:w-[130px] sm:h-[130px]"
+          width={136}
+          height={136}
+          className="mx-auto mb-4 sm:mb-8 object-contain w-[68px] h-[68px] sm:w-[136px] sm:h-[136px]"
           aria-hidden={iconAlt ? undefined : true}
         />
         
-        <h3 className="text-[18px] sm:text-[36px] leading-[1.2] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 text-center">
+        <h3 className="text-[17px] sm:text-[34px] leading-[1.2] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 text-center">
           {title}
         </h3>
       </div>
       
       <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-3 sm:py-6 flex-1 h-[100px] sm:h-[200px]">
-        <p className="text-[11px] sm:text-[20px] line-height-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)] ">
+        <p className="text-[11px] sm:text-[20px] leading-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)] ">
           {children}
         </p>
       </div>
