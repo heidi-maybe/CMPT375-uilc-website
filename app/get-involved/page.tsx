@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import LinkButton from "@/components/shared/LinkButton";
 import Card from "@/components/shared/Card";
+import Badge from "@/components/shared/Badge";
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -186,47 +187,59 @@ export default function GetInvolvedPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           <Card variant="bordered" className="h-full flex flex-col">
-            <h3 className="text-xl font-semibold text-[var(--color-primary)] mb-3">
-              Community Partners
-            </h3>
-            <p className="text-[var(--color-gray-600)] mb-4">
-              Connect with our network of housing partners, service providers, and
-              community organizations dedicated to independent living.
-            </p>
-            <div className="mt-auto pt-2">
-              <LinkButton href="/programs" className="text-[var(--color-primary)] font-semibold hover:underline">
-                Explore Partners →
-              </LinkButton>
+            <div className="flex flex-col gap-3 h-full">
+              <Badge variant="primary" className="self-start">Community</Badge>
+              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                Community Partners
+              </h3>
+              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
+              <p className="text-[var(--color-gray-600)]">
+                Connect with our network of housing partners, service providers, and
+                community organizations dedicated to independent living.
+              </p>
+              <div className="mt-auto pt-4">
+                <LinkButton href="/programs" variant="primary" size="sm">
+                  Explore Partners →
+                </LinkButton>
+              </div>
             </div>
           </Card>
 
           <Card variant="bordered" className="h-full flex flex-col">
-            <h3 className="text-xl font-semibold text-[var(--color-primary)] mb-3">
-              Businesses and Sponsorship
-            </h3>
-            <p className="text-[var(--color-gray-600)] mb-4">
-              Support our mission through corporate partnerships, grants, and
-              philanthropic initiatives. Learn about sponsorship opportunities.
-            </p>
-            <div className="mt-auto pt-2">
-              <LinkButton href="/donate" className="text-[var(--color-primary)] font-semibold hover:underline">
-                Become a Sponsor →
-              </LinkButton>
+            <div className="flex flex-col gap-3 h-full">
+              <Badge variant="secondary" className="self-start">Sponsorship</Badge>
+              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                Businesses and Sponsorship
+              </h3>
+              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
+              <p className="text-[var(--color-gray-600)]">
+                Support our mission through corporate partnerships, grants, and
+                philanthropic initiatives. Learn about sponsorship opportunities.
+              </p>
+              <div className="mt-auto pt-4">
+                <LinkButton href="/donate" variant="primary" size="sm">
+                  Become a Sponsor →
+                </LinkButton>
+              </div>
             </div>
           </Card>
-          
+
           <Card variant="bordered" className="h-full flex flex-col">
-            <h3 className="text-xl font-semibold text-[var(--color-primary)] mb-3">
-              Nonprofit Collaborations
-            </h3>
-            <p className="text-[var(--color-gray-600)] mb-4">
-              Join us in advocacy efforts, collaborative events, and shared initiatives
-              that strengthen independent living across Utah.
-            </p>
-            <div className="mt-auto pt-2">
-              <LinkButton href="/contact" className="text-[var(--color-primary)] font-semibold hover:underline">
-                Collaborate With Us →
-              </LinkButton>
+            <div className="flex flex-col gap-3 h-full">
+              <Badge variant="primary" className="self-start">Nonprofit</Badge>
+              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                Nonprofit Collaborations
+              </h3>
+              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
+              <p className="text-[var(--color-gray-600)]">
+                Join us in advocacy efforts, collaborative events, and shared initiatives
+                that strengthen independent living across Utah.
+              </p>
+              <div className="mt-auto pt-4">
+                <LinkButton href="/contact" variant="primary" size="sm">
+                  Collaborate With Us →
+                </LinkButton>
+              </div>
             </div>
           </Card>
         </div>
@@ -238,29 +251,73 @@ export default function GetInvolvedPage() {
         <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
           Advocacy
         </h2>
-        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-10" />
+        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
 
-        <div className="mb-16">
-          <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Advocacy is central to UILC&apos;s mission. We work at the individual, group, and
-            systems level to advance civil rights and equal access for all persons with
-            disabilities on local, state, and federal levels.
-          </p>
-          <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-            Individual advocacy means teaching self-advocacy skills — learning how to
-            communicate and negotiate with agencies, service providers, employers, and others
-            to obtain needed benefits, services, or accommodations.
-          </p>
-          <p className="text-[var(--color-gray-600)] leading-relaxed mb-8">
-            Systems advocacy is how UILC works for positive change in the community. Through
-            public awareness activities, we promote and affect changes at every level of
-            government to ensure people with disabilities can participate fully in their
-            communities.
-          </p>
-          <LinkButton href="/about/advocacy" variant="primary">
-            Learn More
-          </LinkButton>
+        <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
+          Advocacy is at the heart of everything UILC does. People with disabilities
+          have the right to live, work, and participate fully in their communities, 
+          and sometimes that requires speaking up, pushing back, and demanding change.
+          UILC supports individuals in finding and using their voice at every level,
+          from personal decisions to public policy.
+        </p>
+        <p className="text-[var(--color-gray-600)] leading-relaxed mb-10">
+          Whether you are navigating a housing dispute, fighting for accessible
+          transportation, or working to change policy at the state level, there is a
+          place for you in this work. No experience is required, just a willingness
+          to show up for yourself and your community.
+        </p>
+
+        {/* Opportunity cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+          {/* Legislative Day Volunteer */}
+          <Card variant="bordered">
+            <div className="flex flex-col gap-3 h-full">
+              <Badge variant="primary" className="self-start">Volunteer Opportunity</Badge>
+              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                Legislative Day Volunteer
+              </h3>
+              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
+              <p className="text-[var(--color-gray-600)] leading-relaxed">
+                Join UILC at the Capitol to advocate for disability rights. Meet with
+                legislators, share your story, and help shape the policies that affect
+                the lives of people with disabilities in Utah.
+              </p>
+              <div className="mt-auto pt-4">
+                <LinkButton href="/contact" variant="primary" size="sm">
+                  Get Involved
+                </LinkButton>
+              </div>
+            </div>
+          </Card>
+
+          {/* Community Outreach */}
+          <Card variant="bordered">
+            <div className="flex flex-col gap-3 h-full">
+              <Badge variant="secondary" className="self-start">Community</Badge>
+              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                Community Outreach
+              </h3>
+              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
+              <p className="text-[var(--color-gray-600)] leading-relaxed">
+                Table at events, health fairs, and community gatherings to spread
+                awareness about UILC&apos;s services and connect people with the
+                resources and support they need.
+              </p>
+              <div className="mt-auto pt-4">
+                <LinkButton href="/contact" variant="primary" size="sm">
+                  Get Involved
+                </LinkButton>
+              </div>
+            </div>
+          </Card>
+
         </div>
+
+        <LinkButton href="/contact" variant="primary">
+          Learn More About Advocacy
+        </LinkButton>
+
       </section>
     </div>
   );
