@@ -71,10 +71,9 @@ export default function EventList() {
             </p>
           )}
           {event.description && (
-            <div
-              className="text-sm text-[var(--color-gray-700)] mt-2"
-              dangerouslySetInnerHTML={{ __html: event.description }}
-            />
+            <p className="text-sm text-[var(--color-gray-700)] mt-2">
+              {event.description}
+            </p>
           )}
         </div>
       ))}
