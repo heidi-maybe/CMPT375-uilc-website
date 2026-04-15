@@ -1,11 +1,7 @@
-// app/calendar/page.tsx (or app/learn/events/page.tsx)
-// Public events page. Fetches upcoming events from the internal API route.
-
-import Section from '@/components/shared/Section';
-import Alert from '@/components/shared/Alert';
-import { EventCard } from '@/components/learn/EventCard';
-import type { CalendarEvent } from '@/lib/google-calendar';
+// app/calendar/page.tsx
 import type { Metadata } from 'next';
+import Breadcrumb from '@/components/shared/Breadcrumb';
+import EventList from './EventList';
 
 export const metadata: Metadata = {
   title: 'Events & Workshops | Utah Independent Living Center',
@@ -13,52 +9,31 @@ export const metadata: Metadata = {
     'View upcoming workshops, training sessions, and community events from the Utah Independent Living Center.',
 };
 
-async function fetchEvents(): Promise<CalendarEvent[]> {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/events`, {
-      next: { revalidate: 300 }, // ISR: revalidate every 5 minutes
-    });
-
-    if (!res.ok) {
-      throw new Error(`Events API returned ${res.status}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error('[Events Page] Failed to fetch:', error);
-    return [];
-  }
-}
-
-export default async function EventsPage() {
-  const events = await fetchEvents();
-
+export default function EventsPage() {
   return (
-    <Section background="white">
-      <h1 className="mb-4 text-3xl font-bold">Upcoming Events & Workshops</h1>
-      <p className="mb-8 max-w-2xl text-gray-700">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Breadcrumb
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Events & Workshops' },
+        ]}
+      />
+
+      <h1 className="text-4xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
+        Events & Workshops
+      </h1>
+      <hr className="border-t-2 border-[var(--color-primary)] w-64 mb-4" />
+      <p className="text-[var(--color-gray-600)] mb-10 max-w-2xl">
         Join us for workshops, training sessions, and community events. All
         events are free and open to the public unless otherwise noted. Contact us
         at{' '}
-        <a href="tel:8014665900" className="underline">
-          (801) 466-5900
+        <a href="tel:8014665565" className="text-[var(--color-primary)] underline">
+          (801) 466-5565
         </a>{' '}
         for more information or to request accommodations.
       </p>
 
-      {events.length === 0 ? (
-        <Alert variant="info">
-          No upcoming events at this time. Check back soon or follow us on social
-          media for announcements.
-        </Alert>
-      ) : (
-        <div className="flex flex-col gap-6">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
-      )}
-    </Section>
+      <EventList />
+    </div>
   );
 }
