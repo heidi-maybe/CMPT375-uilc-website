@@ -1,82 +1,109 @@
 // app/calendar/EventList.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-interface CalendarEvent {
-  id: string;
-  title: string;
-  start: string;
-  end: string;
-  location?: string;
-  description?: string;
+type FilterOption = "all" | "slc" | "tooele";
+
+const CALENDAR_IDS = {
+  slc: "uilc@uilc.org",
+  tooele:
+    "c_fpbmd6q9n2rnnr0o1ujv8425to@group.calendar.google.com",
+};
+
+// Google Calendar embed colors (hex without #)
+const CALENDAR_COLORS = {
+  slc: "0B8043",
+  tooele: "7986CB",
+};
+
+const FILTER_LABELS: Record<FilterOption, string> = {
+  all: "All Locations",
+  slc: "Salt Lake City",
+  tooele: "Tooele",
+};
+
+function buildEmbedUrl(filter: FilterOption): string {
+  const base = "https://calendar.google.com/calendar/embed";
+  const params = new URLSearchParams();
+
+  params.set("ctz", "America/Denver");
+  params.set("showTitle", "0");
+  params.set("showPrint", "0");
+  params.set("showCalendars", "0");
+  params.set("showTz", "0");
+
+  if (filter === "all" || filter === "slc") {
+    params.append("src", CALENDAR_IDS.slc);
+    params.append("color", `#${CALENDAR_COLORS.slc}`);
+  }
+  if (filter === "all" || filter === "tooele") {
+    params.append("src", CALENDAR_IDS.tooele);
+    params.append("color", `#${CALENDAR_COLORS.tooele}`);
+  }
+
+  return `${base}?${params.toString()}`;
 }
 
 export default function EventList() {
-  const [events, setEvents] = useState<CalendarEvent[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function fetchEvents() {
-      try {
-        const res = await fetch("/api/events");
-        if (!res.ok) throw new Error(`Failed to fetch events: ${res.status}`);
-        const data: CalendarEvent[] = await res.json();
-        setEvents(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong");
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchEvents();
-  }, []);
-
-  if (loading) return <p className="text-[var(--color-gray-600)]">Loading events...</p>;
-  if (error) return <p className="text-red-600">Error: {error}</p>;
-  if (events.length === 0) return <p className="text-[var(--color-gray-600)]">No upcoming events right now.</p>;
+  const [filter, setFilter] = useState<FilterOption>("all");
 
   return (
-    <div className="flex flex-col gap-4">
-      {events.map((event) => (
-        <div
-          key={event.id}
-          className="border border-[var(--color-gray-200)] rounded-lg p-4 bg-white"
-        >
-          <h3 className="text-lg font-semibold text-[var(--color-gray-900)]">
-            {event.title}
-          </h3>
-          <p className="text-sm text-[var(--color-gray-600)] mt-1">
-            {new Date(event.start).toLocaleDateString("en-US", {
-              weekday: "long",
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}{" "}
-            &middot;{" "}
-            {new Date(event.start).toLocaleTimeString("en-US", {
-              hour: "numeric",
-              minute: "2-digit",
-            })}
-            {" – "}
-            {new Date(event.end).toLocaleTimeString("en-US", {
-              hour: "numeric",
-              minute: "2-digit",
-            })}
-          </p>
-          {event.location && (
-            <p className="text-sm text-[var(--color-gray-600)] mt-1">
-              📍 {event.location}
-            </p>
-          )}
-          {event.description && (
-            <p className="text-sm text-[var(--color-gray-700)] mt-2">
-              {event.description}
-            </p>
-          )}
-        </div>
-      ))}
+    <div>
+      {/* Location filter toggle */}
+      <div
+        className="flex flex-wrap gap-2 mb-6"
+        role="group"
+        aria-label="Filter events by location"
+      >
+        {(Object.keys(FILTER_LABELS) as FilterOption[]).map((option) => (
+          <button
+            key={option}
+            onClick={() => setFilter(option)}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              filter === option
+                ? "bg-[var(--color-primary)] text-white"
+                : "bg-[var(--color-gray-100)] text-[var(--color-gray-700)] hover:bg-[var(--color-gray-200)]"
+            }`}
+            aria-pressed={filter === option}
+          >
+            {FILTER_LABELS[option]}
+          </button>
+        ))}
+      </div>
+
+      {/* Legend */}
+      <div className="flex gap-4 mb-4 text-sm text-[var(--color-gray-600)]">
+        {(filter === "all" || filter === "slc") && (
+          <div className="flex items-center gap-1.5">
+            <span
+              className="w-3 h-3 rounded-full inline-block"
+              style={{ backgroundColor: `#${CALENDAR_COLORS.slc}` }}
+            />
+            Salt Lake City
+          </div>
+        )}
+        {(filter === "all" || filter === "tooele") && (
+          <div className="flex items-center gap-1.5">
+            <span
+              className="w-3 h-3 rounded-full inline-block"
+              style={{ backgroundColor: `#${CALENDAR_COLORS.tooele}` }}
+            />
+            Tooele
+          </div>
+        )}
+      </div>
+
+      {/* Google Calendar embed */}
+      <div className="w-full rounded-lg overflow-hidden border border-[var(--color-gray-200)]">
+        <iframe
+          key={filter}
+          src={buildEmbedUrl(filter)}
+          className="w-full border-0"
+          height="600"
+          title="UILC Events Calendar"
+        />
+      </div>
     </div>
   );
 }

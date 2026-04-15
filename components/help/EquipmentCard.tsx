@@ -1,25 +1,23 @@
 // components/help/EquipmentCard.tsx
 'use client';
 
-// Displays a single equipment item using the shared Card and Badge components.
-// This is a presentational component — it receives data as props, no API calls.
-
-import  Card  from '@/components/shared/Card';
-import  Badge  from '@/components/shared/Badge';
-import type { EquipmentRecord } from '@/lib/airtable';
+import Card from '@/components/shared/Card';
+import Badge from '@/components/shared/Badge';
+import type { EquipmentRecord, EquipmentCondition } from '@/lib/airtable';
 
 interface EquipmentCardProps {
   item: EquipmentRecord;
 }
 
-export function EquipmentCard({ item }: EquipmentCardProps) {
-  // Map condition to badge variant for visual distinction.
-  const conditionVariant = {
-    'Good': 'default' as const,
-    'Fair': 'default' as const,
-    'Needs Repair': 'default' as const,
-  };
+const conditionVariant: Record<EquipmentCondition, 'success' | 'default' | 'warning' | 'error'> = {
+  'New': 'success',
+  'Good': 'success',
+  'Fair': 'default',
+  'Poor': 'warning',
+  'Broken': 'error',
+};
 
+export function EquipmentCard({ item }: EquipmentCardProps) {
   return (
     <Card variant="bordered" className="flex flex-col gap-3 p-4">
       {item.imageUrl && (
@@ -30,14 +28,22 @@ export function EquipmentCard({ item }: EquipmentCardProps) {
         />
       )}
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-lg font-semibold">{item.name}</h3>
+        <h2 className="text-lg font-semibold">{item.name}</h2>
         <Badge variant={conditionVariant[item.condition]}>
           {item.condition}
         </Badge>
       </div>
-      <p className="text-sm text-gray-600">{item.category}</p>
+      <div className="flex items-center gap-2 text-sm text-gray-600">
+        <span>{item.category}</span>
+        {item.office && (
+          <>
+            <span className="text-gray-300">|</span>
+            <span>{item.office}</span>
+          </>
+        )}
+      </div>
       {item.description && (
-        <p className="text-sm">{item.description}</p>
+        <p className="text-sm text-gray-700">{item.description}</p>
       )}
     </Card>
   );

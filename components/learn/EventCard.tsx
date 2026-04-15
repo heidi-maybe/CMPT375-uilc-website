@@ -6,11 +6,16 @@
 
 import Card from '@/components/shared/Card';
 import Badge from '@/components/shared/Badge';
-import type { CalendarEvent } from '@/lib/google-calendar';
+import type { CalendarEvent, CalendarSource } from '@/lib/google-calendar';
 
 interface EventCardProps {
     event: CalendarEvent;
 }
+
+const SOURCE_LABELS: Record<CalendarSource, string> = {
+    slc: 'SLC',
+    tooele: 'Tooele',
+};
 
 // Detects all-day events: Google Calendar uses date-only strings (no "T") for all-day events.
 function isAllDayEvent(dateStr: string): boolean {
@@ -63,7 +68,12 @@ export function EventCard({ event }: EventCardProps) {
         <Card variant="bordered" className="flex flex-col gap-3 p-5">
             <div className="flex items-start justify-between gap-2">
                 <h3 className="text-lg font-semibold">{event.title}</h3>
-                {allDay && <Badge variant="default">All Day</Badge>}
+                <div className="flex gap-1.5">
+                    {allDay && <Badge variant="default">All Day</Badge>}
+                    <Badge variant={event.source === 'slc' ? 'primary' : 'secondary'}>
+                        {SOURCE_LABELS[event.source]}
+                    </Badge>
+                </div>
             </div>
 
             <div className="flex flex-col gap-1 text-sm text-gray-600">

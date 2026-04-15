@@ -20,10 +20,58 @@
 ## PRD: Bonterra — Donations & Newsletter
 
 **Team:** Help
-**Effort Rating:** ⭐⭐⭐⭐ 4
-**Status:** Draft
+**Effort Rating:** ⭐⭐ 2 (reduced — embed approach eliminated most custom work)
+**Status:** In Progress
 **Author:**
-**Last Updated:** 2026-04-06
+**Last Updated:** 2026-04-15
+
+---
+
+### Implementation Status & Decisions (2026-04-15)
+
+> This section documents what was actually built, decisions that changed the original spec, and remaining work.
+
+#### Decisions Made
+
+1. **Newsletter uses Bonterra's native embed, not a custom API integration.** UILC provided an embed code from Network for Good (Bonterra): `https://uilc.dm.networkforgood.com/forms/296952?iframe=1`. This eliminated the need for Brevo, custom API routes, webhook handlers, and all newsletter-related env vars. The original Brevo integration code was removed.
+
+2. **No API keys needed for newsletter.** The embed handles form rendering, validation, and subscriber management entirely within Bonterra's iframe.
+
+3. **Donation widget component exists but is not yet wired in.** `components/support/DonationWidget.tsx` is built and ready — it needs a Bonterra form ID from UILC staff and needs to be added to the `/donate` page.
+
+4. **Webhook and CRM tagging are descoped for now.** The webhook handler (`POST /api/webhooks/bonterra`) and automatic donor CRM tagging described in the original spec have not been built. Staff can manage donor lists directly in Bonterra's dashboard. This can be revisited as a stretch goal.
+
+#### Completed Work
+
+| Item | File(s) | Status |
+|------|---------|--------|
+| Newsletter signup page | `app/get-involved/newsletter/page.tsx` | **Complete** |
+| Newsletter form embed | `components/support/NewsletterForm.tsx` | **Complete** |
+| Newsletter redirect from old URL | `app/about/newsletter/page.tsx` → redirects to `/get-involved/newsletter` | **Complete** |
+| Donation widget component | `components/support/DonationWidget.tsx` | **Built, not wired in** |
+| Brevo integration removed | `lib/brevo.ts`, `lib/newsletter-types.ts`, `app/api/newsletter/` | **Removed** |
+
+#### Remaining Work
+
+- [ ] **Get Bonterra donation form ID from UILC staff** — needed for `NEXT_PUBLIC_BONTERRA_FORM_ID`
+- [ ] **Wire DonationWidget into `/donate` page** — replace the placeholder with the widget, pass the form ID
+- [ ] **Test donation widget end-to-end** — verify the Bonterra iframe loads, accepts a test donation, and shows confirmation
+- [ ] **Test newsletter signup** — verify form on `/get-involved/newsletter` submits to Bonterra successfully
+- [ ] **Decide on webhook handler (stretch goal)** — if UILC wants automatic donor tagging, build `POST /api/webhooks/bonterra`
+
+#### Environment Variables
+
+| Variable | Needed? | Status |
+|----------|---------|--------|
+| `NEXT_PUBLIC_BONTERRA_FORM_ID` | Yes (donation widget only) | **Not yet provided by UILC** |
+| `BREVO_API_KEY` | No — removed | **N/A** |
+| `BREVO_NEWSLETTER_LIST_ID` | No — removed | **N/A** |
+| `BONTERRA_WEBHOOK_SECRET` | Only if webhook is built (stretch) | **Not needed now** |
+| `BONTERRA_API_KEY` | Only if webhook is built (stretch) | **Not needed now** |
+
+---
+
+> **Original spec preserved below for reference.** Some sections no longer apply due to the decisions above.
 
 ---
 
