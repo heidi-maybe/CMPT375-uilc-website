@@ -13,9 +13,7 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 import Link from "next/link";
 import Button from "@/components/shared/Button";
 
-// -- Page metadata (Next.js App Router pattern) --
-// This sets the browser tab title to "Our Mission & History | UILC"
-// because layout.tsx uses the template "%s | UILC"
+
 export const metadata: Metadata = {
   title: "Our Mission & History",
   description:
@@ -28,14 +26,6 @@ const quickLinks = [
   { label: "Board of Directors", href: "/about/board" },
   { label: "Donate", href: "/donate" },
   { label: "Tooele Office", href: "/contact" },
-];
-
-const coreServices = [
-  "Peer Support",
-  "Information & Referral",
-  "Independent Living Skills",
-  "Training",
-  "Advocacy",
 ];
 
 export default function MissionPage() {
@@ -90,7 +80,7 @@ export default function MissionPage() {
             We are one of six Centers for Independent Living in Utah and part of a nationwide network of 400+ CILs authorized by the Rehabilitation Act of 1973. From the beginning, UILC has been disability-led and peer-driven — because we believe the people closest to the experience are best equipped to lead the way.
           </p>
           <p className="text-[var(--color-gray-900)] leading-relaxed mb-4">
-            Over 40 years later, that belief hasn't changed. What started as a small community organization has grown into a vital resource for thousands of Utahns — offering free services, advocacy, and peer support that help people live life on their own terms.
+            Over 40 years later, that belief hasn&apos;t changed. What started as a small community organization has grown into a vital resource for thousands of Utahns — offering free services, advocacy, and peer support that help people live life on their own terms.
           </p>
         </section>
 
@@ -132,7 +122,7 @@ export default function MissionPage() {
             <strong>Self-determination:</strong> You are the expert on your own life. We support your goals — not ours. Every service, every interaction, and every decision at UILC starts with that.
           </p>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
-            <strong>Disability-led:</strong> At least 51% of our staff and board are people with disabilities. This isn't just a federal requirement — it's who we are. Lived experience isn't a bonus here, it's the foundation.
+            <strong>Disability-led:</strong> At least 51% of our staff and board are people with disabilities. This isn&apos;t just a federal requirement — it&apos;s who we are. Lived experience isn&apos;t a bonus here, it&apos;s the foundation.
           </p>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
             <strong>Full inclusion:</strong> We believe every person belongs fully in their community — not in an institution, not on the margins, but right in the middle of everyday life.
@@ -141,7 +131,7 @@ export default function MissionPage() {
             <strong>Peer support:</strong> Some of the most powerful guidance comes from someone who has been there. Peer support is at the heart of everything we do.
           </p>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
-            <strong>Systems change:</strong> We don't just help individuals navigate barriers — we work to tear those barriers down. Through advocacy, public policy, and grassroots organizing, we fight for a world that works for everyone.
+            <strong>Systems change:</strong> We don&apos;t just help individuals navigate barriers — we work to tear those barriers down. Through advocacy, public policy, and grassroots organizing, we fight for a world that works for everyone.
           </p>
         </section>
       </div>
