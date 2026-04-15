@@ -21,9 +21,73 @@
 
 **Team:** Support
 **Effort Rating:** ⭐⭐ 2
-**Status:** Draft
+**Status:** In Progress
 **Author:**
-**Last Updated:** 2026-04-06
+**Last Updated:** 2026-04-15
+
+---
+
+### Implementation Status & Decisions (2026-04-15)
+
+> This section documents what was actually built, decisions that changed the original spec, and remaining work.
+
+#### Decisions Made
+
+1. **Schema delivered and Airtable base instantiated.** The team delivered a full DDL (`docs/equipment-loan-ddl.docx.md`). The coordinator built the Airtable base with modifications:
+   - **Checkouts + Loan History merged into one "Loans" table** (statuses: Active, Returned, Overdue, Lost). Eliminated redundancy and sync triggers between two tables.
+   - **Added "Office" field** (SLC, Tooele) to Equipment for location tracking.
+   - **Removed separate "Available" checkbox** — availability is derived from Status field (`Status = "Available"` means it shows on the public site).
+   - **Condition values expanded:** New, Good, Fair, Poor, Broken (5 values).
+   - **Status values expanded:** Available, Checked Out, Reserved, Maintenance, Decommissioned (5 values).
+   - **Category values:** Mobility, Hearing, Vision, Daily Living, Communication, Ramps & Access, Other (7 values).
+   - **Removed `equipment_name` from Loans** — Airtable Lookup fields handle this natively.
+
+2. **Staff write operations descoped from the website.** Staff manage loans, holds, and borrowers through Airtable's own interface (forms, automations, views). No staff admin endpoints on the website.
+
+3. **Airtable base includes automations, forms, and interfaces** set up via Airtable's AI agent — checkout/return/hold workflows are automated within Airtable.
+
+#### Coordinator Setup — COMPLETE
+
+- [x] Airtable base instantiated with 4 tables (Equipment, Borrowers, Loans, Holds)
+- [x] Automations configured (checkout → mark unavailable, return → mark available, lost → decommission, hold fulfilled → reserve, hold cancelled → free)
+- [x] Forms created (New Checkout, Place Hold, Add Equipment)
+- [x] Interfaces created (Dashboard, All Inventory, Active Loans, Overdue, Pending Holds, Needs Attention)
+- [x] Personal Access Token generated with `data.records:read` scope
+- [x] Base ID and table name provided to team
+- [x] `AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME` configured in `.env.local`
+- [x] Test data seeded (10 equipment items with mixed categories, conditions, offices, statuses)
+
+#### Completed Work
+
+| Item | File(s) | Status |
+|------|---------|--------|
+| Database schema design | `docs/equipment-loan-ddl.docx.md` | **Complete** |
+| Airtable client library | `lib/airtable.ts` | **Complete** — typed records, category/status/condition enums |
+| Public API route | `app/api/equipment/route.ts` | **Complete** — GET with 60s cache |
+| Equipment listing page | `app/equipment-loans/page.tsx` | **Complete** — server-rendered grid |
+| Equipment card component | `components/help/EquipmentCard.tsx` | **Complete** — condition badge colors, office label |
+
+#### Remaining Work
+
+- [ ] **Add category filter UI** to `/equipment-loans` page — dropdown or toggle buttons to filter by Mobility, Hearing, Vision, etc.
+- [ ] **Add office location filter** (SLC / Tooele) to equipment page
+- [ ] **Populate real equipment data** in Airtable — replace test/mock data with actual UILC inventory
+- [ ] **Test with real Airtable data** — verify images display correctly (Airtable attachment URLs), condition badges show correct colors
+- [ ] **Verify Airtable automations** — test that creating a Loan marks equipment as Checked Out, returning marks it Available, etc.
+- [ ] **Mobile responsiveness testing** on equipment cards grid
+- [ ] **Accessibility audit** on equipment listing page (axe-core scan)
+
+#### Environment Variables
+
+| Variable | Status |
+|----------|--------|
+| `AIRTABLE_API_KEY` | **Configured** — `data.records:read` scope |
+| `AIRTABLE_BASE_ID` | **Configured** — `app2ZX6tVZQLFOMK7` |
+| `AIRTABLE_TABLE_NAME` | **Configured** — `Equipment` |
+
+---
+
+> **Original spec preserved below for reference.** The staff write endpoints and admin interface sections are descoped — staff use Airtable directly.
 
 ---
 

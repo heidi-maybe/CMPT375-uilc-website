@@ -26,9 +26,52 @@
 
 **Team:** Learn
 **Effort Rating:** ⭐ 1
-**Status:** Draft
+**Status:** Complete
 **Author:**
-**Last Updated:** 2026-04-06
+**Last Updated:** 2026-04-15
+
+---
+
+### Implementation Status & Decisions (2026-04-15)
+
+> This section documents what was actually built, decisions that changed the original spec, and remaining work.
+
+#### Decisions Made
+
+1. **No Google API key needed.** Instead of using the Google Calendar REST API (which requires a Google Cloud project and API key), the calendar page uses **Google Calendar's native embed iframe**. The public calendar URLs work directly — no credentials, no env vars, no API quota concerns.
+
+2. **Both calendars on one view with toggle.** The embed URL is built dynamically to include one or both calendar IDs. Users see three toggle buttons: "All Locations", "Salt Lake City", and "Tooele". Each calendar is color-coded (green = SLC, purple = Tooele) with a legend.
+
+3. **iCal parser also available.** `lib/google-calendar.ts` contains a zero-dependency iCal feed parser that fetches from the public `.ics` URLs. This is NOT used by the calendar page (which uses the embed) but is available for future use — e.g., showing upcoming events on the homepage or in a sidebar widget.
+
+4. **Staff event creation descoped.** The original Phase 3 (staff writing events via OAuth) was descoped. Staff manage events directly in Google Calendar — changes appear on the website automatically via the embed.
+
+#### Completed Work
+
+| Item | File(s) | Status |
+|------|---------|--------|
+| Calendar page | `app/calendar/page.tsx` | **Complete** |
+| Calendar embed with location toggle | `app/calendar/EventList.tsx` | **Complete** |
+| iCal feed parser (future use) | `lib/google-calendar.ts` | **Complete** |
+| EventCard component (future use) | `components/learn/EventCard.tsx` | **Complete** |
+| Events API route | `app/api/events/route.ts` | **Complete** (serves iCal data, not used by calendar page) |
+
+#### Remaining Work / Tests
+
+- [ ] Verify both calendars load correctly in the embed on desktop and mobile
+- [ ] Verify location toggle filters correctly (All / SLC / Tooele)
+- [ ] Verify color-coding matches the legend
+- [ ] Verify clicking events in the Google Calendar embed shows event details
+- [ ] Verify iframe is responsive on mobile viewports
+- [ ] Consider using iCal parser to show "upcoming events" widget on homepage (stretch goal)
+
+#### Environment Variables
+
+**None needed.** The calendar integration uses Google's public embed URLs and public iCal feeds directly. All `GOOGLE_CALENDAR_*` env vars from the original spec have been removed from `.env.example`.
+
+---
+
+> **Original spec preserved below for reference.** The technical architecture, API reference, and implementation guide describe the REST API approach that was ultimately replaced by the embed approach.
 
 ---
 
@@ -399,9 +442,41 @@ This section outlines **what to build and in what order**. Refer to the codebase
 
 **Team:** Learn
 **Effort Rating:** ⭐⭐ 2
-**Status:** Draft
+**Status:** Complete
 **Author:**
-**Last Updated:** 2026-04-06
+**Last Updated:** 2026-04-15
+
+---
+
+### Implementation Status & Decisions (2026-04-15)
+
+#### Completed Work
+
+| Item | File(s) | Status |
+|------|---------|--------|
+| Contact form component | `components/learn/ContactForm.tsx` | **Complete** |
+| Contact API route | `app/api/contact/route.ts` | **Complete** — validation, honeypot, rate limiting |
+| Email utility | `lib/email.ts` | **Complete** |
+| Contact page layout | `app/contact/page.tsx` | **Complete** — ContactForm + ContactInfo side by side |
+
+#### Decisions Made
+
+1. **Email service not yet selected.** The `lib/email.ts` utility is built and the API route works, but no email service (Resend, Brevo, SendGrid, etc.) has been configured yet. The `CONTACT_EMAIL_TO` and `CONTACT_EMAIL_FROM` env vars need real values.
+
+2. **Honeypot + rate limiting for spam protection.** No CAPTCHA — accessibility concern. Hidden `_honeypot` field plus 1 request/minute/IP rate limiting.
+
+#### Remaining Work / Tests
+
+- [ ] **Select and configure an email service** — choose from Resend, Brevo, or SendGrid. Set up account, verify sender domain (`uilc.org`), get API key
+- [ ] **Set env vars** — `CONTACT_EMAIL_TO` (UILC inbox), `CONTACT_EMAIL_FROM` (verified sender), email service API key
+- [ ] **Test end-to-end email delivery** once service is configured
+- [ ] **Verify honeypot blocks bot submissions**
+- [ ] **Verify rate limiting** (submit twice within 60 seconds, second should get 429)
+- [ ] **Accessibility audit** on the contact form (axe-core scan)
+
+---
+
+> **Original spec preserved below for reference.**
 
 ---
 

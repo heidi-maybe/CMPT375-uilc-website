@@ -6,20 +6,28 @@
 
 import Card from '@/components/shared/Card';
 import Badge from '@/components/shared/Badge';
-import type { CalendarEvent } from '@/lib/google-calendar';
+import type { CalendarEvent, CalendarSource } from '@/lib/google-calendar';
 
 interface EventCardProps {
     event: CalendarEvent;
 }
 
-// Formats an ISO date string into a readable format.
-// Example: "Saturday, April 5, 2026 at 10:00 AM"
-function formatEventDate(isoString: string, isAllDay: boolean): string {
+const SOURCE_LABELS: Record<CalendarSource, string> = {
+    slc: 'SLC',
+    tooele: 'Tooele',
+};
+
+// Detects all-day events: Google Calendar uses date-only strings (no "T") for all-day events.
+function isAllDayEvent(dateStr: string): boolean {
+    return !!dateStr && !dateStr.includes('T');
+}
+
+function formatEventDate(isoString: string, allDay: boolean): string {
     if (!isoString) return 'Date TBD';
 
     const date = new Date(isoString);
 
-    if (isAllDay) {
+    if (allDay) {
         return date.toLocaleDateString('en-US', {
             weekday: 'long',
             year: 'numeric',
@@ -38,9 +46,8 @@ function formatEventDate(isoString: string, isAllDay: boolean): string {
     });
 }
 
-// Formats a time range like "10:00 AM – 12:00 PM"
-function formatTimeRange(start: string, end: string, isAllDay: boolean): string {
-    if (isAllDay) return 'All Day';
+function formatTimeRange(start: string, end: string, allDay: boolean): string {
+    if (allDay) return 'All Day';
 
     const startTime = new Date(start).toLocaleTimeString('en-US', {
         hour: 'numeric',
@@ -55,21 +62,28 @@ function formatTimeRange(start: string, end: string, isAllDay: boolean): string 
 }
 
 export function EventCard({ event }: EventCardProps) {
+    const allDay = isAllDayEvent(event.start);
+
     return (
         <Card variant="bordered" className="flex flex-col gap-3 p-5">
             <div className="flex items-start justify-between gap-2">
                 <h3 className="text-lg font-semibold">{event.title}</h3>
-                {event.isAllDay && <Badge variant="default">All Day</Badge>}
+                <div className="flex gap-1.5">
+                    {allDay && <Badge variant="default">All Day</Badge>}
+                    <Badge variant={event.source === 'slc' ? 'primary' : 'secondary'}>
+                        {SOURCE_LABELS[event.source]}
+                    </Badge>
+                </div>
             </div>
 
             <div className="flex flex-col gap-1 text-sm text-gray-600">
                 <p>
                     <strong>Date:</strong>{' '}
-                    {formatEventDate(event.startDateTime, event.isAllDay)}
+                    {formatEventDate(event.start, allDay)}
                 </p>
                 <p>
                     <strong>Time:</strong>{' '}
-                    {formatTimeRange(event.startDateTime, event.endDateTime, event.isAllDay)}
+                    {formatTimeRange(event.start, event.end, allDay)}
                 </p>
                 {event.location && (
                     <p>
