@@ -162,7 +162,7 @@ export default function ProgramsPage() {
           </section>
         </div>
 
-        <div className="flex justify-center items-center border-t-50">
+        <div className="flex justify-center items-center">
           <Link href="#top" onClick={(e) => scrollToSection(e, 'top')} className="text-[var(--color-primary)] text-xl font-medium underline">
             Scroll to top
           </Link>
