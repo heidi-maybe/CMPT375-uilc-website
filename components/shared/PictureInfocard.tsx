@@ -3,56 +3,74 @@ import Image from "next/image";
 //created things the card needs
 interface PictureInfocardProps {
   title: string;
+  link: string;
+  linkText: string;
   children: ReactNode;
-  iconSrc?: string;
+  iconSrc: string;
   iconAlt?: string;
   className?: string;
 }
 
 export default function PictureInfocard({
   title,
+  link,
+  linkText,
   children,
-  iconSrc = "/images/advocacyIcon.svg",
+  iconSrc,
   iconAlt = "",
   className = "",
 }: PictureInfocardProps) {
   return (
     <article
-    // Base Styles
+      // Base Styles
       className={[
         "overflow-hidden ",
         "border border-[var(--color-primary)]",
         "rounded-lg",
         "shadow-[var(--shadow-lg)]",
         "w-full sm:w-[330px]",                   // full width on mobile, fixed on sm+
-        "h-[316px] sm:h-[633px]", 
+        "h-[316px] sm:h-[633px]",
         // "w-[300px]",
         // "h-[526px]",
         className,
       ].join(" ")}
     >
 
-    
-      <div className="bg-[var(--color-primary)] text-white px-3 sm:px-6 pt-5 sm:pt-10 pb-3 sm:pb-12 text-center shadow-gray-700/50 h-[150px] sm:h-[300px]">
-        
+
+      <div className="  shadow-[var(--shadow-lg)] h-[110px] sm:h-[220px]">
+
         <Image
           src={iconSrc}
           alt={iconAlt}
-          width={136}
-          height={136}
-          className="mx-auto mb-4 sm:mb-8 object-contain w-[68px] h-[68px] sm:w-[136px] sm:h-[136px]"
+          width={330}
+          height={220}
+          //object-contain
+          className=" w-[115px] h-[110px] sm:w-[330px] sm:h-[220px]"
           aria-hidden={iconAlt ? undefined : true}
         />
-        
-        <h3 className="text-[17px] sm:text-[34px] leading-[1.2] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 text-center">
+
+
+      </div>
+      <div className="bg-[var(--color-primary)] text-white flex items-center justify-center h-[65px] sm:h-[130px]">
+        <h3 className="text-[17px] sm:text-[34px] leading-[1] font-[var(--font-heading)] font-bold pb-3 sm:pb-6">
           {title}
         </h3>
       </div>
-      
-      <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-3 sm:py-6 flex-1 h-[100px] sm:h-[200px]">
-        <p className="text-[11px] sm:text-[20px] line-height-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)] ">
+
+      <div className="bg-[var(--color-gray-100)] px-2 sm:px-4 py-1 sm:py-3 flex-1 h-[141px] sm:h-[283px] relative flex flex-col">
+        <p className="text-[11px] sm:text-[20px] leading-[1] font-[var(--font-body)] text-[var(--color-gray-900)] ">
           {children}
         </p>
+        <div className="absolute bottom-2 right-2">
+          <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[var(--color-primary)] text-[11px] sm:text-[20px] underline hover:text-blue-800 "
+          >
+            {linkText}
+          </a>
+        </div>
       </div>
     </article>
   );

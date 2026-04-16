@@ -44,13 +44,13 @@ export default function Infocard({
           aria-hidden={iconAlt ? undefined : true}
         />
         
-        <h3 className="text-[17px] sm:text-[34px] leading-[1.2] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 text-center">
+        <h3 className="text-[17px] sm:text-[34px] leading-[1] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 text-center">
           {title}
         </h3>
       </div>
       
-      <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-3 sm:py-6 flex-1 h-[100px] sm:h-[200px]">
-        <p className="text-[11px] sm:text-[20px] leading-[1.6] font-[var(--font-body)] text-[var(--color-gray-900)] ">
+      <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-1 sm:py-3 flex-1 h-[100px] sm:h-[200px]">
+        <p className="text-[11px] sm:text-[20px] leading-[1] font-[var(--font-body)] text-[var(--color-gray-900)] ">
           {children}
         </p>
       </div>
