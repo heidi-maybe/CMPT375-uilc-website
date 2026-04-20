@@ -28,7 +28,7 @@ export default function PictureInfocard({
         "border border-[var(--color-primary)]",
         "rounded-lg",
         "shadow-[var(--shadow-lg)]",
-        "w-full sm:w-[330px]",                   // full width on mobile, fixed on sm+
+        "w-full sm:w-[330px]",   
         "h-[316px] sm:h-[633px]",
         // "w-[300px]",
         // "h-[526px]",
@@ -45,7 +45,7 @@ export default function PictureInfocard({
           width={330}
           height={220}
           //object-contain
-          className=" w-[115px] h-[110px] sm:w-[330px] sm:h-[220px]"
+          className=" w-full h-[110px] sm:w-[330px] sm:h-[220px]"
           aria-hidden={iconAlt ? undefined : true}
         />
 

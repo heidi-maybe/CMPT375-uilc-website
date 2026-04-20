@@ -32,15 +32,21 @@ export default function InfocardTestPage() {
             services or accommodations
           </PictureInfocard>
 
-          <Infocard
-            title="Assistive Technology"
+          <PictureInfocard
+            title="Advocacy"
+            link="/test/small-infocard"
+            linkText="Visit UILC"
+            iconSrc="/images/hero-bg.png"
           > Individuals learn how to communicate and negotiate with agencies, service
             providers, employers and others in order to obtain needed benefits,
-            services or accommodations blah blah blah blah blah blahblah blah blah blah 
-            blah blahblah blah blah blah blah blahblah blah blah blah blah blah
-            blah blah blah blah blah blah blah blah blah blah blah blah
-            blah blah blah blah blah blah blah blah blah blah blah blah 
-          </Infocard>
+            services or accommodations blah blah blah blah blah blah duals learn how 
+            to communicate and negotiate with agencies, service
+            providers, employers and others in order to obtain needed benefits,
+            services or accommodations blah blah blah blah blah blah duals learn how 
+            to communicate and negotiate with agencies, service
+            providers, employers and others in order to obtain needed benefits,
+            services or accommodations blah blah blah blah blah blah
+          </PictureInfocard>
 
         </div>
       </section>
