@@ -46,6 +46,8 @@
 
 4. **Staff event creation descoped.** The original Phase 3 (staff writing events via OAuth) was descoped. Staff manage events directly in Google Calendar — changes appear on the website automatically via the embed.
 
+5. **RSVP/event registration uses SignUpGenius (external).** UILC uses SignUpGenius for class and event signups. The website does not handle RSVPs — events that require registration will link out to SignUpGenius. UILC's SignUpGenius account is under `uilc@uilc.org`. No Luma or Eventbrite integration is needed.
+
 #### Completed Work
 
 | Item | File(s) | Status |
