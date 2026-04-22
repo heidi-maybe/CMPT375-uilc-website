@@ -72,7 +72,7 @@ export default function Header() {
 
       {/* Navigation Bar */}
       <div className="bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t-5 border-[var(--color-primary)]">
+        <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 border-t-5 border-[var(--color-primary)]">
           <div className="flex items-center justify-between h-14">
 
             {/* Desktop Navigation */}

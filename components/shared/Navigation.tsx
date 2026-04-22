@@ -236,14 +236,14 @@ export default function Navigation({
 
   const baseStyles = mobile
     ? "flex flex-col gap-1"
-    : "flex items-center gap-1";
+    : "flex items-center gap-30";
 
   const linkStyles = mobile
     ? "block px-3 py-2 rounded-md text-base font-medium transition-colors"
-    : "px-3 py-2 rounded-md text-sm font-medium transition-colors";
+    : "px-3 py-2 rounded-md text-base font-medium transition-colors";
 
   return (
-    <nav aria-label="Main navigation">
+    <nav aria-label="Main navigation" className={!mobile ? "mx-auto" : ""}>
       <ul className={baseStyles}>
         {mainNavLinks.map((entry) => {
           if (hasChildren(entry)) {
