@@ -240,7 +240,7 @@ export default function Navigation({
 
   const linkStyles = mobile
     ? "block px-3 py-2 rounded-md text-base font-medium transition-colors"
-    : "px-3 py-2 rounded-md text-base font-medium transition-colors";
+    : "px-3 py-2 rounded-md text-base font-bold transition-colors";
 
   return (
     <nav aria-label="Main navigation" className={!mobile ? "mx-auto" : ""}>
