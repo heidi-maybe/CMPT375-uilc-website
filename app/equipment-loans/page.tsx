@@ -22,7 +22,7 @@ async function fetchEquipment(): Promise<EquipmentRecord[]> {
     // but we fall back to localhost for local development.
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
     const res = await fetch(`${baseUrl}/api/equipment`, {
-      next: { revalidate: 60 }, // ISR: revalidate every 60 seconds
+      next: { revalidate: 10 }, // ISR: revalidate every 10 seconds
     });
 
     if (!res.ok) {

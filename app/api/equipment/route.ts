@@ -13,7 +13,7 @@ export async function GET() {
     // stale-while-revalidate serves cached data while fetching fresh data in the background.
     return NextResponse.json(equipment, {
       headers: {
-        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120',
+        'Cache-Control': 'public, s-maxage=10, stale-while-revalidate=20',
       },
     });
   } catch (error) {
