@@ -13,7 +13,7 @@ export default function Header() {
   return (
     <header className="shadow-md">
       {/* Top Bar — Contact Us, Logo, Search, Donate */}
-      <div className="bg-white border-b border-[var(--color-gray-200)]">
+      <div className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
 
@@ -71,8 +71,8 @@ export default function Header() {
       </div>
 
       {/* Navigation Bar */}
-      <div className="bg-white border-t-5 border-[var(--color-primary)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t-5 border-[var(--color-primary)]">
           <div className="flex items-center justify-between h-14">
 
             {/* Desktop Navigation */}

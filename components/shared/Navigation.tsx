@@ -36,11 +36,13 @@ const mainNavLinks: NavEntry[] = [
       { label: "Board of Directors", href: "/about/board" },
       { label: "Advocacy", href: "/about/advocacy" },
       { label: "Newsletter", href: "/about/newsletter" },
+
     ],
   },
   { label: "Programs & Services", href: "/programs" },
   { label: "Get Involved", href: "/get-involved" },
   { label: "Voices & Stories", href: "/voices" },
+  { label: "Calendar", href: "/calendar" },
 ];
 
 export const utilityNavLinks: NavLink[] = [
