@@ -51,7 +51,7 @@ export default function SmallInfocard({
           {children}
         </p>
           <div className="mt-auto pt-2 flex items-center justify-center">
-            <LinkButton href={link} variant="homepageHeader" size="sm">
+            <LinkButton href={link} variant="homepageHeader" size="xs">
               {buttonText}
             </LinkButton>
         </div>
