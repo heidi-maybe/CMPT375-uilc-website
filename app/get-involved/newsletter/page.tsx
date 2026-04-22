@@ -1,22 +1,18 @@
 /**
  * Newsletter Page
- * Route: /about/newsletter
- * Team: LEARN
+ * Route: /get-involved/newsletter
+ * Team: SUPPORT
  *
- * Newsletter signup form and archive of latest issues.
- * CTA: newsletter signup form.
+ * Newsletter signup via Bonterra (Network for Good) embed.
  */
 
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import Button from "@/components/shared/Button";
-import Image from "next/image";
 import Section from '@/components/shared/Section';
 import { NewsletterForm } from '@/components/support/NewsletterForm';
 
 export const metadata: Metadata = {
   title: "Newsletter",
-  description: "Subscribe to the UILC newsletter and browse past issues.",
+  description: "Subscribe to the UILC newsletter for updates on services, events, and advocacy.",
 };
 
 export default function NewsletterPage() {

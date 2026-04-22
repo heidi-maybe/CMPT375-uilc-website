@@ -21,9 +21,97 @@
 
 **Team:** Support
 **Effort Rating:** ⭐⭐ 2
-**Status:** Draft
+**Status:** In Progress
 **Author:**
-**Last Updated:** 2026-04-06
+**Last Updated:** 2026-04-15
+
+---
+
+### Implementation Status & Decisions (2026-04-15)
+
+> This section documents what was actually built, decisions that changed the original spec, and remaining work.
+
+#### Decisions Made
+
+1. **Schema delivered and Airtable base instantiated.** The team delivered a full DDL (`docs/equipment-loan-ddl.docx.md`). The coordinator built the Airtable base with modifications:
+   - **Checkouts + Loan History merged into one "Loans" table** (statuses: Active, Returned, Overdue, Lost). Eliminated redundancy and sync triggers between two tables.
+   - **Added "Office" field** (SLC, Tooele) to Equipment for location tracking.
+   - **Removed separate "Available" checkbox** — availability is derived from Status field (`Status = "Available"` means it shows on the public site).
+   - **Condition values expanded:** New, Good, Fair, Poor, Broken (5 values).
+   - **Status values expanded:** Available, Checked Out, Reserved, Maintenance, Decommissioned (5 values).
+   - **Category values:** Mobility, Hearing, Vision, Daily Living, Communication, Ramps & Access, Other (7 values).
+   - **Removed `equipment_name` from Loans** — Airtable Lookup fields handle this natively.
+
+2. **Staff write operations descoped from the website.** Staff manage loans, holds, and borrowers through Airtable's own interface (forms, automations, views). No staff admin endpoints on the website.
+
+3. **Airtable base includes automations, forms, and interfaces** set up via Airtable's AI agent — checkout/return/hold workflows are automated within Airtable.
+
+#### Coordinator Setup — COMPLETE
+
+- [x] Airtable base instantiated with 4 tables (Equipment, Borrowers, Loans, Holds)
+- [x] Automations configured (checkout → mark unavailable, return → mark available, lost → decommission, hold fulfilled → reserve, hold cancelled → free)
+- [x] Forms created (New Checkout, Place Hold, Add Equipment)
+- [x] Interfaces created (Dashboard, All Inventory, Active Loans, Overdue, Pending Holds, Needs Attention)
+- [x] Personal Access Token generated with `data.records:read` scope
+- [x] Base ID and table name provided to team
+- [x] `AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME` configured in `.env.local`
+- [x] Test data seeded (10 equipment items with mixed categories, conditions, offices, statuses)
+
+#### Completed Work
+
+| Item | File(s) | Status |
+|------|---------|--------|
+| Database schema design | `docs/equipment-loan-ddl.docx.md` | **Complete** |
+| Airtable client library | `lib/airtable.ts` | **Complete** — typed records, category/status/condition enums |
+| Public API route | `app/api/equipment/route.ts` | **Complete** — GET with 60s cache |
+| Equipment listing page | `app/equipment-loans/page.tsx` | **Complete** — server-rendered grid |
+| Equipment card component | `components/help/EquipmentCard.tsx` | **Complete** — condition badge colors, office label |
+
+#### Equipment Inventory & Display Decisions (2026-04-19)
+
+UILC provided the full equipment inventory list. Key decisions from Heather:
+
+- **Default quantity:** 10 of each item for now (interim until real counts are available)
+- **Out-of-stock messaging:** Instead of "Out of Stock", display **"Contact us to check availability"**
+- **Images:** Use generic stock images of each item type. **Do not use images with people in them.**
+- **Hold/reservation window:** 5 days (changed from the originally proposed 24 hours)
+- **Loan Bank hours:** 8:30am–3:30pm (confirmed)
+- **Powerchair:** Display as "Please call us for availability" — no standard inventory count
+
+**Actual equipment categories from UILC** (differs from original planned categories):
+- Wheelchairs (16", 18", 20", 22", 24")
+- Walkers (4-wheel, 4-wheel foldable, bariatric)
+- Crutches (4'6"–5'7", 5'3"–6'7")
+- Mobility & Transport (adult stroller, powerchair)
+- Bathroom & Bathing Equipment (transfer bench, bedside commode, bariatric commode, bath rail, bathtub bar, bathtub bar dual level)
+- Bed & Positioning Aids (bed cane, arm plate)
+- Bariatric Equipment (bariatric wheelchair 24")
+
+> Full item descriptions with details are available in the project docs / team chat. Each item includes a description that should be displayed on the equipment card.
+
+#### Remaining Work
+
+- [ ] **Add category filter UI** to `/equipment-loans` page — filter by Wheelchairs, Walkers, Crutches, Mobility & Transport, Bathroom & Bathing, Bed & Positioning, Bariatric
+- [ ] **Add office location filter** (SLC / Tooele) to equipment page
+- [ ] **Populate real equipment data** in Airtable — use UILC's provided inventory list with 10 units per item as default quantity
+- [ ] **Source stock images** for each equipment item — no people in images
+- [ ] **Implement "Contact us to check availability" messaging** — replace any "Out of Stock" labels
+- [ ] **Test with real Airtable data** — verify images display correctly (Airtable attachment URLs), condition badges show correct colors
+- [ ] **Verify Airtable automations** — test that creating a Loan marks equipment as Checked Out, returning marks it Available, etc.
+- [ ] **Mobile responsiveness testing** on equipment cards grid
+- [ ] **Accessibility audit** on equipment listing page (axe-core scan)
+
+#### Environment Variables
+
+| Variable | Status |
+|----------|--------|
+| `AIRTABLE_API_KEY` | **Configured** — `data.records:read` scope |
+| `AIRTABLE_BASE_ID` | **Configured** — `app2ZX6tVZQLFOMK7` |
+| `AIRTABLE_TABLE_NAME` | **Configured** — `Equipment` |
+
+---
+
+> **Original spec preserved below for reference.** The staff write endpoints and admin interface sections are descoped — staff use Airtable directly.
 
 ---
 
@@ -409,13 +497,37 @@ npx playwright install
 ---
 ---
 
-## PRD: CIL Suite — Referral Form Integration
+## PRD: CIL Suite — Intake Form Embed
 
 **Team:** Support
-**Effort Rating:** ⭐⭐⭐ 3
-**Status:** Draft
+**Effort Rating:** ⭐⭐ 2 (reduced — iframe embed, no custom API work)
+**Status:** In Progress
 **Author:**
-**Last Updated:** 2026-04-06
+**Last Updated:** 2026-04-19
+
+---
+
+### Implementation Status & Decisions (2026-04-19)
+
+> This section documents decisions confirmed with UILC.
+
+#### Decisions Made
+
+1. **Option A confirmed — iframe embed on its own dedicated page.** UILC confirmed the CIL Suite self-intake forms should be embedded via iframe on a standalone page. No custom form, no API integration. Bare minimum approach.
+
+2. **Two separate intake form URLs provided by UILC:**
+   - **EEP Self-Intake:** `https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=`
+   - **IL Self-Intake:** `https://secure.cilsuite.com/external/self_intake_welcome.php?key=QUdqbm01MXJwQ3A3aW9UamEzS0U0YmswUnB4WHQwQWdZNmYwdXVuV3IwOVRLUUwwMXd1Z3FBPT0=`
+
+3. **Agency referral form is descoped.** The separate agency referral form (for professionals referring clients) from the current uilc.org is not being rebuilt. The CIL Suite self-intake forms handle both self-referrals and can be used by agencies.
+
+4. **Option B (custom form → CIL Suite API) is eliminated.** CIL Suite does not expose a public REST API for external submissions. The iframe embed is the only viable integration path.
+
+#### Coordinator Setup — COMPLETE
+
+- [x] Confirmed iframe embed approach with UILC
+- [x] Obtained both intake form URLs from UILC
+- [x] `NEXT_PUBLIC_CILSUITE_INTAKE_URL` to be set in deployment env vars
 
 ---
 
@@ -423,426 +535,171 @@ npx playwright install
 
 CIL Suite is a case management platform purpose-built for Centers for Independent Living. It tracks consumer (client) records, referrals, service plans, and outcome data.
 
-> ℹ️ **Current State on uilc.org:** UILC currently has **two separate referral/intake paths**:
-> 1. **Agency Referral Form** at `/en/resources/referral` — a native Joomla form (YOO Essentials plugin) that collects referrer info, person-being-referred info, and services requested. This form emails staff but does NOT connect to CIL Suite.
-> 2. **CIL Suite Self-Intake Forms** — hosted externally at `secure.cilsuite.com/external/self_intake_welcome.php` with a key-based URL. These are CIL Suite's own forms (multi-step wizard) that write directly into the CIL Suite database. UILC currently links out to these.
->
-> **Key decision:** This integration can take one of two approaches:
-> - **Option A (Recommended — Effort ⭐⭐):** Embed the existing CIL Suite self-intake form in an iframe on the new website, matching the site's look and feel around it. This is simpler, leverages CIL Suite's own validation, and guarantees data goes directly into their system.
-> - **Option B (Effort ⭐⭐⭐):** Build a custom referral form with the new site's shared components and POST to CIL Suite's API (if available). This provides a fully native UX but requires API access that may not exist.
->
-> **This PRD documents both approaches.** Confirm with UILC which path they prefer.
-
-This integration replaces the current referral workflow with one that lives on the new UILC website, either by embedding CIL Suite's hosted form or by building a native form that submits directly to CIL Suite. Either approach eliminates the need for visitors to navigate to a separate system.
-
-#### Current Referral Form Fields (from uilc.org)
-
-The existing agency referral form at `/en/resources/referral` collects:
-
-**Section 1 — Person/Agency Referring:**
-- Name* (text)
-- Associated Agency (text)
-- Phone Number (tel)
-- Email Address (email)
-
-**Section 2 — Person Being Referred:**
-- Name* (text)
-- Address (text)
-- Phone Number (tel)
-- Email Address (email)
-
-**Section 3 — Service Selection:**
-- Referring For* (checkboxes): IL Skills Classes, IL Skills Training (1-On-1), Information, Loan Equipment, Advocacy, Peer Support, Transition: Youth, Transition: Nursing Home, Assistive Technology, Other
-- If Selected Other, Please Explain (textarea)
-- Any Additional Information (textarea)
-
-**Anti-spam:** Cloudflare Turnstile CAPTCHA
-
-The CIL Suite self-intake form (separate system) offers service selection:
-- Life Skills Training
-- Summer Program (youth ages 16–22)
-- Information and Referral
+UILC uses CIL Suite's hosted self-intake forms — multi-step form wizards hosted at `secure.cilsuite.com` that write directly into the CIL Suite database. The new website embeds these forms in an iframe on a dedicated page so visitors can complete intake without leaving the site. CIL Suite handles all validation, submission, and data storage internally.
 
 ---
 
-### 📋 Coordinator Setup (Lauren)
+### 📋 Coordinator Setup (Lauren) — COMPLETE
 
-- [ ] Confirm with CIL Suite whether a REST API exists for external submissions (critical blocker for Option B)
-- [ ] Obtain the working CIL Suite self-intake URL with key parameter (currently known: `https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=`)
-- [ ] If Option B is chosen: request API documentation and API key from CIL Suite
+- [x] Confirmed iframe embed approach with UILC (Option A — bare minimum, own page)
+- [x] Obtained both CIL Suite self-intake URLs from UILC
 - [ ] Add `NEXT_PUBLIC_CILSUITE_INTAKE_URL` to deployment environment variables
-- [ ] If Option B: also add `CILSUITE_API_URL`, `CILSUITE_API_KEY`, and `CILSUITE_ORG_ID` to deployment environment variables
 
 ---
 
 ### 2. Goals & Non-Goals
 
 **Goals:**
-- Allow community members and referring professionals to submit referrals/intake forms directly from the UILC website without navigating to a separate system
-- Ensure referral data reaches CIL Suite's database (either via embedded form or API)
-- Match the service categories offered on the current referral form (IL Skills, Advocacy, Peer Support, Assistive Technology, etc.)
-- Provide an accessible, mobile-friendly experience
-- Include anti-spam protection (Cloudflare Turnstile or equivalent)
+- Embed CIL Suite's self-intake forms on a dedicated page so visitors can complete intake without leaving the UILC website
+- Ensure referral data reaches CIL Suite's database via the embedded form
+- Provide a responsive, accessible page wrapper around the CIL Suite iframe
+- Include a fallback link to open the form directly for users who cannot use the iframe
 
 **Non-Goals:**
-- Building a full case management interface — CIL Suite handles case tracking, we only submit referrals
+- Building a custom referral form — CIL Suite's embedded form handles everything
+- Building an agency referral form — descoped
+- Building any API integration with CIL Suite — no REST API is available
 - Querying or displaying existing consumer records from CIL Suite on the website
-- Handling file uploads (medical records, documentation) in this version — those continue through existing channels
-- Implementing user accounts for people submitting referrals — the form is anonymous/public
+- Handling anti-spam — CIL Suite's form handles its own validation and spam prevention
 
 ---
 
 ### 3. User Stories
 
-> As a **community member or family member**, I want to submit a referral for disability services online so that I don't have to call during business hours or fill out a paper form.
+> As a **community member or family member**, I want to submit a self-intake form on the UILC website so that I don't have to call during business hours or navigate to a separate system.
 
-> As a **UILC intake coordinator**, I want online referrals to appear in CIL Suite automatically so that I can process them faster without manual data entry.
-
-> As a **referring professional** (social worker, doctor, case manager), I want to submit a referral on behalf of a client with a structured form so that the required information is captured completely the first time.
-
-> As a **developer maintaining this integration**, I want the form submission pipeline to have clear error handling and logging so that when CIL Suite is unavailable or rejects data, I can diagnose the problem from server logs.
+> As a **UILC intake coordinator**, I want online intakes to go directly into CIL Suite so that I can process them without manual data entry.
 
 ---
 
 ### 4. Technical Architecture
 
-#### Option A: Iframe Embed (Recommended)
+#### System Diagram (Iframe Embed)
 
-**System Diagram:**
-1. Visitor navigates to the referral page (e.g., `/help/referral`).
-2. The page renders CIL Suite's hosted self-intake form in a responsive iframe.
-3. The visitor interacts directly with CIL Suite's form within the iframe.
+1. Visitor navigates to the intake page (e.g., `/help/referral` or `/request-services`).
+2. The page displays both CIL Suite intake forms (EEP and IL) with descriptions so visitors can choose the appropriate one.
+3. The visitor selects and interacts with the relevant CIL Suite form within the iframe.
 4. CIL Suite handles all validation, submission, and data storage internally.
 5. The surrounding page provides context, instructions, and UILC branding.
 
-**Data Flow Table — Option A:**
+#### Data Flow Table
 
 | Step | Actor | Action | System | Data Passed |
 |------|-------|--------|--------|-------------|
-| 1 | Visitor | Loads referral page | Browser → Next.js | Page request |
+| 1 | Visitor | Loads intake page | Browser → Next.js | Page request |
 | 2 | Browser | Loads CIL Suite form in iframe | Browser → CIL Suite | Iframe src with key parameter |
 | 3 | Visitor | Fills out and submits form | Browser (iframe) → CIL Suite | Form data (handled entirely by CIL Suite) |
 | 4 | CIL Suite | Processes intake | CIL Suite internal | Consumer/referral record created |
 
-**Environment Variables — Option A:**
+#### Environment Variables
 
 | Variable | Description |
 |----------|-------------|
-| `NEXT_PUBLIC_CILSUITE_INTAKE_URL` | The full CIL Suite self-intake URL with key (e.g., `https://secure.cilsuite.com/external/self_intake_welcome.php?key=...`) |
-
-> ℹ️ **Why this is simpler:** No API key management, no server-side code, no data mapping. CIL Suite handles everything. The UILC staff already have a working intake URL: `https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=`
-
----
-
-#### Option B: Custom Form → CIL Suite API
-
-**System Diagram:**
-1. Visitor navigates to the referral form page.
-2. The form is a client component using the existing shared form components.
-3. On submission, the browser sends `POST /api/referral` to the Next.js API route.
-4. The API route validates, sanitizes, and maps data to CIL Suite's expected format.
-5. The API route POSTs to CIL Suite's REST API.
-6. The form shows success/error feedback.
-
-**Data Flow Table — Option B:**
-
-| Step | Actor | Action | System | Data Passed |
-|------|-------|--------|--------|-------------|
-| 1 | Visitor | Fills out referral form | Browser | Form field values |
-| 2 | Browser | Submits form | Browser → API Route | `POST` with form JSON body |
-| 3 | API Route | Validates & maps data | Next.js Server | Mapped referral payload |
-| 4 | API Route | POSTs referral | API Route → CIL Suite API | CIL Suite referral payload |
-| 5 | CIL Suite | Creates referral record | CIL Suite | New referral ID |
-| 6 | API Route | Returns result | API Route → Browser | Success/error JSON |
-
-**Environment Variables — Option B:**
-
-| Variable | Description |
-|----------|-------------|
-| `CILSUITE_API_URL` | Base URL of the CIL Suite REST API (e.g., `https://api.cilsuite.com/v1`) |
-| `CILSUITE_API_KEY` | API key or bearer token for authenticating with CIL Suite |
-| `CILSUITE_ORG_ID` | Organization identifier in CIL Suite (used in API requests to scope to UILC) |
-
-> ⚠️ **Verify with client:** CIL Suite's REST API documentation is not publicly available. Option B requires UILC to request API access from CIL Suite. If CIL Suite does not offer a REST API for external submissions, **Option A (iframe) is the only viable path.**
-
----
-
-#### Shared: Client-Side vs. Server-Side Responsibilities
-
-| Responsibility | Option A (Iframe) | Option B (Custom Form) |
-|----------------|-------------------|------------------------|
-| Form rendering | CIL Suite (iframe) | **Client** (shared components) |
-| Input validation | CIL Suite | **Server** (API route) |
-| Data storage | CIL Suite | CIL Suite (via API) |
-| API key management | None needed | **Server only** |
-| Error handling | CIL Suite | **Both** client + server |
+| `NEXT_PUBLIC_CILSUITE_EEP_INTAKE_URL` | EEP Self-Intake form URL |
+| `NEXT_PUBLIC_CILSUITE_IL_INTAKE_URL` | IL Self-Intake form URL |
 
 #### Security Considerations
 
-> ⚠️ **Security note (OWASP A03 — Injection):** All form fields must be sanitized server-side. Strip HTML tags from text inputs. Validate email and phone formats with regex. Never pass raw user input directly to the external API payload.
+> ⚠️ **Security note:** The iframe `sandbox` attribute must be set to `"allow-forms allow-scripts allow-same-origin allow-popups"`. Do NOT add `allow-top-navigation` — this prevents the iframe from redirecting the parent page.
 
-> ⚠️ **Security note (OWASP A04 — Insecure Design):** Implement rate limiting on the referral submission endpoint to prevent spam. Consider adding a CAPTCHA (e.g., hCaptcha, which is more accessible than reCAPTCHA) or honeypot field.
-
-> ⚠️ **Security note:** Referral forms collect PII (Personal Identifiable Information) including names, contact information, and potentially disability-related information. This data is classified as sensitive. Transmit over HTTPS only (Vercel handles this). Do not log PII in plaintext — log only the referral ID and success/failure status.
+> ⚠️ **Security note:** CIL Suite intake forms collect PII including names, contact information, and disability-related information. All data is handled entirely by CIL Suite within their iframe over HTTPS. The UILC website never sees, transmits, or stores this data.
 
 ---
 
 ### 5. API Reference Summary
 
-#### Option A: CIL Suite Hosted Form (No API Needed)
+**No APIs are used.** CIL Suite forms are embedded via iframe. The key parameter in each URL identifies the organization and program.
 
-- **URL Pattern:** `https://secure.cilsuite.com/external/self_intake_welcome.php?key={BASE64_KEY}`
-- **Known working URL:** `https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=`
-- **Authentication:** None — the key parameter in the URL identifies the organization and program
+- **EEP Self-Intake URL:** `https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=`
+- **IL Self-Intake URL:** `https://secure.cilsuite.com/external/self_intake_welcome.php?key=QUdqbm01MXJwQ3A3aW9UamEzS0U0YmswUnB4WHQwQWdZNmYwdXVuV3IwOVRLUUwwMXd1Z3FBPT0=`
 - **Technology:** Bootstrap CSS, jQuery, multi-step form wizard with built-in validation
 - **Accessibility features:** Built-in font size selector and high-contrast themes
 
 > ℹ️ The CIL Suite hosted form has its own accessibility features (font sizing, color themes) that may differ from the UILC website's design system. The iframe approach means visitors will see CIL Suite's styling inside the frame.
 
-#### Option B: CIL Suite REST API (If Available)
-
-- **Documentation:** Not publicly available. Must be requested from CIL Suite support (https://www.cilsuite.com/).
-- **Authentication:** Unknown — likely API key in a header (confirm with CIL Suite)
-- **Rate Limits:** Unknown
-
-> ⚠️ **Verify with client:** CIL Suite may not expose a REST API for external referral submissions. Their primary integration pattern appears to be hosted forms with key-based URLs. **Before committing to Option B, UILC must confirm with CIL Suite that a submission API exists and request documentation.** If no API is available, use Option A.
-
-**Estimated Endpoints (Option B only — unconfirmed):**
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/referrals` | Create a new referral record |
-
-**Estimated Request (Option B only — unconfirmed):**
-
-```http
-POST https://api.cilsuite.com/v1/referrals
-Authorization: Bearer ck_XXXXXXXXXXXXX
-Content-Type: application/json
-
-{
-  "organization_id": "org_uilc_001",
-  "referral": {
-    "consumer": {
-      "first_name": "Jane",
-      "last_name": "Doe",
-      "email": "jane.doe@example.com",
-      "phone": "801-555-0123"
-    },
-    "referral_source": "website",
-    "referral_type": "self",
-    "services_requested": ["il_skills_classes", "assistive_technology"],
-    "notes": "Interested in assistive technology options.",
-    "submitted_at": "2026-03-30T14:30:00Z"
-  }
-}
-```
-
 ---
 
 ### 6. Implementation Guide
 
-### Option A: Iframe Embed (Recommended — 1–2 days)
+#### Phase 1: CIL Suite Iframe Embed & Intake Page (Day 1)
 
-#### Phase 1: CIL Suite Iframe Embed & Referral Page (Day 1)
-
-**Goal:** Embed the CIL Suite self-intake form in a page on the new UILC website.
+**Goal:** Embed the CIL Suite self-intake forms on a dedicated page on the new UILC website.
 
 **What to do:**
 
-1. **Add the environment variable** to `.env.example` and `.env.local`:
+1. **Add the environment variables** to `.env.example` and `.env.local`:
 
 ```bash
-# .env.example — add this line
-NEXT_PUBLIC_CILSUITE_INTAKE_URL=
+# .env.example
+NEXT_PUBLIC_CILSUITE_EEP_INTAKE_URL=
+NEXT_PUBLIC_CILSUITE_IL_INTAKE_URL=
 ```
 
 ```bash
-# .env.local — set the actual URL (get from Lauren)
-NEXT_PUBLIC_CILSUITE_INTAKE_URL=https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=
+# .env.local
+NEXT_PUBLIC_CILSUITE_EEP_INTAKE_URL=https://secure.cilsuite.com/external/self_intake_welcome.php?key=VXZYZnQ1WDNVbGM3aXk3dW4zYXRmemIwZlFZeGswN050NDkwUitnSWYwQWxNQjMwL2NlNHNRPT0=
+NEXT_PUBLIC_CILSUITE_IL_INTAKE_URL=https://secure.cilsuite.com/external/self_intake_welcome.php?key=QUdqbm01MXJwQ3A3aW9UamEzS0U0YmswUnB4WHQwQWdZNmYwdXVuV3IwOVRLUUwwMXd1Z3FBPT0=
 ```
 
 2. **Create a `CilSuiteIntakeForm` wrapper component** (e.g., `components/help/CilSuiteIntakeForm.tsx`) — A `"use client"` component that:
    - Accepts `intakeUrl` (string) and `title` (string, for accessibility) as props
    - Renders a responsive `<iframe>` with the intake URL as `src`
-   - Sets the `sandbox` attribute to `"allow-forms allow-scripts allow-same-origin allow-popups"` — read the [MDN sandbox attribute docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#sandbox) to understand what each value permits and why you should NOT add `allow-top-navigation`
+   - Sets the `sandbox` attribute to `"allow-forms allow-scripts allow-same-origin allow-popups"`
    - Sets `loading="lazy"` for performance
    - Includes an accessible `title` attribute and `aria-label` on the iframe
    - Provides a fallback paragraph below the iframe with a direct link to open the form in a new tab, plus the UILC phone number for people who cannot use the embedded form
 
-3. **Create the referral page** at `app/help/referral/page.tsx` (or wherever the Help team's route structure places it) — A server component that:
-   - Reads `NEXT_PUBLIC_CILSUITE_INTAKE_URL` from the environment
-   - Renders a heading, introductory paragraph with service area info and contact details
-   - Renders the `CilSuiteIntakeForm` component if the URL is available, or a graceful fallback message with phone contact if the env var is not set
+3. **Create the intake page** at its own dedicated route — A server component that:
+   - Reads both intake URLs from the environment
+   - Renders a heading, introductory paragraph explaining the two form types (EEP vs IL)
+   - Renders the `CilSuiteIntakeForm` component for each form, or a graceful fallback message with phone contact if the env vars are not set
    - Includes page metadata (`title`, `description`) for SEO
 
 **Reference patterns in the codebase:**
 - Look at `components/shared/Section.tsx` for the page section wrapper
 - Look at existing pages in `app/` for the standard page structure and metadata pattern
 
-> ⚠️ **Security note:** The `sandbox` attribute restricts what the iframe can do. `allow-forms` and `allow-scripts` are required for the form to work. `allow-same-origin` is needed for CIL Suite's cookies/sessions. Do not add `allow-top-navigation` — this prevents the iframe from redirecting the parent page.
-
 ---
 
-#### Phase 2: Agency Referral Form (Days 1–2)
+#### Phase 2: Testing (Day 2)
 
-**Goal:** Build a separate agency referral form for professionals referring clients (matching the current uilc.org form at `/en/resources/referral`). This form collects referring agency info AND person-being-referred info, then submits to a Next.js API route.
-
-> ℹ️ **Why a separate form?** CIL Suite's hosted intake form is for self-referrals (the person requesting services fills it out themselves). The agency referral form is for professionals (social workers, doctors, case managers) referring someone else. These are different workflows with different fields.
-
-**What to do:**
-
-1. **Create `lib/referral-types.ts`** — Define types matching the current referral form fields:
-   - A `SERVICE_OPTIONS` constant array with value/label pairs for each service (IL Skills Classes, IL Skills Training 1-On-1, Information, Loan Equipment, Advocacy, Peer Support, Transition: Youth, Transition: Nursing Home, Assistive Technology, Other)
-   - A `ServiceType` union type derived from the options
-   - An `AgencyReferralFormData` interface with three sections: referrer info (name, agency, phone, email), person being referred (name, address, phone, email), and services (array of selected services, other explanation, additional info)
-   - A `ReferralFormErrors` interface (field name to error message mapping)
-   - A `ReferralSubmissionResult` interface (success boolean, message, optional errors)
-
-2. **Build the agency referral form component** — A `"use client"` component that:
-   - Uses the existing shared components: `Input`, `Textarea`, `Select`, `Button`, `Alert` from `components/shared/`
-   - Manages form state with `useState`
-   - Organizes fields into the three sections matching the current uilc.org form
-   - Renders service checkboxes inside a `<fieldset>` with `<legend>` for accessibility
-   - Conditionally shows the "Other explanation" textarea when "Other" is selected
-   - Submits to `POST /api/referral` and handles the response (show validation errors or success message)
-   - Shows a confirmation message on success, resets the form
-
-3. **Create `app/api/referral/route.ts`** — A POST route handler that:
-   - Parses and sanitizes the form data (strip HTML tags from all text fields)
-   - Validates all required fields server-side, returns 400 with field-level errors if invalid
-   - For now: sends a notification email to UILC staff (matching current Joomla behavior) or logs the referral for later integration with CIL Suite's API
-   - Returns a success/error JSON response
-   - Add anti-spam protection: implement a honeypot field (hidden field that bots fill in but humans do not)
-
-> ℹ️ **Note:** The agency referral form submits to a Next.js API route that can either (a) forward to CIL Suite's API if available, or (b) send a notification email to UILC staff (matching the current Joomla form behavior). Confirm with UILC which approach they want.
-
----
-
-### Option B: Fully Custom Form → CIL Suite API (Only if API is available)
-
-> ⚠️ **Only proceed with Option B if UILC confirms CIL Suite provides a REST API for external referral submissions.** If no API exists, use Option A above.
-
-#### Phase 1: Custom Referral Form UI (Days 1–2)
-
-**Goal:** Build the referral intake form using existing shared components.
-
-**What to do:**
-
-1. **Create `lib/referral-types.ts`** — Define types for the referral form:
-   - A `SERVICE_OPTIONS` constant array with value/label pairs matching CIL Suite's service codes (update when UILC confirms exact categories)
-   - A `ServiceType` union type derived from the options
-   - A `ReferralFormData` interface with fields: firstName, lastName, email, phone, county, preferredContactMethod, referralType, servicesRequested (array), notes
-   - A `ReferralFormErrors` interface (field name to error message mapping)
-   - A `ReferralSubmissionResult` interface (success boolean, optional referralId, message, optional errors)
-
-2. **Build a `ReferralForm` component** (e.g., `components/help/ReferralForm.tsx`) — A `"use client"` form component that:
-   - Uses the existing shared `Input`, `Textarea`, `Select`, `Button`, and `Alert` components from `components/shared/`
-   - Look at those shared components to understand their prop interfaces (especially `error`, `label`, `required`)
-   - Manages form state with `useState` for form data, errors, submitting state, and result
-   - Includes a generic field update handler that also clears the field's error when the user edits it
-   - Renders service checkboxes inside a `<fieldset>` with `<legend>` (for accessibility grouping)
-   - Submits to `POST /api/referral` and handles validation errors (display per-field) and success (show confirmation, reset form)
-   - Uses `noValidate` on the `<form>` to rely on server-side validation as the source of truth
-
-3. **Create the referral page** at `app/help/referral/page.tsx` — A server component that:
-   - Renders the heading, introductory text with service area and contact info
-   - Renders the `ReferralForm` component
-   - Includes page metadata for SEO
-
-**Reference patterns in the codebase:**
-- Look at `components/shared/Input.tsx`, `Select.tsx`, `Textarea.tsx`, `Button.tsx` for available props
-- Look at `components/shared/Alert.tsx` for success/error message display
-- Look at existing pages in `app/` for standard page layout
-
----
-
-#### Phase 2: Server-Side Validation & API Route (Days 2–3)
-
-**Goal:** Create the validation module and API route that processes submissions and forwards to CIL Suite.
-
-**What to do:**
-
-1. **Create `lib/cilsuite.ts`** — A server-side-only module that contains:
-   - A `validateReferralData(data)` function that checks all required fields, validates email format (simple regex), validates phone format (US, flexible), requires at least one service selected, requires at least one contact method — returns an object of field-level errors (empty object = valid)
-   - A `sanitizeReferralData(data)` function that strips HTML tags from all string fields (basic XSS prevention)
-   - A `mapToCilSuitePayload(data)` function that maps your form data to the payload format CIL Suite expects (UPDATE THIS when you receive actual API docs)
-   - A `submitReferralToCilSuite(data)` async function that POSTs the mapped payload to CIL Suite's API, handles errors, logs only the referral ID (never PII), and returns `{ referralId: string }`
-
-2. **Create `app/api/referral/route.ts`** — A POST route handler that:
-   - Parses the JSON request body
-   - Sanitizes all string fields (call `sanitizeReferralData`)
-   - Validates all fields server-side (call `validateReferralData`), returns 400 with field-level errors if invalid
-   - Submits to CIL Suite (call `submitReferralToCilSuite`)
-   - Returns success with the referral ID and a user-friendly confirmation message
-   - Catches errors and returns 500 with a generic message (never expose internal details)
-
-**Reference documentation:**
-- [Next.js Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)
-- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
-
-> ⚠️ **Security note (OWASP A07 — Identification and Authentication Failures):** This endpoint is public (no auth required) because community members need to submit referrals. Implement rate limiting to prevent abuse. Consider adding a honeypot field as a lightweight anti-spam measure.
-
----
-
-#### Phase 3: Testing (Day 3)
-
-**Goal:** Write tests for validation, API route, and the form page.
-
-**What to test:**
-
-**Unit tests:**
-- `lib/cilsuite.ts` — `validateReferralData`: test all validation rules: missing required fields, invalid email, invalid phone, no services selected, and a valid complete submission. Test edge cases: extra-long strings, special characters.
-- `lib/cilsuite.ts` — `sanitizeReferralData`: test that HTML tags are stripped, and that clean input is unchanged.
-- `lib/cilsuite.ts` — `mapToCilSuitePayload` (if exported for testing): verify the output matches CIL Suite's expected format.
-
-**Integration tests:**
-- `POST /api/referral`: mock `submitReferralToCilSuite`. Test: valid submission returns 200 with `success: true`. Test: validation errors return 400 with field-level errors. Test: CIL Suite failure returns 500 with user-friendly message.
+**Goal:** Verify the embedded forms load and are accessible.
 
 **E2E tests:**
-- Referral form happy path: navigate to the referral page, fill out all required fields, submit, verify the success message appears.
-- Validation errors: submit an empty form, verify error messages appear on required fields.
+- Navigate to the intake page, verify both iframe containers render
+- Verify iframes have correct `sandbox` attributes
+- Verify fallback links are present below each iframe
+- Verify the page is responsive on mobile viewports
+- Run axe-core accessibility scan
 
 ---
 
 ### 7. Accessibility & Compliance Notes
 
-- **Form fields:** All inputs must use the shared `Input`, `Select`, and `Textarea` components, which already handle `<label>` association, `aria-invalid`, and `aria-describedby` for error messages.
-- **Checkbox group (services):** The `<fieldset>` with `<legend>` pattern is used to group the checkboxes. Each checkbox has an associated `<label>`. This meets WCAG 2.1 AA grouping requirements.
-- **Error messages:** Error text is linked to fields via `aria-describedby` (handled by shared components). Errors should also be announced to screen readers via `role="alert"` on the error container.
-- **Submit button:** Disabled state must be communicated to screen readers (`aria-disabled` or native `disabled`). The "Submitting..." text change provides visual feedback; add `aria-live="polite"` to the button region for screen reader feedback.
-- **Keyboard navigation:** All form fields must be reachable via Tab in a logical order. The submit button must be activatable via Enter.
-- **PII handling:** The referral form collects sensitive personal information including names, contact details, and service needs (which may imply disability status). Data minimization: only collect fields that CIL Suite requires. Do not store form data locally — it passes through the API route to CIL Suite and is not retained. HTTPS (handled by Vercel) encrypts data in transit.
-
-> ⚠️ **Security note:** Disability-related information is considered sensitive health information. Ensure no form data is logged in plaintext server-side. Log only the referral ID and submission status.
+- **Iframe title:** Each iframe must have a descriptive `title` attribute (e.g., "EEP Self-Intake Form", "IL Self-Intake Form") for screen readers.
+- **Fallback links:** Below each iframe, provide a direct link to open the form in a new tab for users who cannot interact with the iframe.
+- **Phone fallback:** Include the UILC office phone number `(801) 466-5900` as an alternative for users who cannot complete the online form.
+- **Keyboard navigation:** Verify Tab reaches the iframes and Escape doesn't trap focus.
+- **PII handling:** All PII is handled by CIL Suite within their iframe. The UILC website never sees or stores this data.
 
 ---
 
 ### 8. Definition of Done (DoD)
 
-- [ ] All environment variables documented in `.env.example`
-- [ ] No API keys committed to source control (verified via `git log` + `.gitignore`)
-- [ ] Unit test coverage ≥ 80% on `lib/cilsuite.ts` validation and sanitization functions
-- [ ] Integration tests pass with mocked CIL Suite API responses
-- [ ] At least one E2E test covering the referral form happy path (fill out, submit, see confirmation)
-- [ ] Accessible: referral form passes axe-core scan with zero critical violations
-- [ ] Error states handled and user-facing messages are plain language (no technical jargon)
+- [ ] Intake page created with both CIL Suite forms embedded via iframe
+- [ ] Environment variables documented in `.env.example`
+- [ ] Iframes have correct `sandbox` attributes (`allow-forms allow-scripts allow-same-origin allow-popups`)
+- [ ] Fallback links provided for each form (open in new tab)
+- [ ] Phone number fallback displayed
+- [ ] At least one E2E test covering the intake page rendering
+- [ ] Accessible: intake page passes axe-core scan with zero critical violations
 - [ ] Code reviewed by at least one other team member
-- [ ] README updated with CIL Suite integration setup steps
-- [ ] Form data is sanitized server-side (HTML stripped, validated)
-- [ ] Rate limiting or anti-spam measure (honeypot) implemented on the referral endpoint
-- [ ] CIL Suite API field mapping confirmed with UILC staff
-- [ ] No PII logged in plaintext in server logs
+- [ ] Mobile responsiveness verified
 
 ---
 
 ### 9. Resources & Further Reading
 
-- [CIL Suite Website](https://www.cilsuite.com/) — The case management platform; contact them directly for API documentation
-- [Next.js Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers) — How to create API endpoints in the App Router
-- [Next.js Server Actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations) — Alternative to API routes for form submissions (consider for future refactor)
-- [MDN: iframe sandbox attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#sandbox) — Reference for understanding iframe security restrictions (Option A)
-- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — Best practices for server-side validation
-- [WCAG 2.1 Forms Tutorial](https://www.w3.org/WAI/tutorials/forms/) — W3C tutorial on creating accessible forms
-- [MDN: Client-side form validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation) — Good primer on HTML5 validation attributes and patterns
-- [hCaptcha Accessibility](https://www.hcaptcha.com/accessibility) — Accessible CAPTCHA option if anti-spam becomes necessary
+- [CIL Suite Website](https://www.cilsuite.com/) — The case management platform
+- [MDN: iframe sandbox attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#sandbox) — Reference for understanding iframe security restrictions
+- [WCAG 2.1 AA Quick Reference](https://www.w3.org/WAI/WCAG21/quickref/) — Accessibility requirements
