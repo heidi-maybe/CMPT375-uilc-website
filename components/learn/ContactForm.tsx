@@ -75,6 +75,7 @@ export default function ContactForm() {
                     placeholder="Jane Doe"
                     required
                     disabled={status === "loading"}
+                    className="bg-white"
                 />
                 <Input
                     label="Email Address"
@@ -83,6 +84,7 @@ export default function ContactForm() {
                     placeholder="jane@example.com"
                     required
                     disabled={status === "loading"}
+                    className="bg-white"
                 />
             </div>
 
@@ -92,6 +94,7 @@ export default function ContactForm() {
                 placeholder="Inquiry regarding..."
                 required
                 disabled={status === "loading"}
+                className="bg-white"
             />
 
             <Textarea
@@ -101,6 +104,7 @@ export default function ContactForm() {
                 required
                 rows={5}
                 disabled={status === "loading"}
+                className="bg-white"
             />
 
             <Button
