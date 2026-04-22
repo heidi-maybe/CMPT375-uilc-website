@@ -145,7 +145,7 @@ export default function HomePage() {
             <Infocard
               title="MAKE A DIFFERENCE"
               iconSrc="/images/UILC_garden013.jpg"
-              iconAlt="placeholder image"
+              iconAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."
               >
                 Every donation, volunteer hour, and
                 act of advocacy helps us keep our
@@ -184,7 +184,7 @@ export default function HomePage() {
             <div className="min-w-[400] max-w-[810]">
               <Image
               src="/images/UILC_classroom018.jpg"
-              alt="Happy people jumping in the air."
+              alt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
               width={810}
               height={594}
               className="w-full h-auto rounded-2xl"
