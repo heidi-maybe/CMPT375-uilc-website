@@ -224,6 +224,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
+              
             </div>
             <div className="mt-20 md:mt-10 flex justify-center">
               <Link href="/about/mission">
