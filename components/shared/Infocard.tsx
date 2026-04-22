@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import Image from "next/image";
-
 //created things the card needs
 interface InfocardProps {
   title: string;
@@ -19,33 +18,39 @@ export default function Infocard({
 }: InfocardProps) {
   return (
     <article
+    // Base Styles
       className={[
-        "overflow-hidden",
+        "overflow-hidden ",
         "border border-[var(--color-primary)]",
+        "rounded-lg",
         "shadow-[var(--shadow-lg)]",
-        "w-[300px] h-[526px] flex flex-col",
+        "w-full sm:w-[300px]",                   // full width on mobile, fixed on sm+
+        "h-[250px] sm:h-[500px]", 
+        // "w-[300px]",
+        // "h-[526px]",
         className,
       ].join(" ")}
     >
 
-      {/* Header with icon and title */}
-      <div className="bg-[var(--color-primary)] text-white px-6 pt-10 pb-12 text-center h-[300px]">
+    
+      <div className="bg-[var(--color-primary)] text-white px-3 sm:px-6 pt-5 sm:pt-10 pb-3 sm:pb-12 text-center shadow-[var(--shadow-lg)] h-[150px] sm:h-[300px]">
+        
         <Image
           src={iconSrc}
           alt={iconAlt}
-          width={130}
-          height={130}
-          className="mx-auto mb-8 object-contain"
+          width={136}
+          height={136}
+          className="mx-auto mb-4 sm:mb-8 object-contain w-[68px] h-[68px] sm:w-[136px] sm:h-[136px]"
           aria-hidden={iconAlt ? undefined : true}
         />
-        <h3 className="text-4xl leading-[1.2] font-bold pb-6">
+        
+        <h3 className="text-[17px] sm:text-[34px] leading-[1] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 text-center">
           {title}
         </h3>
       </div>
-
-      {/* Body content */}
-      <div className="bg-[var(--color-gray-100)] px-6 py-6 flex-1">
-        <p className="text-base leading-[1.6] text-[var(--color-gray-900)]">
+      
+      <div className="bg-[var(--color-gray-100)] px-4 sm:px-6 py-1 sm:py-3 flex-1 h-[100px] sm:h-[200px]">
+        <p className="text-[11px] sm:text-[20px] leading-[1] font-[var(--font-body)] text-[var(--color-gray-900)] ">
           {children}
         </p>
       </div>
