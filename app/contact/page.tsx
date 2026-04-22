@@ -44,7 +44,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-8">
             <div>
               <p className="text-[var(--color-gray-900)] text-xl">
-                We'd love to hear from you. Reach out by phone, email, or visit us in person.
+                We&apos;d love to hear from you. Reach out by phone, email, or visit us in person.
               </p>
             </div>
 
