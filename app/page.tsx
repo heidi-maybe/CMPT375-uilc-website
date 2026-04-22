@@ -183,7 +183,7 @@ export default function HomePage() {
           <div className="basis-2/3 justify-center items-center">
             <div className="min-w-[400] max-w-[810]">
               <Image
-              src="/images/placeholder-image.jpg"
+              src="/images/UILC_classroom018.jpg"
               alt="Happy people jumping in the air."
               width={810}
               height={594}
