@@ -33,9 +33,9 @@ export default function ContactForm() {
 
             setStatus("success");
             (e.target as HTMLFormElement).reset();
-        } catch (err: any) {
+        } catch (err) {
             setStatus("error");
-            setErrorMessage(err.message);
+            setErrorMessage(err instanceof Error ? err.message : "Something went wrong");
         }
     }
 
