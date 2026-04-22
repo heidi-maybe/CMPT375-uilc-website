@@ -16,7 +16,7 @@ type Variant =
   | "footer"
   | "footerAccent";
 
-type Size = "sm" | "md" | "lg";
+type Size = "xs" | "sm" | "md" | "lg";
 
 interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
@@ -55,6 +55,7 @@ const variantStyles: Record<Variant, string> = {
 };
 
 const sizeStyles: Record<Size, string> = {
+  xs: "h-6 px-3 text-xs",
   sm: "h-11 px-4 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-base",
@@ -86,7 +87,7 @@ export default function LinkButton({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className={`${baseStyles} ${variantStyles[variant]} ${sizing} ${className}${groupClass}`}
+      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}${groupClass}`}
       {...props}
     >
       {children}
