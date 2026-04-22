@@ -53,9 +53,11 @@ export default function Header() {
                 type="button"
                 aria-label="Search"
                 className="p-2 text-[var(--color-gray-600)] hover:text-[var(--color-primary)] transition-colors"
+                onClick={() => {}}
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803a7.5 7.5 0 0010.607 10.607z" />
+                  <circle cx="11" cy="11" r="7" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35" />
                 </svg>
               </button>
 
@@ -72,7 +74,7 @@ export default function Header() {
 
       {/* Navigation Bar */}
       <div className="bg-white">
-        <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 border-t-5 border-[var(--color-primary)]">
+        <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 border-t-4 border-[var(--color-primary)]">
           <div className="flex items-center justify-between h-14">
 
             {/* Desktop Navigation */}
