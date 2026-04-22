@@ -111,7 +111,7 @@ export default function HomePage() {
             <Infocard
               title="SERVICES & PROGRAMS"
               iconSrc="/images/UILC_classroom014.jpg"
-              iconAlt="placeholder image"
+              iconAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
               >
                 All services are free. From peer
                 support, benefits counseling, housing
@@ -129,7 +129,7 @@ export default function HomePage() {
             <Infocard
               title="ADVOCACY"
               iconSrc="/images/UILC_walking_in_staged07.jpg"
-              iconAlt="placeholder image"
+              iconAlt="Utah Independent Living Center members walking into the building before a professional development class."
               >
                 From the legislative engagement to
                 the neighborhood, we advocate for
