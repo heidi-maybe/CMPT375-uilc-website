@@ -79,7 +79,7 @@ export default function LinkButton({
   external = false,
   ...props
 }: LinkButtonProps) {
-  const sizing = fixedSizeStyles[variant] ?? sizeStyles[size];
+  const sizing = sizeStyles[size] ?? fixedSizeStyles[variant];
   const groupClass = variant === "headerContact" ? " group" : "";
 
   return (
@@ -87,7 +87,7 @@ export default function LinkButton({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}${groupClass}`}
+      className={`${baseStyles} ${variantStyles[variant]} ${sizing} ${className}${groupClass}`}
       {...props}
     >
       {children}
