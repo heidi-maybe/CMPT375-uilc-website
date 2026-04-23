@@ -61,12 +61,15 @@ export default function Header() {
                 </svg>
               </button>
 
-              <Link
-                href="/donate"
-                className="inline-flex items-center px-6 py-2.5 text-sm font-bold text-white bg-[var(--color-primary)] rounded-full hover:bg-[var(--color-primary-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
+              {/* Donate */}
+              <a
+                href="https://uilc.networkforgood.com/projects/264990-utah-independent-living-center"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-bold text-white bg-[var(--color-secondary)] rounded-[var(--radius-md)] shadow-md hover:bg-[var(--color-secondary-dark)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] focus-visible:ring-offset-2"
               >
                 DONATE
-              </Link>
+              </a>
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function QuickLook({
   return (
     <aside className={className}>
       <h2 className="font-bold mb-4">{heading}</h2>
-      <ul className="space-y-2 text-sm">
+      <ul className="space-y-2 text-lg">
         {items.map((item) => (
           <li key={item.id}>
             <a

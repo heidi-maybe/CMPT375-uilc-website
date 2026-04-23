@@ -1,24 +1,17 @@
-/**
- * Donate Page
- * Route: /donate
- * Team: SUPPORT
- *
- * Utility link (persistent in header).
- * NOTE: Also appears as a section in Get Involved (/get-involved#donate).
- * This page may redirect to /get-involved#donate or serve as a standalone donation page.
- */
-
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 
 export const metadata: Metadata = {
   title: "Donate",
-  description: "Support the Utah Independent Living Center with a donation.",
+  description: "Support the Utah Independent Living Center with a secure online donation.",
 };
+
+const DONATE_URL =
+  "https://uilc.networkforgood.com/projects/264990-utah-independent-living-center";
 
 export default function DonatePage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -26,18 +19,63 @@ export default function DonatePage() {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
-        Donate
-      </h1>
-      <p className="text-lg text-gray-600 mb-8">
-        Your generous support helps us empower people with disabilities to live independently.
-      </p>
+      <section className="mt-6">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[var(--color-primary)]">
+          Donate
+        </h1>
 
-      {/* TODO: SUPPORT team - Add donation form/options, impact stats */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
-        <p className="text-gray-500 text-lg font-medium">Donation page coming soon</p>
-        <p className="text-gray-400 mt-2">SUPPORT team: Build donation form and impact info here</p>
-      </div>
-    </div>
+        <div className="mt-3 h-1 w-24 bg-[var(--color-primary)]" />
+
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-700">
+          Your support helps the Utah Independent Living Center empower people
+          with disabilities to live independently, access resources, and stay
+          connected to their community.
+        </p>
+      </section>
+
+      <section className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_0.9fr]">
+        <div className="border border-gray-200 bg-white p-8 shadow-sm">
+          <h2 className="text-2xl font-semibold text-gray-900">
+            Make a secure donation
+          </h2>
+
+          <p className="mt-4 text-gray-700 leading-7">
+            Donations are processed through UILC’s secure Network for Good
+            donation page. Clicking the button below will open the donation form
+            in a new tab, where you can complete your gift safely.
+          </p>
+
+          <div className="mt-8">
+            <a
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center bg-[var(--color-primary)] px-6 py-3 text-base font-semibold text-white transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2"
+            >
+              Donate Now
+            </a>
+          </div>
+        </div>
+
+        <aside className=" bg-gray-50 border border-gray-200 p-8">
+          <h2 className="text-xl font-semibold text-gray-900">
+            Why give?
+          </h2>
+
+          <ul className="mt-5 space-y-4 text-gray-700 leading-7">
+            <li>
+              Support independent living services and community-based programs.
+            </li>
+            <li>
+              Help expand access to advocacy, skills training, and support.
+            </li>
+            <li>
+              Invest in dignity, choice, and inclusion for people with
+              disabilities.
+            </li>
+          </ul>
+        </aside>
+      </section>
+    </main>
   );
 }
