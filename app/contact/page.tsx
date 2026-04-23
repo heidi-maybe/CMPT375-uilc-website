@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-0">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -36,7 +36,7 @@ export default function ContactPage() {
         </header>
 
       </section>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         {/* Main Contact Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
@@ -44,7 +44,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-8">
             <div>
               <p className="text-[var(--color-gray-900)] text-xl">
-                We'd love to hear from you. Reach out by phone, email, or visit us in person.
+                We&apos;d love to hear from you. Reach out by phone, email, or visit us in person.
               </p>
             </div>
 
