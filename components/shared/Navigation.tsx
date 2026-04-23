@@ -36,11 +36,13 @@ const mainNavLinks: NavEntry[] = [
       { label: "Board of Directors", href: "/about/board" },
       { label: "Advocacy", href: "/about/advocacy" },
       { label: "Newsletter", href: "/about/newsletter" },
+
     ],
   },
   { label: "Programs & Services", href: "/programs" },
   { label: "Get Involved", href: "/get-involved" },
   { label: "Voices & Stories", href: "/voices" },
+  { label: "Calendar", href: "/calendar" },
 ];
 
 export const utilityNavLinks: NavLink[] = [
@@ -99,11 +101,10 @@ function DropdownItem({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className={`${linkStyles} inline-flex items-center gap-1 ${
-          isActive
+        className={`${linkStyles} inline-flex items-center gap-1 ${isActive
             ? "bg-[var(--color-primary-light)] text-white"
-            : "text-gray-200 hover:bg-[var(--color-primary-light)] hover:text-white"
-        }`}
+            : "text-[var(--color-gray-900)] hover:bg-gray-100 hover:text-[var(--color-primary)]"
+          }`}
         aria-expanded={open}
         aria-haspopup="true"
       >
@@ -139,11 +140,10 @@ function DropdownItem({
                     setOpen(false);
                     onNavigate?.();
                   }}
-                  className={`block px-4 py-2 text-sm transition-colors ${
-                    childActive
-                      ? "bg-[var(--color-primary)] text-white"
+                  className={`block px-4 py-2 text-sm transition-colors ${childActive
+                      ? "bg-gray-100 text-[var(--color-primary)]"
                       : "text-gray-700 hover:bg-gray-100 hover:text-[var(--color-primary)]"
-                  }`}
+                    }`}
                   aria-current={childActive ? "page" : undefined}
                 >
                   {child.label}
@@ -178,11 +178,10 @@ function MobileDropdownItem({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className={`${linkStyles} w-full text-left inline-flex items-center justify-between ${
-          isActive
+        className={`${linkStyles} w-full text-left inline-flex items-center justify-between ${isActive
             ? "bg-[var(--color-primary-light)] text-white"
             : "text-gray-200 hover:bg-[var(--color-primary-light)] hover:text-white"
-        }`}
+          }`}
         aria-expanded={open}
         aria-haspopup="true"
       >
@@ -212,11 +211,10 @@ function MobileDropdownItem({
                   href={child.href}
                   role="menuitem"
                   onClick={onNavigate}
-                  className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                    childActive
+                  className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${childActive
                       ? "bg-[var(--color-primary-light)] text-white"
                       : "text-gray-300 hover:bg-[var(--color-primary-light)] hover:text-white"
-                  }`}
+                    }`}
                   aria-current={childActive ? "page" : undefined}
                 >
                   {child.label}
@@ -238,14 +236,14 @@ export default function Navigation({
 
   const baseStyles = mobile
     ? "flex flex-col gap-1"
-    : "flex items-center gap-1";
+    : "flex items-center gap-30";
 
   const linkStyles = mobile
     ? "block px-3 py-2 rounded-md text-base font-medium transition-colors"
-    : "px-3 py-2 rounded-md text-sm font-medium transition-colors";
+    : "px-3 py-2 rounded-md text-base font-bold transition-colors";
 
   return (
-    <nav aria-label="Main navigation">
+    <nav aria-label="Main navigation" className={!mobile ? "mx-auto" : ""}>
       <ul className={baseStyles}>
         {mainNavLinks.map((entry) => {
           if (hasChildren(entry)) {
@@ -277,11 +275,10 @@ export default function Navigation({
               <Link
                 href={entry.href}
                 onClick={onNavigate}
-                className={`${linkStyles} ${
-                  isActive
-                    ? "bg-[var(--color-primary-light)] text-white"
-                    : "text-gray-200 hover:bg-[var(--color-primary-light)] hover:text-white"
-                }`}
+                className={`${linkStyles} ${isActive
+                    ? "bg-gray-100 text-[var(--color-primary)]"
+                    : "text-[var(--color-gray-900)] hover:bg-gray-100 hover:text-[var(--color-primary)]"
+                  }`}
                 aria-current={isActive ? "page" : undefined}
               >
                 {entry.label}
