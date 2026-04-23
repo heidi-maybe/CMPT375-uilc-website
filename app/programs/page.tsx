@@ -2,6 +2,8 @@
 
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import Infocard from "@/components/shared/Infocard";
+import Link from "next/link";
+import Image from "next/image";
 
 // Relative imports from app/programs/page.tsx to the root images folder
 import advocacyIcon from "../../images/advocacy.svg";
@@ -14,7 +16,6 @@ import youthIcon from "../../images/youth-programs.svg";
 import peerIcon from "../../images/peer-support.svg";
 import referralsIcon from "../../images/information-and-referrals.svg";
 import { StaticImageData } from "next/dist/shared/lib/image-external";
-import Link from "next/link";
 
 type Service = {
   id: string;
@@ -76,7 +77,7 @@ const services: Service[] = [
   },
   {
     id: "nursing-home-transition",
-    title: "Nursing Home Transition & Diversion",
+    title: "Nursing Home Transition",
     description:
       "Supports individuals in nursing homes transition to independent life and assists those at risk of entering institutional care.",
     icon: transitionIcon,
@@ -92,7 +93,7 @@ const services: Service[] = [
     id: "youth-programs",
     title: "Youth Programming",
     description:
-      "We serve youth with disabilities ages 14–22 across Salt Lake, Summit, and Tooele Counties. We meet young people where they are — going directly into schools to teach independent living skills, and offering our own hands-on classes and social activities that build confidence, community, and job readiness. Our annual summer program for ages 16–22 takes it further with real-world experiences in bus training, job exploration, and community connection.",
+      "We help youth with disabilities ages 14–22 build independence and job skills through school programs, classes, and a summer program with real-world experiences.",
     icon: youthIcon,
   },
 ];
@@ -123,7 +124,7 @@ export default function ProgramsPage() {
             <div>
               <div className="mb-5">
                 <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-gray-900)] border-b-[3px] border-[var(--color-secondary)] pb-2 inline-block">
-                  Jump To
+                  Jump to
                 </h2>
               </div>
               <div className="mt-2 mb-6">
@@ -147,7 +148,7 @@ export default function ProgramsPage() {
             </div>
           </aside>
 
-          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8 justify-items-center">
             {services.map((service) => (
               <div id={service.id} key={service.id} className="scroll-mt-28">
                 <Infocard
@@ -161,13 +162,23 @@ export default function ProgramsPage() {
             ))}
           </section>
         </div>
+      </div>
 
+      <div className="py-8">
         <div className="flex justify-center items-center">
-          <Link href="#top" onClick={(e) => scrollToSection(e, 'top')} className="text-[var(--color-primary)] text-xl font-medium underline">
-            Scroll to top
-          </Link>
+          <Image
+            src="/images/up-arrow.png"
+            alt="Up arrow in a circle."
+            width={30}
+            height={30}
+            className=""
+          />
         </div>
-
+        <div className="flex justify-center items-center">
+        <Link href="#top" onClick={(e) => scrollToSection(e, 'top')} className="text-[var(--color-primary)] text-xl font-medium underline">
+          Scroll to top
+        </Link>
+        </div>
       </div>
     </>
   );
