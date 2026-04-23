@@ -55,7 +55,7 @@ const variantStyles: Record<Variant, string> = {
 };
 
 const sizeStyles: Record<Size, string> = {
-  xs: "h-8 px-3 text-xs",
+  xs: "h-6 px-3 text-xs",
   sm: "h-11 px-4 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-base",
@@ -79,7 +79,7 @@ export default function LinkButton({
   external = false,
   ...props
 }: LinkButtonProps) {
-  const sizing = fixedSizeStyles[variant] ?? sizeStyles[size];
+  const sizing = sizeStyles[size] ?? fixedSizeStyles[variant];
   const groupClass = variant === "headerContact" ? " group" : "";
 
   return (

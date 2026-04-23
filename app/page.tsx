@@ -17,45 +17,46 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative min-h-[400px] sm:min-h-[500px] flex items-center">
-        <Image
-          src="/images/hero-bg.png"
-          alt=""
-          fill
-          className="object-cover object-[center_25%]"
-          priority
-          aria-hidden="true"
-        />
+      <section className="relative min-h-[400px] sm:min-h-[500px] flex items-center overflow-hidden">
+        <video 
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover object-[center_25%]"
+          aria-hidden="true">
+            <source src="videos/homepage-broll.mov"/>
+        </video>
         {/* Dark overlay for text readability */}
         <div className="absolute inset-0 bg-[var(--color-primary-dark)]/80" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="max-w-5xl">
-            <p role="note" className="text-center justify-start text-white text-4xl font-extrabold">
-              DISABILITY LED + PEER DRIVEN
-              <br/>
-              DRIVEN SINCE 1982
-            </p>
-            <h1 id="top" className="text-center justify-start text-white text-8xl font-black my-10">
-              Live Without Limits!
-            </h1>
-            <p className="justify-start text-center text-white text-2xl font-medium mx-22">
-              We are a non-residential organization providing free resource services, classes, advocacy and support 
-              to help you live independently on your own terms
-            </p>
-            <div className="flex gap-20 md:gap-50 lg:gap-80 flex-wrap flex items-center justify-center mt-20">
-              <Link href="/programs">
-                <Button variant="rounded" size="lg">
-                  Explore Our Services
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button variant="rounded" size="lg">
-                  Talk To A Peer Specialist
-                </Button>
-              </Link>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div className="max-w-5xl">
+              <p role="note" className="text-center justify-start text-white text-4xl font-extrabold">
+                DISABILITY LED + PEER DRIVEN
+                <br/>
+                DRIVEN SINCE 1982
+              </p>
+              <h1 id="top" className="text-center justify-start text-white text-8xl font-black my-10">
+                Live Without Limits!
+              </h1>
+              <p className="justify-start text-center text-white text-2xl font-medium mx-22">
+                We are a non-residential organization providing free resource services, classes, advocacy and support 
+                to help you live independently on your own terms
+              </p>
+              <div className="flex gap-20 md:gap-50 lg:gap-80 flex-wrap flex items-center justify-center mt-20">
+                <Link href="/programs">
+                  <Button variant="rounded" size="lg">
+                    Explore Our Services
+                  </Button>
+                </Link>
+                <Link href="/contact">
+                  <Button variant="rounded" size="lg">
+                    Talk To A Peer Specialist
+                  </Button>
+                </Link>
+              </div>
             </div>
-          </div>
         </div>
       </section>
 
@@ -111,7 +112,7 @@ export default function HomePage() {
             <Infocard
               title="SERVICES & PROGRAMS"
               iconSrc="/images/UILC_classroom014.jpg"
-              iconAlt="placeholder image"
+              iconAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
               >
                 All services are free. From peer
                 support, benefits counseling, housing
@@ -129,7 +130,7 @@ export default function HomePage() {
             <Infocard
               title="ADVOCACY"
               iconSrc="/images/UILC_walking_in_staged07.jpg"
-              iconAlt="placeholder image"
+              iconAlt="Utah Independent Living Center members walking into the building before a professional development class."
               >
                 From the legislative engagement to
                 the neighborhood, we advocate for
@@ -145,7 +146,7 @@ export default function HomePage() {
             <Infocard
               title="MAKE A DIFFERENCE"
               iconSrc="/images/UILC_garden013.jpg"
-              iconAlt="placeholder image"
+              iconAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."
               >
                 Every donation, volunteer hour, and
                 act of advocacy helps us keep our
@@ -183,8 +184,8 @@ export default function HomePage() {
           <div className="basis-2/3 justify-center items-center">
             <div className="min-w-[400] max-w-[810]">
               <Image
-              src="/images/placeholder-image.jpg"
-              alt="Happy people jumping in the air."
+              src="/images/UILC_classroom018.jpg"
+              alt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
               width={810}
               height={594}
               className="w-full h-auto rounded-2xl"
