@@ -52,7 +52,7 @@ export default function PictureInfocard({
 
       </div>
       <div className="bg-[var(--color-primary)] text-white flex items-center justify-center h-[65px] sm:h-[130px]">
-        <h3 className="text-[17px] sm:text-[34px] leading-[1] font-[var(--font-heading)] font-bold pb-3 sm:pb-6">
+        <h3 className="text-[17px] sm:text-[34px] leading-[1] font-[var(--font-heading)] font-bold pb-3 sm:pb-6 mx-6">
           {title}
         </h3>
       </div>

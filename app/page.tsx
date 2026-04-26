@@ -4,6 +4,7 @@ import Link from "next/link";
 import Button from "@/components/shared/Button";
 import Infocard from "@/components/shared/Infocard";
 import Section from "@/components/shared/Section";
+import PictureInfocard from "@/components/shared/PictureInfocard";
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -109,59 +110,55 @@ export default function HomePage() {
             </p>
           </div>
           <div className="flex items-center justify-center gap-10 flex-wrap">
-            <Infocard
+            <PictureInfocard 
               title="SERVICES & PROGRAMS"
+              link="/about/programs"
+              linkText="EXPLORE OUR SERVICES"
               iconSrc="/images/UILC_classroom014.jpg"
-              iconAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
-              >
-                All services are free. From peer
-                support, benefits counseling, housing
-                assistance, and nursing home
-                transition, to assistive technology,
-                equipment loans, Deaf and ASL
-                services, youth programs, and
-                independent living skills classes we
-                meet you where you are.
+              iconAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."        
+            >
+              All services are free. From peer
+              support, benefits counseling, housing
+              assistance, and nursing home
+              transition, to assistive technology,
+              equipment loans, Deaf and ASL
+              services, youth programs, and
+              independent living skills classes we
+              meet you where you are.
+            </PictureInfocard>
 
-                <Link href="/about/programs" className="underline">
-                  EXPLORE OUR SERVICES
-                </Link>
-            </Infocard>
-            <Infocard
+            <PictureInfocard 
               title="ADVOCACY"
+              link="/about/advocacy"
+              linkText="LEARN ABOUT ADVOCACY"
               iconSrc="/images/UILC_walking_in_staged07.jpg"
-              iconAlt="Utah Independent Living Center members walking into the building before a professional development class."
-              >
-                From the legislative engagement to
-                the neighborhood, we advocate for
-                policies that protect disability rights,
-                mobilize communities to take action
-                that empower individuals with the
-                tools they need to thrive.
-                <br/>
-                <Link href="/about/advocacy" className="underline">
-                  LEARN ABOUT ADVOCACY
-                </Link>
-            </Infocard>
-            <Infocard
-              title="MAKE A DIFFERENCE"
-              iconSrc="/images/UILC_garden013.jpg"
-              iconAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."
-              >
-                Every donation, volunteer hour, and
-                act of advocacy helps us keep our
-                services free for everyone who needs
-                them. Whether you give financially,
-                share your time, or simply spread the
-                word, your support makes it possible
-                for people across Salt Lake, Summit,
-                and Tooele Counties to live without
-                limits.
+              iconAlt="Utah Independent Living Center members walking into the building before a professional development class."        
+            >
+              From the legislative engagement to
+              the neighborhood, we advocate for
+              policies that protect disability rights,
+              mobilize communities to take action
+              that empower individuals with the
+              tools they need to thrive.
+            </PictureInfocard>
 
-                <Link href="/about/get-involved" className="underline">
-                  GET INVOLVED
-                </Link>
-            </Infocard>
+            <PictureInfocard 
+              title="MAKE A DIFFERENCE"
+              link="/about/get-involved"
+              linkText="GET INVOLVED"
+              iconSrc="/images/UILC_garden013.jpg"
+              iconAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."        
+            >
+              Every donation, volunteer hour, and
+              act of advocacy helps us keep our
+              services free for everyone who needs
+              them. Whether you give financially,
+              share your time, or simply spread the
+              word, your support makes it possible
+              for people across Salt Lake, Summit,
+              and Tooele Counties to live without
+              limits.
+            </PictureInfocard>
           </div>
         </div>
         <div className="border-y-[var(--color-secondary-light)] border-x-white border-3 mx-[25%] my-20">
@@ -178,6 +175,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      
       {/* OUR IMPACT */}
       <Section background="dark">
         <div className="flex flex-col lg:flex-row gap-13 mx-10">
