@@ -1,8 +1,4 @@
-// components/support/NewsletterForm.tsx
 'use client';
-
-// Embeds UILC's Bonterra (Network for Good) newsletter signup form.
-// Styled to blend with the site's design system.
 
 import { useState } from 'react';
 
@@ -10,17 +6,28 @@ export function NewsletterForm() {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="max-w-md">
+    <div className="w-full"> 
       <div
-        className={`rounded-xl bg-[var(--color-gray-50)] overflow-hidden transition-opacity duration-300 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        }`}
+       
+        className={`
+          rounded-xl bg-[var(--color-gray-50)] 
+          border-2 border-[var(--color-gray-300)] 
+          p-8 
+          overflow-hidden 
+          transition-opacity duration-300
+          ${loaded ? 'opacity-100' : 'opacity-0'}
+        `}
+          
       >
-        <iframe
-          src="https://uilc.dm.networkforgood.com/forms/296952?iframe=1"
-          width="100%"
-          height="500"
-          style={{ border: 0, display: 'block' }}
+          <iframe
+              src="https://uilc.dm.networkforgood.com/forms/296952?iframe=1"
+              width="100%"
+              height="275"
+              style={{ 
+                border: 0, 
+                display: 'block',
+                filter: 'contrast(1.1) brightness(0.90)', 
+          }}
           title="UILC Newsletter Signup"
           onLoad={() => setLoaded(true)}
         />
