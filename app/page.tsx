@@ -2,9 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/shared/Button";
-import Infocard from "@/components/shared/Infocard";
 import Section from "@/components/shared/Section";
 import PictureInfocard from "@/components/shared/PictureInfocard";
+import SmallInfocard from "@/components/shared/SmallInfocard";
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -248,37 +248,29 @@ export default function HomePage() {
       {/* info cards bottom and jump to top */}
       <section>
         <div className="flex items-center justify-center gap-10 flex-wrap my-10">
-          <Infocard
-            title="SUPPORT OUR MISSION"
+          <SmallInfocard 
+            title="SUPPORT OUR MISSION" 
+            buttonText="Donate" 
+            link="/donate"
             >
               Your donation helps us keep every service free for people who need it most.
+          </SmallInfocard>
 
-              <Link href="/donate">
-                <Button variant="rounded" size="sm">
-                  Donate
-                </Button>
-              </Link>
-          </Infocard>
-          <Infocard
-            title="STAY INFORMED"
+          <SmallInfocard 
+            title="STAY INFORMED" 
+            buttonText="Join Our Newsletter" 
+            link="/about/newsletter"
             >
               Get news, events, and resources delivered to your inbox.
-              <br/>
-              <Link href="/donate">
-                EMBEDD BONTERRA EMAIL SIGN UP
-              </Link>
-          </Infocard>
-          <Infocard
-            title="GET IN TOUCH"
+          </SmallInfocard>
+
+          <SmallInfocard 
+            title="GET IN TOUCH" 
+            buttonText="Contact Us" 
+            link="/contact"
             >
               Ready to get started or have a question? We’d love to head from you.
-
-              <Link href="/contact">
-                <Button variant="rounded" size="sm">
-                  Contact Us
-                </Button>
-              </Link>
-          </Infocard>
+          </SmallInfocard>
         </div>
         <div className="my-20">
           <div className="flex justify-center items-center">
