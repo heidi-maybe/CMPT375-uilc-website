@@ -67,14 +67,14 @@ export default function Header() {
           <div className="flex items-center justify-between h-14">
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center flex-1">
+            <div className="hidden lg:flex items-center flex-1">
               <Navigation />
             </div>
 
             {/* Mobile Menu Button */}
             <button
               type="button"
-              className="md:hidden inline-flex items-center justify-center p-3 rounded-md text-[var(--color-gray-900)] hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+              className="lg:hidden inline-flex items-center justify-center p-3 rounded-md text-[var(--color-gray-900)] hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
@@ -98,7 +98,7 @@ export default function Header() {
 
           {/* Mobile Navigation */}
           {mobileMenuOpen && (
-            <div className="md:hidden pb-4">
+            <div className="lg:hidden pb-4">
               <Navigation mobile onNavigate={() => setMobileMenuOpen(false)} />
             </div>
           )}

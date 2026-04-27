@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/shared/Button";
 import Section from "@/components/shared/Section";
-import PictureInfocard from "@/components/shared/PictureInfocard";
-import SmallInfocard from "@/components/shared/SmallInfocard";
+import Infocard from "@/components/shared/Infocard";
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -109,56 +108,47 @@ export default function HomePage() {
               there&apos;s no limit to what&apos;s possible.
             </p>
           </div>
-          <div className="flex items-center justify-center gap-10 flex-wrap">
-            <PictureInfocard 
-              title="SERVICES & PROGRAMS"
-              link="/programs"
-              linkText="EXPLORE OUR SERVICES"
-              iconSrc="/images/UILC_classroom014.jpg"
-              iconAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."        
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Infocard
+              title="Services & Programs"
+              imageSrc="/images/UILC_classroom014.jpg"
+              imageAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
+              buttonText="Explore Our Services"
+              buttonHref="/programs"
             >
-              All services are free. From peer
-              support, benefits counseling, housing
-              assistance, and nursing home
-              transition, to assistive technology,
-              equipment loans, Deaf and ASL
-              services, youth programs, and
-              independent living skills classes we
-              meet you where you are.
-            </PictureInfocard>
+              All services are free. From peer support, benefits counseling,
+              housing assistance, and nursing home transition, to assistive
+              technology, equipment loans, Deaf and ASL services, youth
+              programs, and independent living skills classes we meet you
+              where you are.
+            </Infocard>
 
-            <PictureInfocard 
-              title="ADVOCACY"
-              link="/about/advocacy"
-              linkText="LEARN ABOUT ADVOCACY"
-              iconSrc="/images/UILC_walking_in_staged07.jpg"
-              iconAlt="Utah Independent Living Center members walking into the building before a professional development class."        
+            <Infocard
+              title="Advocacy"
+              imageSrc="/images/UILC_walking_in_staged07.jpg"
+              imageAlt="Utah Independent Living Center members walking into the building before a professional development class."
+              buttonText="Learn About Advocacy"
+              buttonHref="/about/advocacy"
             >
-              From the legislative engagement to
-              the neighborhood, we advocate for
-              policies that protect disability rights,
-              mobilize communities to take action
-              that empower individuals with the
-              tools they need to thrive.
-            </PictureInfocard>
+              From the legislative engagement to the neighborhood, we advocate
+              for policies that protect disability rights, mobilize communities
+              to take action that empower individuals with the tools they need
+              to thrive.
+            </Infocard>
 
-            <PictureInfocard 
-              title="MAKE A DIFFERENCE"
-              link="/get-involved"
-              linkText="GET INVOLVED"
-              iconSrc="/images/UILC_garden013.jpg"
-              iconAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."        
+            <Infocard
+              title="Make a Difference"
+              imageSrc="/images/UILC_garden013.jpg"
+              imageAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."
+              buttonText="Get Involved"
+              buttonHref="/get-involved"
             >
-              Every donation, volunteer hour, and
-              act of advocacy helps us keep our
-              services free for everyone who needs
-              them. Whether you give financially,
-              share your time, or simply spread the
-              word, your support makes it possible
-              for people across Salt Lake, Summit,
-              and Tooele Counties to live without
-              limits.
-            </PictureInfocard>
+              Every donation, volunteer hour, and act of advocacy helps us
+              keep our services free for everyone who needs them. Whether
+              you give financially, share your time, or simply spread the
+              word, your support makes it possible for people across Salt
+              Lake, Summit, and Tooele Counties to live without limits.
+            </Infocard>
           </div>
         </div>
         <div className="border-y-[var(--color-secondary-light)] border-x-white border-3 mx-[25%] my-20">
@@ -246,31 +236,33 @@ export default function HomePage() {
       </Section>
 
       {/* info cards bottom and jump to top */}
-      <section>
-        <div className="flex items-center justify-center gap-10 flex-wrap my-10">
-          <SmallInfocard 
-            title="SUPPORT OUR MISSION" 
-            buttonText="Donate" 
-            link="/donate"
-            >
-              Your donation helps us keep every service free for people who need it most.
-          </SmallInfocard>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 my-10">
+          <Infocard
+            title="Support Our Mission"
+            buttonText="Donate"
+            buttonHref="/donate"
+          >
+            Your donation helps us keep every service free for people who
+            need it most.
+          </Infocard>
 
-          <SmallInfocard 
-            title="STAY INFORMED" 
-            buttonText="Join Our Newsletter" 
-            link="/about/newsletter"
-            >
-              Get news, events, and resources delivered to your inbox.
-          </SmallInfocard>
+          <Infocard
+            title="Stay Informed"
+            buttonText="Join Our Newsletter"
+            buttonHref="/about/newsletter"
+          >
+            Get news, events, and resources delivered to your inbox.
+          </Infocard>
 
-          <SmallInfocard 
-            title="GET IN TOUCH" 
-            buttonText="Contact Us" 
-            link="/contact"
-            >
-              Ready to get started or have a question? We’d love to head from you.
-          </SmallInfocard>
+          <Infocard
+            title="Get in Touch"
+            buttonText="Contact Us"
+            buttonHref="/contact"
+          >
+            Ready to get started or have a question? We&rsquo;d love to hear
+            from you.
+          </Infocard>
         </div>
         <div className="my-20">
           <div className="flex justify-center items-center">

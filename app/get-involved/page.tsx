@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import LinkButton from "@/components/shared/LinkButton";
+import Infocard from "@/components/shared/Infocard";
 
 import donateIcon from "@/images/donate-hand-heart.svg";
 import volunteerIcon from "@/images/volunteer-hands.svg";
@@ -24,56 +25,6 @@ export const metadata: Metadata = {
 
 const DONATE_URL =
   "https://uilc.networkforgood.com/projects/264990-utah-independent-living-center";
-
-interface ActionCardProps {
-  title: string;
-  iconSrc: typeof donateIcon;
-  body: string;
-  buttonText: string;
-  href: string;
-  external?: boolean;
-}
-
-function ActionCard({ title, iconSrc, body, buttonText, href, external }: ActionCardProps) {
-  return (
-    <article className="flex flex-col rounded-[15px] overflow-hidden shadow-md bg-white border border-[var(--color-gray-200)]">
-      {/* Top half — dark navy with icon and title */}
-      <div className="bg-[var(--color-primary-dark)] text-white px-6 py-10 flex flex-col items-center text-center gap-4">
-        <Image
-          src={iconSrc}
-          alt=""
-          aria-hidden="true"
-          width={88}
-          height={88}
-          className="h-[88px] w-auto"
-        />
-        <h2 className="text-2xl lg:text-3xl font-bold">{title}</h2>
-      </div>
-      {/* Bottom half — body text + CTA */}
-      <div className="flex-1 flex flex-col px-6 py-8 gap-6 text-center bg-[var(--color-gray-50)]">
-        <p className="text-base lg:text-lg text-[var(--color-gray-800)] leading-relaxed flex-1">
-          {body}
-        </p>
-        <div className="flex justify-center">
-          {external ? (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-2.5 text-sm font-bold text-white bg-[var(--color-secondary)] rounded-[var(--radius-md)] shadow-md hover:bg-[var(--color-secondary-dark)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] focus-visible:ring-offset-2"
-            >
-              {buttonText}
-            </a>
-          ) : (
-            <LinkButton href={href} variant="primary" size="md">
-              {buttonText}
-            </LinkButton>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export default function GetInvolvedPage() {
   return (
@@ -108,28 +59,39 @@ export default function GetInvolvedPage() {
 
       {/* ── Three action cards ─────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-        <ActionCard
+        <Infocard
           title="Donate"
           iconSrc={donateIcon}
-          body="Every dollar goes directly toward keeping our services available and cost-free to anyone in our community with disabilities who needs them."
           buttonText="Donate Now"
-          href={DONATE_URL}
-          external
-        />
-        <ActionCard
+          buttonHref={DONATE_URL}
+          buttonExternal
+          buttonVariant="secondary"
+        >
+          Every dollar goes directly toward keeping our services available
+          and cost-free to anyone in our community with disabilities who
+          needs them.
+        </Infocard>
+        <Infocard
           title="Volunteer"
           iconSrc={volunteerIcon}
-          body="Volunteers are at the heart of our community. Whether you have a few hours or a few days a month, there's a meaningful way to contribute."
           buttonText="See Volunteer Roles"
-          href="#volunteer-events"
-        />
-        <ActionCard
+          buttonHref="#volunteer-events"
+        >
+          Volunteers are at the heart of our community. Whether you have a
+          few hours or a few days a month, there&rsquo;s a meaningful way
+          to contribute.
+        </Infocard>
+        <Infocard
           title="Sponsorship"
           iconSrc={sponsorshipIcon}
-          body="Community businesses and organizations that sponsor UILC help us expand our reach and deepen our impact. In return, we're proud to recognize your support and share your commitment to inclusion."
           buttonText="Become a Sponsor"
-          href="/contact"
-        />
+          buttonHref="/contact"
+        >
+          Community businesses and organizations that sponsor UILC help us
+          expand our reach and deepen our impact. In return, we&rsquo;re
+          proud to recognize your support and share your commitment to
+          inclusion.
+        </Infocard>
       </div>
 
       {/* ── Volunteer events list ──────────────────────────────────── */}

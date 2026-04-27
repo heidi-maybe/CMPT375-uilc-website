@@ -1,21 +1,23 @@
-"use client";
-
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import Infocard from "@/components/shared/Infocard";
-import Link from "next/link";
-import Image from "next/image";
+import type { StaticImageData } from "next/image";
+import type { Metadata } from "next";
 
-// Relative imports from app/programs/page.tsx to the root images folder
-import advocacyIcon from "../../images/advocacy.svg";
-import techIcon from "../../images/assitive-technology.svg";
-import communityIcon from "../../images/community-integration.svg";
-import equipmentIcon from "../../images/equipment-loan-bank.svg";
-import trainingIcon from "../../images/independent-living-training.svg";
-import transitionIcon from "../../images/nursing-home-transition.svg";
-import youthIcon from "../../images/youth-programs.svg";
-import peerIcon from "../../images/peer-support.svg";
-import referralsIcon from "../../images/information-and-referrals.svg";
-import { StaticImageData } from "next/dist/shared/lib/image-external";
+import advocacyIcon from "@/images/advocacy.svg";
+import techIcon from "@/images/assitive-technology.svg";
+import communityIcon from "@/images/community-integration.svg";
+import equipmentIcon from "@/images/equipment-loan-bank.svg";
+import trainingIcon from "@/images/independent-living-training.svg";
+import transitionIcon from "@/images/nursing-home-transition.svg";
+import youthIcon from "@/images/youth-programs.svg";
+import peerIcon from "@/images/peer-support.svg";
+import referralsIcon from "@/images/information-and-referrals.svg";
+
+export const metadata: Metadata = {
+  title: "Programs & Services",
+  description:
+    "Explore the free programs and services offered by the Utah Independent Living Center.",
+};
 
 type Service = {
   id: string;
@@ -23,14 +25,6 @@ type Service = {
   description: string;
   icon: StaticImageData;
 };
-
-const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
 const services: Service[] = [
   {
@@ -100,86 +94,57 @@ const services: Service[] = [
 
 export default function ProgramsPage() {
   return (
-    <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Programs & Services" },
-          ]}
-        />
-      </div>
+    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Programs & Services" },
+        ]}
+      />
 
-      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
-            Programs & Services
-          </h1>
+      <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+        <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+          Programs & Services
+        </h1>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8 h-1 w-full max-w-4xl bg---color-primary-dark" />
+      <p className="mt-6 max-w-3xl text-lg text-[var(--color-gray-700)] leading-relaxed">
+        Every UILC service is free. Browse our full list of programs below — or
+        jump straight to the one you&rsquo;re looking for.
+      </p>
 
-        <div id="top" className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8">
-          <aside className="lg:sticky lg:top-24 self-start">
-            <div>
-              <div className="mb-5">
-                <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-gray-900)] border-b-[3px] border-[var(--color-secondary)] pb-2 inline-block">
-                  Jump to
-                </h2>
-              </div>
-              <div className="mt-2 mb-6">
-                <div className="h-[4px] w-[160px] bg---color-secondary-light" />
-              </div>
+      {/* Pill index — replaces the old sticky sidebar */}
+      <nav
+        aria-label="Jump to a program"
+        className="mt-8 flex flex-wrap gap-2 sm:gap-3"
+      >
+        {services.map((service) => (
+          <a
+            key={service.id}
+            href={`#${service.id}`}
+            className="inline-flex items-center px-4 py-2 rounded-full border border-[var(--color-primary)] text-sm font-semibold text-[var(--color-primary)] bg-white hover:bg-[var(--color-primary)] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
+          >
+            {service.title}
+          </a>
+        ))}
+      </nav>
 
-              <nav aria-label="Quick look navigation">
-                <ul className="space-y-4">
-                  {services.map((service) => (
-                    <li key={service.id}>
-                      <a
-                        href={`#${service.id}`}
-                        className="text-lg font-semibold underline underline-offset-2"
-                      >
-                        {service.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-          </aside>
-
-          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8 justify-items-center">
-            {services.map((service) => (
-              <div id={service.id} key={service.id} className="scroll-mt-28">
-                <Infocard
-                  title={service.title}
-                  iconSrc={service.icon.src}
-                  iconAlt={service.title}
-                >
-                  {service.description}
-                </Infocard>
-              </div>
-            ))}
-          </section>
-        </div>
-      </div>
-
-      <div className="py-8">
-        <div className="flex justify-center items-center">
-          <Image
-            src="/images/up-arrow.png"
-            alt="Up arrow in a circle."
-            width={30}
-            height={30}
-            className=""
-          />
-        </div>
-        <div className="flex justify-center items-center">
-        <Link href="#top" onClick={(e) => scrollToSection(e, 'top')} className="text-[var(--color-primary)] text-xl font-medium underline">
-          Scroll to top
-        </Link>
-        </div>
-      </div>
-    </>
+      <section className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {services.map((service) => (
+          <div
+            key={service.id}
+            id={service.id}
+            className="scroll-mt-28"
+          >
+            <Infocard
+              title={service.title}
+              iconSrc={service.icon}
+            >
+              {service.description}
+            </Infocard>
+          </div>
+        ))}
+      </section>
+    </div>
   );
 }
