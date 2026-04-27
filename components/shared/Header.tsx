@@ -3,25 +3,23 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Navigation from "./Navigation";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
 
   return (
     <header className="shadow-md">
-      {/* Top Bar — Contact Us, Logo, Search, Donate */}
+      {/* Top Bar — Contact, Logo, Donate */}
       <div className="bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20 gap-4">
 
-            {/* Left — Contact Us */}
-            <div className="flex items-center">
+            {/* Left zone */}
+            <div className="flex items-center gap-3 flex-1 min-w-0 justify-start">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 pl-4 pr-2 py-2 text-sm font-bold text-white bg-[var(--color-primary)] rounded-full hover:bg-[var(--color-primary-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 pl-4 pr-2 py-2 text-sm font-bold text-white bg-[var(--color-primary)] rounded-full hover:bg-[var(--color-primary-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 Contact Us
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-white bg-[var(--color-primary)]">
@@ -33,40 +31,28 @@ export default function Header() {
             </div>
 
             {/* Center — Logo */}
-            <Link href="/" className="flex items-center gap-3 absolute left-1/2 -translate-x-1/2">
+            <Link href="/" className="flex items-center gap-3 shrink-0">
               <Image
                 src="/images/current-logo.png"
                 alt="UILC Logo"
                 width={52}
                 height={52}
                 className="rounded-sm"
+                priority
               />
               <div className="hidden sm:block">
-                <div className="text-3xl font-bold text-[var(--color-primary)]">UILC</div>
+                <div className="text-3xl font-bold text-[var(--color-primary)] leading-tight">UILC</div>
                 <div className="text-xs text-[var(--color-gray-600)]">Utah Independent Living Center</div>
               </div>
             </Link>
 
-            {/* Right — Search + Donate */}
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Search"
-                className="p-2 text-[var(--color-gray-600)] hover:text-[var(--color-primary)] transition-colors"
-                onClick={() => {}}
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35" />
-                </svg>
-              </button>
-
-              {/* Donate */}
+            {/* Right zone — Donate (search hidden until backlog item ships) */}
+            <div className="flex items-center gap-3 flex-1 min-w-0 justify-end">
               <a
                 href="https://uilc.networkforgood.com/projects/264990-utah-independent-living-center"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-bold text-white bg-[var(--color-secondary)] rounded-[var(--radius-md)] shadow-md hover:bg-[var(--color-secondary-dark)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-bold text-white bg-[var(--color-secondary)] rounded-[var(--radius-md)] shadow-md hover:bg-[var(--color-secondary-dark)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 DONATE
               </a>
@@ -77,11 +63,11 @@ export default function Header() {
 
       {/* Navigation Bar */}
       <div className="bg-white">
-        <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 border-t-4 border-[var(--color-primary)]">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 border-t-4 border-[var(--color-primary)]">
           <div className="flex items-center justify-between h-14">
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1 flex-1">
+            <div className="hidden md:flex items-center flex-1">
               <Navigation />
             </div>
 

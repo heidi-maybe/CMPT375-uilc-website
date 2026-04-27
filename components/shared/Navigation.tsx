@@ -40,6 +40,7 @@ const mainNavLinks: NavEntry[] = [
     ],
   },
   { label: "Programs & Services", href: "/programs" },
+  { label: "Equipment Loans", href: "/equipment-loans" },
   { label: "Get Involved", href: "/get-involved" },
   { label: "Voices & Stories", href: "/voices" },
   { label: "Calendar", href: "/calendar" },
@@ -236,7 +237,7 @@ export default function Navigation({
 
   const baseStyles = mobile
     ? "flex flex-col gap-1"
-    : "flex items-center gap-30";
+    : "flex items-center justify-between w-full flex-wrap gap-x-4 gap-y-1";
 
   const linkStyles = mobile
     ? "block px-3 py-2 rounded-md text-base font-medium transition-colors"
