@@ -112,7 +112,7 @@ export default function HomePage() {
           <div className="flex items-center justify-center gap-10 flex-wrap">
             <PictureInfocard 
               title="SERVICES & PROGRAMS"
-              link="/about/programs"
+              link="/programs"
               linkText="EXPLORE OUR SERVICES"
               iconSrc="/images/UILC_classroom014.jpg"
               iconAlt="Closeup photos of Utah Independent Living Center members participating in a classroom session."        
@@ -144,7 +144,7 @@ export default function HomePage() {
 
             <PictureInfocard 
               title="MAKE A DIFFERENCE"
-              link="/about/get-involved"
+              link="/get-involved"
               linkText="GET INVOLVED"
               iconSrc="/images/UILC_garden013.jpg"
               iconAlt="Close up of the Utah Independent Living Center gardens, located just outside the building."        
