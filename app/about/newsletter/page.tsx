@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/shared/Breadcrumb";
-import Section from "@/components/shared/Section";
 import { NewsletterForm } from "@/components/support/NewsletterForm";
+// import Section from "@/components/shared/Section"; // restore when uncommenting Archive section below
 
 export const metadata: Metadata = {
   title: "Newsletter",
@@ -35,17 +35,23 @@ export default function NewsletterPage() {
         </div>
       </div>
 
-      <Section id="learn-more" background="light">
-        <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
-            Archive Latest Issues
-          </h2>
-        </header>
-        <ul className="space-y-2 text-[#0066CC]">
-           <li>• <a href="#" className="hover:underline">Placeholder Issue</a></li>
-           <li>• <a href="#" className="hover:underline">Placeholder Issue</a></li>
-        </ul>
-      </Section>
+      {/*
+        Archive section hidden until past issues are linked. To re-enable:
+        uncomment this block and replace the placeholder list with real
+        issue titles + URLs.
+
+        <Section id="learn-more" background="light">
+          <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
+              Archive Latest Issues
+            </h2>
+          </header>
+          <ul className="space-y-2 text-[#0066CC]">
+             <li>• <a href="#" className="hover:underline">Placeholder Issue</a></li>
+             <li>• <a href="#" className="hover:underline">Placeholder Issue</a></li>
+          </ul>
+        </Section>
+      */}
     </>
   );
 }

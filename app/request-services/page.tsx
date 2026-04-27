@@ -16,7 +16,7 @@ export default function IntakePage() {
         return (
             <div className="max-w-7xl mx-auto px-4 py-8">
                 <h1 className="text-3xl font-bold text-[var(--color-primary)]">System Error</h1>
-                <p className="mt-4">Intake forms are currently unavailable. Please contact us at (801) 466-5900.</p>
+                <p className="mt-4">Intake forms are currently unavailable. Please contact us at (801) 466-5565.</p>
             </div>
         );
     }
@@ -26,6 +26,7 @@ export default function IntakePage() {
             <Breadcrumb
                 items={[
                     { label: "Home", href: "/" },
+                    { label: "Programs & Services", href: "/programs" },
                     { label: "Request Services" },
                 ]}
             />

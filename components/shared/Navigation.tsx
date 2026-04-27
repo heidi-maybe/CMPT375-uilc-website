@@ -39,7 +39,14 @@ const mainNavLinks: NavEntry[] = [
 
     ],
   },
-  { label: "Programs & Services", href: "/programs" },
+  {
+    label: "Programs & Services",
+    href: "/programs",
+    children: [
+      { label: "Overview", href: "/programs" },
+      { label: "Request Services", href: "/request-services" },
+    ],
+  },
   { label: "Equipment Loans", href: "/equipment-loans" },
   {
     label: "Get Involved",
