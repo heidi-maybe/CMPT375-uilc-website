@@ -25,20 +25,21 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
     return `${CHECKOUT_FORM_BASE_URL}?${params.toString()}`;
   })();
 
-  // Reset loaded state when modal opens/closes
-  useEffect(() => {
-    if (!isOpen) setIframeLoaded(false);
-  }, [isOpen]);
+  // Wrap onClose to reset loaded state when modal closes
+  function handleClose() {
+    setIframeLoaded(false);
+    onClose();
+  }
 
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') handleClose();
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Prevent body scroll while modal is open
   useEffect(() => {
@@ -54,7 +55,7 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={onClose}
+      onClick={handleClose}
       role="presentation"
     >
       {/* Modal panel — stop propagation so clicks inside don't close it */}
@@ -71,7 +72,7 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
             Request Equipment Loan
           </h2>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close checkout form"
             className="rounded p-1 text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
           >
@@ -99,7 +100,7 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
           {!iframeLoaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white">
               <svg
-                className="h-18 w-18 animate-spin text-[var(--color-primary)]"
+                className="h-10 w-10 animate-spin text-[var(--color-primary)]"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -119,7 +120,7 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                 />
               </svg>
-              <p className="text-lg font-medium text-[var(--color-gray-500)]">
+              <p className="text-sm font-medium text-[var(--color-gray-500)]">
                 Loading form&hellip;
               </p>
             </div>
