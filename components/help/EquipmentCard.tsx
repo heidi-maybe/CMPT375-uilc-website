@@ -81,7 +81,6 @@ export function EquipmentCard({ item }: EquipmentCardProps) {
         onClose={handleClose}
         itemName={item.name}
         itemId={item.id}
-        condition={item.condition}
       />
     </>
   );

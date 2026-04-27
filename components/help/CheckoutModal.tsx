@@ -11,10 +11,9 @@ interface CheckoutModalProps {
   onClose: () => void;
   itemName: string;
   itemId: string;
-  condition: string;
 }
 
-export function CheckoutModal({ isOpen, onClose, itemName, itemId, condition }: CheckoutModalProps) {
+export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutModalProps) {
   const formUrl = (() => {
     const today = new Date().toISOString().split('T')[0];
     const params = new URLSearchParams({

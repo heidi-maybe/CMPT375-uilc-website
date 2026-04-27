@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import Image from "next/image";
 import LinkButton from "./LinkButton";
 //created things the card needs
 interface SmallInfocardProps {
