@@ -1,31 +1,83 @@
 /**
- * Get Involved Page
+ * Get Involved
  * Route: /get-involved
- * Team: SUPPORT
  *
- * NOT a dropdown. Single scrollable page with sections:
- *   - Donate (#donate)
- *   - Volunteer (#volunteer)
- *   - Partner (#partner)
- *   - Advocate (#advocate)
- *
- * NOTE: The utility nav "Donate" link may point to the #donate section here.
+ * Top: hero image, tagline, three high-level action cards (Donate, Volunteer,
+ * Sponsorship) per Figma design. Below: a Volunteer Events list with real
+ * mailto: CTAs for committed volunteer roles.
  */
 
 import type { Metadata } from "next";
+import Image from "next/image";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import LinkButton from "@/components/shared/LinkButton";
-import Card from "@/components/shared/Card";
-import Badge from "@/components/shared/Badge";
+
+import donateIcon from "@/images/donate-hand-heart.svg";
+import volunteerIcon from "@/images/volunteer-hands.svg";
+import sponsorshipIcon from "@/images/sponsorship-handshake.svg";
 
 export const metadata: Metadata = {
   title: "Get Involved",
-  description: "Support the Utah Independent Living Center through donations, volunteering, partnerships, and advocacy.",
+  description:
+    "Support the Utah Independent Living Center by donating, volunteering, or sponsoring our work.",
 };
+
+const DONATE_URL =
+  "https://uilc.networkforgood.com/projects/264990-utah-independent-living-center";
+
+interface ActionCardProps {
+  title: string;
+  iconSrc: typeof donateIcon;
+  body: string;
+  buttonText: string;
+  href: string;
+  external?: boolean;
+}
+
+function ActionCard({ title, iconSrc, body, buttonText, href, external }: ActionCardProps) {
+  return (
+    <article className="flex flex-col rounded-[15px] overflow-hidden shadow-md bg-white border border-[var(--color-gray-200)]">
+      {/* Top half — dark navy with icon and title */}
+      <div className="bg-[var(--color-primary-dark)] text-white px-6 py-10 flex flex-col items-center text-center gap-4">
+        <Image
+          src={iconSrc}
+          alt=""
+          aria-hidden="true"
+          width={88}
+          height={88}
+          className="h-[88px] w-auto"
+        />
+        <h2 className="text-2xl lg:text-3xl font-bold">{title}</h2>
+      </div>
+      {/* Bottom half — body text + CTA */}
+      <div className="flex-1 flex flex-col px-6 py-8 gap-6 text-center bg-[var(--color-gray-50)]">
+        <p className="text-base lg:text-lg text-[var(--color-gray-800)] leading-relaxed flex-1">
+          {body}
+        </p>
+        <div className="flex justify-center">
+          {external ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-2.5 text-sm font-bold text-white bg-[var(--color-secondary)] rounded-[var(--radius-md)] shadow-md hover:bg-[var(--color-secondary-dark)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] focus-visible:ring-offset-2"
+            >
+              {buttonText}
+            </a>
+          ) : (
+            <LinkButton href={href} variant="primary" size="md">
+              {buttonText}
+            </LinkButton>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function GetInvolvedPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -33,291 +85,100 @@ export default function GetInvolvedPage() {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
-        Get Involved
-      </h1>
-      <p className="text-lg text-[var(--color-gray-600)] mb-8">
-        There are many ways to support the Utah Independent Living Center and our community.
+      <h1 className="sr-only">Get Involved</h1>
+
+      {/* ── Hero image ─────────────────────────────────────────────── */}
+      <div className="mt-6 rounded-[15px] overflow-hidden">
+        <Image
+          src="/images/UILC_walking_in_staged07.jpg"
+          alt="Utah Independent Living Center members walking into the building."
+          width={1486}
+          height={660}
+          className="w-full h-auto object-cover"
+          priority
+        />
+      </div>
+
+      {/* ── Tagline ────────────────────────────────────────────────── */}
+      <p className="text-2xl lg:text-3xl font-bold text-center text-[var(--color-gray-900)] max-w-4xl mx-auto mt-12">
+        Whether you donate, sponsor, or volunteer your time, you make it
+        possible for people across Salt Lake, Summit, and Tooele counties to
+        live without limits.
       </p>
 
-      {/* ── DONATE ── */}
-      <section id="donate" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
+      {/* ── Three action cards ─────────────────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+        <ActionCard
+          title="Donate"
+          iconSrc={donateIcon}
+          body="Every dollar goes directly toward keeping our services available and cost-free to anyone in our community with disabilities who needs them."
+          buttonText="Donate Now"
+          href={DONATE_URL}
+          external
+        />
+        <ActionCard
+          title="Volunteer"
+          iconSrc={volunteerIcon}
+          body="Volunteers are at the heart of our community. Whether you have a few hours or a few days a month, there's a meaningful way to contribute."
+          buttonText="See Volunteer Roles"
+          href="#volunteer-events"
+        />
+        <ActionCard
+          title="Sponsorship"
+          iconSrc={sponsorshipIcon}
+          body="Community businesses and organizations that sponsor UILC help us expand our reach and deepen our impact. In return, we're proud to recognize your support and share your commitment to inclusion."
+          buttonText="Become a Sponsor"
+          href="/contact"
+        />
+      </div>
+
+      {/* ── Volunteer events list ──────────────────────────────────── */}
+      <section
+        id="volunteer-events"
+        className="scroll-mt-24 mt-20 pt-16 border-t border-[var(--color-gray-200)]"
+      >
         <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Donate
+          Volunteer Roles
         </h2>
-        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
-
-        {/* Video placeholder */}
-        <div className="bg-[var(--color-gray-900)] min-h-[280px] sm:min-h-[480px] flex items-center justify-center mb-12 rounded-[var(--radius-lg)]">
-          <p className="text-white text-3xl font-semibold">Video</p>
-        </div>
-
-        <h3 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
-          Specific Donations
-        </h3>
-        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {/* TODO: Replace placeholders with real donation categories and images */}
-          {["Advocacy Services", "Equipment Loans", "Skills Training", "Youth Programs", "Housing Assistance", "Peer Support"].map((label) => (
-            <Card key={label} variant="elevated">
-              <div className="bg-[var(--color-primary-dark)] h-48 w-full flex items-center justify-center mb-4 rounded-[var(--radius-md)]">
-                <p className="text-white text-sm">Image placeholder</p>
-              </div>
-              <p className="text-[var(--color-gray-700)] text-sm">{label} — Your donation directly supports this program and the people it serves.</p>
-            </Card>
-          ))}
-        </div>
-
-        <h3 className="text-3xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
-          General Donations
-        </h3>
-        <div className="w-full h-[3px] bg-[var(--color-secondary-light)] mb-6" />
-        <Card variant="elevated">
-          <div className="bg-[var(--color-primary-dark)] h-48 w-full flex items-center justify-center mb-4 rounded-[var(--radius-md)]">
-            <p className="text-white text-sm">Image placeholder</p>
-          </div>
-          <p className="text-[var(--color-gray-700)] text-sm">
-            General donations support UILC&apos;s overall mission and allow us to direct funds
-            where they are needed most across all of our programs and services.
-          </p>
-        </Card>
-      </section>
-
-      {/* ── VOLUNTEER — Tawana's section ───────────────────────────────────── */}
-      <section id="volunteer" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Volunteer
-        </h2>
-        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
-
-        {/* Wireframe-style hero image block */}
-        <div className="bg-[var(--color-gray-900)] rounded-[var(--radius-lg)] min-h-[280px] sm:min-h-[360px] flex items-center justify-center mb-12">
-          <p className="text-white text-3xl font-semibold">Image</p>
-        </div>
-
-        <h3 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Upcoming Volunteer Events
-        </h3>
         <div className="w-full h-[3px] bg-[var(--color-secondary)] mb-8" />
 
-        {/* Event row 1 */}
-        <div className="border-t border-[var(--color-gray-300)] py-6 md:py-8 md:flex md:items-center md:justify-between md:gap-8">
-          <div className="md:flex-1">
-            <h4 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-              Volunteer at Events and Fundraisers
-            </h4>
-            <p className="text-[var(--color-gray-600)] leading-relaxed">
-              We host events throughout the year and need volunteers for setup, registration,
-              and participant support. Join us at our next event and help create a welcoming space.
-            </p>
-          </div>
-          <div className="mt-4 md:mt-0 md:shrink-0">
-            <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
-              RSVP/Sign up
-            </LinkButton>
-          </div>
-        </div>
-
-         {/* Event row 2 */}
-        <div className="border-t border-[var(--color-gray-300)] py-6 md:py-8 md:flex md:items-center md:justify-between md:gap-8">
-          <div className="md:flex-1">
-            <h4 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-              Volunteer for Staff Resources and Support
-            </h4>
-            <p className="text-[var(--color-gray-600)] leading-relaxed">
-              Help our staff with administrative tasks, outreach efforts, and day-to-day operations.
-              Your support strengthens the services UILC provides to the community.
-            </p>
-          </div>
-          <div className="mt-4 md:mt-0 md:shrink-0">
-            <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
-              RSVP/Sign up
-            </LinkButton>
-          </div>
-        </div>
-
-        {/* Event row 3 */}
-        <div className="border-t border-[var(--color-gray-300)] py-6 md:py-8 md:flex md:items-center md:justify-between md:gap-8">
-          <div className="md:flex-1">
-            <h4 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-              Volunteer to be a Speaker
-            </h4>
-            <p className="text-[var(--color-gray-600)] leading-relaxed">
-              Share your expertise at classes and workshops focused on disability rights,
-              independent living, and inclusive community practices.
-            </p>
-          </div>
-          <div className="mt-4 md:mt-0 md:shrink-0">
-            <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
-              RSVP/Sign up
-            </LinkButton>
-          </div>
-        </div>
-
-        {/* Event row 4 */}
-        <div className="border-t border-[var(--color-gray-300)] py-6 md:py-8 md:flex md:items-center md:justify-between md:gap-8">
-          <div className="md:flex-1">
-            <h4 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-              Community Outreach Volunteer
-            </h4>
-            <p className="text-[var(--color-gray-600)] leading-relaxed">
-              Assist with outreach efforts, share UILC resources, and help connect people
-              with programs that support independent living.
-            </p>
-          </div>
-          <div className="mt-4 md:mt-0 md:shrink-0">
-            <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
-              RSVP/Sign up
-            </LinkButton>
-          </div>
-        </div>
-      </section>
-
-
-        {/* ── PARTNER — Tawana's section ─────────────────────────────────────── */}
-      <section id="partner" className="scroll-mt-20 py-12 border-b border-[var(--color-gray-200)]">
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Partner
-        </h2>
-        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
-        <p className="text-[var(--color-gray-600)] leading-relaxed mb-8">
-          Partner with UILC to strengthen independent living in Utah through sponsorship,
-          collaboration, and shared advocacy.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          <Card variant="bordered" className="h-full flex flex-col">
-            <div className="flex flex-col gap-3 h-full">
-              <Badge variant="primary" className="self-start">Community</Badge>
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                Community Partners
+        {[
+          {
+            title: "Volunteer at Events and Fundraisers",
+            body: "We host events throughout the year and need volunteers for setup, registration, and participant support. Join us at our next event and help create a welcoming space.",
+          },
+          {
+            title: "Volunteer for Staff Resources and Support",
+            body: "Help our staff with administrative tasks, outreach efforts, and day-to-day operations. Your support strengthens the services UILC provides to the community.",
+          },
+          {
+            title: "Volunteer to be a Speaker",
+            body: "Share your expertise at classes and workshops focused on disability rights, independent living, and inclusive community practices.",
+          },
+          {
+            title: "Community Outreach Volunteer",
+            body: "Assist with outreach efforts, share UILC resources, and help connect people with programs that support independent living.",
+          },
+        ].map((role) => (
+          <div
+            key={role.title}
+            className="border-t border-[var(--color-gray-300)] py-6 md:py-8 md:flex md:items-center md:justify-between md:gap-8"
+          >
+            <div className="md:flex-1">
+              <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
+                {role.title}
               </h3>
-              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
-              <p className="text-[var(--color-gray-600)]">
-                Connect with our network of housing partners, service providers, and
-                community organizations dedicated to independent living.
-              </p>
-              <div className="mt-auto pt-4">
-                <LinkButton href="/programs" variant="primary" size="sm">
-                  Explore Partners →
-                </LinkButton>
-              </div>
-            </div>
-          </Card>
-
-          <Card variant="bordered" className="h-full flex flex-col">
-            <div className="flex flex-col gap-3 h-full">
-              <Badge variant="secondary" className="self-start">Sponsorship</Badge>
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                Businesses and Sponsorship
-              </h3>
-              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
-              <p className="text-[var(--color-gray-600)]">
-                Support our mission through corporate partnerships, grants, and
-                philanthropic initiatives. Learn about sponsorship opportunities.
-              </p>
-              <div className="mt-auto pt-4">
-                <LinkButton href="/donate" variant="primary" size="sm">
-                  Become a Sponsor →
-                </LinkButton>
-              </div>
-            </div>
-          </Card>
-
-          <Card variant="bordered" className="h-full flex flex-col">
-            <div className="flex flex-col gap-3 h-full">
-              <Badge variant="primary" className="self-start">Nonprofit</Badge>
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                Nonprofit Collaborations
-              </h3>
-              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
-              <p className="text-[var(--color-gray-600)]">
-                Join us in advocacy efforts, collaborative events, and shared initiatives
-                that strengthen independent living across Utah.
-              </p>
-              <div className="mt-auto pt-4">
-                <LinkButton href="/contact" variant="primary" size="sm">
-                  Collaborate With Us →
-                </LinkButton>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* ── ADVOCATE — Evan's section ────────────────────────────────────── */}
-      <section id="advocate" className="scroll-mt-20 py-12">
-
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Advocacy
-        </h2>
-        <div className="w-full h-[3px] bg-[var(--color-primary)] mb-6" />
-
-        <p className="text-[var(--color-gray-600)] leading-relaxed mb-4">
-          Advocacy is at the heart of everything UILC does. People with disabilities
-          have the right to live, work, and participate fully in their communities, 
-          and sometimes that requires speaking up, pushing back, and demanding change.
-          UILC supports individuals in finding and using their voice at every level,
-          from personal decisions to public policy.
-        </p>
-        <p className="text-[var(--color-gray-600)] leading-relaxed mb-10">
-          Whether you are navigating a housing dispute, fighting for accessible
-          transportation, or working to change policy at the state level, there is a
-          place for you in this work. No experience is required, just a willingness
-          to show up for yourself and your community.
-        </p>
-
-        {/* Opportunity cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-
-          {/* Legislative Day Volunteer */}
-          <Card variant="bordered">
-            <div className="flex flex-col gap-3 h-full">
-              <Badge variant="primary" className="self-start">Volunteer Opportunity</Badge>
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                Legislative Day Volunteer
-              </h3>
-              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
               <p className="text-[var(--color-gray-600)] leading-relaxed">
-                Join UILC at the Capitol to advocate for disability rights. Meet with
-                legislators, share your story, and help shape the policies that affect
-                the lives of people with disabilities in Utah.
+                {role.body}
               </p>
-              <div className="mt-auto pt-4">
-                <LinkButton href="/contact" variant="primary" size="sm">
-                  Get Involved
-                </LinkButton>
-              </div>
             </div>
-          </Card>
-
-          {/* Community Outreach */}
-          <Card variant="bordered">
-            <div className="flex flex-col gap-3 h-full">
-              <Badge variant="secondary" className="self-start">Community</Badge>
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                Community Outreach
-              </h3>
-              <div className="w-full h-[2px] bg-[var(--color-secondary)]" />
-              <p className="text-[var(--color-gray-600)] leading-relaxed">
-                Table at events, health fairs, and community gatherings to spread
-                awareness about UILC&apos;s services and connect people with the
-                resources and support they need.
-              </p>
-              <div className="mt-auto pt-4">
-                <LinkButton href="/contact" variant="primary" size="sm">
-                  Get Involved
-                </LinkButton>
-              </div>
+            <div className="mt-4 md:mt-0 md:shrink-0">
+              <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
+                RSVP/Sign up
+              </LinkButton>
             </div>
-          </Card>
-
-        </div>
-
-        <LinkButton href="/contact" variant="primary">
-          Learn More About Advocacy
-        </LinkButton>
-
+          </div>
+        ))}
       </section>
     </div>
   );
