@@ -23,8 +23,6 @@ export const metadata: Metadata = {
     "Support the Utah Independent Living Center by donating, volunteering, or sponsoring our work.",
 };
 
-const DONATE_URL =
-  "https://uilc.networkforgood.com/projects/264990-utah-independent-living-center";
 
 export default function GetInvolvedPage() {
   return (
@@ -62,9 +60,8 @@ export default function GetInvolvedPage() {
         <Infocard
           title="Donate"
           iconSrc={donateIcon}
-          buttonText="Donate Now"
-          buttonHref={DONATE_URL}
-          buttonExternal
+          buttonText="Give to UILC"
+          buttonHref="/donate"
           buttonVariant="secondary"
         >
           Every dollar goes directly toward keeping our services available
