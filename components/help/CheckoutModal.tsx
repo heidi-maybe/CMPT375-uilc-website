@@ -1,7 +1,7 @@
 // components/help/CheckoutModal.tsx
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const CHECKOUT_FORM_BASE_URL =
   'https://airtable.com/embed/app2ZX6tVZQLFOMK7/pagbyfnAya6MozYNj/form';
@@ -14,6 +14,8 @@ interface CheckoutModalProps {
 }
 
 export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutModalProps) {
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+
   const formUrl = (() => {
     const today = new Date().toISOString().split('T')[0];
     const params = new URLSearchParams({
@@ -22,6 +24,12 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
     });
     return `${CHECKOUT_FORM_BASE_URL}?${params.toString()}`;
   })();
+
+  // Reset loaded state when modal opens/closes
+  useEffect(() => {
+    if (!isOpen) setIframeLoaded(false);
+  }, [isOpen]);
+
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -85,13 +93,47 @@ export function CheckoutModal({ isOpen, onClose, itemName, itemId }: CheckoutMod
           </button>
         </div>
 
-        {/* Airtable form iframe */}
-        <iframe
-          src={formUrl}
-          title={`Equipment loan checkout form for ${itemName}`}
-          className="flex-1 rounded-b-lg border-0"
-          loading="lazy"
-        />
+        {/* Iframe container */}
+        <div className="relative flex-1">
+          {/* Loading overlay */}
+          {!iframeLoaded && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white">
+              <svg
+                className="h-18 w-18 animate-spin text-[var(--color-primary)]"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                />
+              </svg>
+              <p className="text-lg font-medium text-[var(--color-gray-500)]">
+                Loading form&hellip;
+              </p>
+            </div>
+          )}
+
+          {/* Airtable form iframe */}
+          <iframe
+            src={formUrl}
+            title={`Equipment loan checkout form for ${itemName}`}
+            className="h-full w-full rounded-b-lg border-0"
+            loading="lazy"
+            onLoad={() => setIframeLoaded(true)}
+          />
+        </div>
       </div>
     </div>
   );
