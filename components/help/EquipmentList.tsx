@@ -22,19 +22,54 @@ interface EquipmentListProps {
 }
 
 export function EquipmentList({ equipment }: EquipmentListProps) {
+  const [search, setSearch] = useState('');
   const [category, setCategory] = useState<EquipmentCategory | 'All'>('All');
   const [office, setOffice] = useState<EquipmentOffice | 'All'>('All');
 
   const filtered = equipment.filter((item) => {
     if (category !== 'All' && item.category !== category) return false;
     if (office !== 'All' && item.office !== office) return false;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      const matchesName = item.name.toLowerCase().includes(q);
+      const matchesDesc = item.description?.toLowerCase().includes(q) ?? false;
+      const matchesCat = item.category.toLowerCase().includes(q);
+      if (!matchesName && !matchesDesc && !matchesCat) return false;
+    }
     return true;
   });
+
+  const hasActiveFilters = search.trim() || category !== 'All' || office !== 'All';
+
+  function clearAll() {
+    setSearch('');
+    setCategory('All');
+    setOffice('All');
+  }
 
   return (
     <div>
       {/* Filters */}
-      <div className="mb-6 flex flex-wrap items-center gap-4">
+      <div className="mb-6 flex flex-wrap items-end gap-4">
+        {/* Search */}
+        <div className="flex w-full flex-col gap-1 sm:w-64">
+          <label
+            htmlFor="search-filter"
+            className="text-sm font-medium text-[var(--color-gray-700)]"
+          >
+            Search
+          </label>
+          <input
+            id="search-filter"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search equipment…"
+            className="rounded-[var(--radius-md)] border border-[var(--color-gray-200)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+          />
+        </div>
+
+        {/* Category */}
         <div className="flex flex-col gap-1">
           <label
             htmlFor="category-filter"
@@ -55,6 +90,7 @@ export function EquipmentList({ equipment }: EquipmentListProps) {
           </select>
         </div>
 
+        {/* Office */}
         <div className="flex flex-col gap-1">
           <label
             htmlFor="office-filter"
@@ -75,10 +111,11 @@ export function EquipmentList({ equipment }: EquipmentListProps) {
           </select>
         </div>
 
-        {(category !== 'All' || office !== 'All') && (
+        {/* Clear all */}
+        {hasActiveFilters && (
           <button
-            onClick={() => { setCategory('All'); setOffice('All'); }}
-            className="mt-auto px-3 py-2 text-sm text-[var(--color-primary)] underline hover:no-underline"
+            onClick={clearAll}
+            className="px-3 py-2 text-sm text-[var(--color-primary)] underline hover:no-underline"
           >
             Clear filters
           </button>
