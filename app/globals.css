@@ -50,8 +50,8 @@
   --foreground: var(--color-gray-900);
 
   /* ── Typography ── */
-  --font-heading: var(--font-inter), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-lexend), system-ui, sans-serif;
+  --font-body: var(--font-lexend), system-ui, sans-serif;
 
   /* ── Spacing Scale ── */
   --spacing-xs: 0.25rem;   /* 4px */
@@ -92,7 +92,7 @@
   --color-warning: var(--color-warning);
   --color-error: var(--color-error);
   --color-info: var(--color-info);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-lexend);
 }
 
 /* ── Base Styles ── */
