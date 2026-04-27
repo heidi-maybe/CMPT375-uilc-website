@@ -32,12 +32,12 @@ export default function HomePage() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
             <div className="max-w-5xl">
-              <p role="note" className="text-center justify-start text-white text-4xl font-extrabold">
+              <p role="note" className="text-center text-white text-3xl md:text-4xl font-extrabold">
                 DISABILITY LED + PEER DRIVEN
                 <br/>
                 DRIVEN SINCE 1982
               </p>
-              <h1 id="top" className="text-center justify-start text-white text-8xl font-black my-10">
+              <h1 id="top" className="text-center justify-start text-white text-6xl md:text-8xl font-black my-10">
                 Live Without Limits!
               </h1>
               <p className="justify-start text-center text-white text-2xl font-medium mx-22">
@@ -170,7 +170,7 @@ export default function HomePage() {
       <Section background="dark">
         <div className="flex flex-col lg:flex-row gap-13 mx-10">
           <div className="basis-2/3 justify-center items-center">
-            <div className="min-w-[400] max-w-[810]">
+            <div className="min-w-[300] max-w-[810]">
               <Image
               src="/images/UILC_classroom018.jpg"
               alt="Closeup photos of Utah Independent Living Center members participating in a classroom session."
