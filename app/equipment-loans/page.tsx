@@ -2,7 +2,7 @@
 import Alert from '@/components/shared/Alert';
 import Breadcrumb from '@/components/shared/Breadcrumb';
 import { EquipmentList } from '@/components/help/EquipmentList';
-import type { EquipmentRecord } from '@/lib/airtable';
+import { getAvailableEquipment } from '@/lib/airtable';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -11,26 +11,15 @@ export const metadata: Metadata = {
     'Browse assistive equipment available for loan from the Utah Independent Living Center.',
 };
 
-async function fetchEquipment(): Promise<EquipmentRecord[]> {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/equipment`, {
-      next: { revalidate: 10 },
-    });
-
-    if (!res.ok) {
-      throw new Error(`Equipment API returned ${res.status}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error('[EquipmentLoans] Failed to fetch:', error);
-    return [];
-  }
-}
+// Revalidate the rendered page every 60s so equipment status updates from
+// Airtable propagate without manual redeploys.
+export const revalidate = 60;
 
 export default async function EquipmentLoansPage() {
-  const equipment = await fetchEquipment();
+  // Call Airtable directly from the server component — avoids an unnecessary
+  // server→/api/equipment→server fetch round trip that was returning empty
+  // on Vercel even though Airtable had records.
+  const equipment = await getAvailableEquipment();
 
   return (
     <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">

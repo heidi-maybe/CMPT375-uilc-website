@@ -1,10 +1,9 @@
 import Link from "next/link";
 
 const SOCIAL_LINKS = [
-  // TODO (post-launch): replace href="#" with real UILC social URLs
-  { label: "Facebook", href: "#", icon: FacebookIcon },
-  { label: "Instagram", href: "#", icon: InstagramIcon },
-  { label: "LinkedIn", href: "#", icon: LinkedInIcon },
+  { label: "Facebook", href: "https://www.facebook.com/UtahIndependentLiving/", icon: FacebookIcon },
+  { label: "Instagram", href: "https://www.instagram.com/utahindependentliving/", icon: InstagramIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/utah-independent-living-center", icon: LinkedInIcon },
 ] as const;
 
 export default function Footer() {
