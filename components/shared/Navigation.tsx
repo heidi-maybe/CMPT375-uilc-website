@@ -41,7 +41,16 @@ const mainNavLinks: NavEntry[] = [
   },
   { label: "Programs & Services", href: "/programs" },
   { label: "Equipment Loans", href: "/equipment-loans" },
-  { label: "Get Involved", href: "/get-involved" },
+  {
+    label: "Get Involved",
+    href: "/get-involved",
+    children: [
+      { label: "Overview", href: "/get-involved" },
+      { label: "Donate", href: "/donate" },
+      { label: "Volunteer Roles", href: "/get-involved#volunteer-events" },
+      { label: "Sponsorship", href: "/contact" },
+    ],
+  },
   { label: "Voices & Stories", href: "/voices" },
   { label: "Calendar", href: "/calendar" },
 ];
@@ -180,8 +189,8 @@ function MobileDropdownItem({
         type="button"
         onClick={() => setOpen(!open)}
         className={`${linkStyles} w-full text-left inline-flex items-center justify-between ${isActive
-            ? "bg-[var(--color-primary-light)] text-white"
-            : "text-gray-200 hover:bg-[var(--color-primary-light)] hover:text-white"
+            ? "bg-gray-100 text-[var(--color-primary)]"
+            : "text-[var(--color-gray-900)] hover:bg-gray-100 hover:text-[var(--color-primary)]"
           }`}
         aria-expanded={open}
         aria-haspopup="true"
@@ -213,8 +222,8 @@ function MobileDropdownItem({
                   role="menuitem"
                   onClick={onNavigate}
                   className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${childActive
-                      ? "bg-[var(--color-primary-light)] text-white"
-                      : "text-gray-300 hover:bg-[var(--color-primary-light)] hover:text-white"
+                      ? "bg-gray-100 text-[var(--color-primary)]"
+                      : "text-[var(--color-gray-700)] hover:bg-gray-100 hover:text-[var(--color-primary)]"
                     }`}
                   aria-current={childActive ? "page" : undefined}
                 >

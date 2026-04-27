@@ -22,7 +22,7 @@ export default function IntakePage() {
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
             <Breadcrumb
                 items={[
                     { label: "Home", href: "/" },
@@ -30,11 +30,13 @@ export default function IntakePage() {
                 ]}
             />
 
-            <h1 className="text-3xl font-bold text-[var(--color-primary)] mt-6 mb-4">
-                Request Services
-            </h1>
+            <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+                <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+                    Request Services
+                </h1>
+            </header>
 
-            <p className="text-lg text-gray-600 mb-12 max-w-3xl">
+            <p className="mt-6 text-lg text-[var(--color-gray-700)] mb-12 max-w-3xl leading-relaxed">
                 Online intakes go directly to our coordination team. Please choose the form that best fits
                 your needs. If you are a professional making a referral, you may use these same forms.
             </p>

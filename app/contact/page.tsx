@@ -20,23 +20,19 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-0">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
             { label: "Contact Us" },
           ]}
         />
-      </div>
-      <section>
-        <header className="w-full max-w-[65%] border-b-[5px] border-[var(--color-primary-dark)] pb-2 mt-8 mb-12">
-          <h1 className="sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+
+        <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3 mb-12">
+          <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
             Contact Us
           </h1>
         </header>
-
-      </section>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         {/* Main Contact Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 

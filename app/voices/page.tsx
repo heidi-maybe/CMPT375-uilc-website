@@ -15,6 +15,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import ModelPhotoCarousel from "@/components/shared/ModelPhotoCarousel";
 
 export const metadata: Metadata = {
   title: "Voices & Stories",
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
 };
 
 interface Interview {
-  name: string;
+  /** Person's first name. Set to null for an unannounced slot. */
+  name: string | null;
   /** When set, renders an HTML5 <video> with controls. */
   videoSrc?: string;
   /** Poster image shown before play. Falls back to a default UILC photo. */
@@ -38,12 +40,13 @@ const interviews: Interview[] = [
   { name: "Andy" },
   { name: "Joshua" },
   { name: "Jan" },
-  { name: "Coming Soon" },
+  { name: null },
 ];
 
 function InterviewCard({ name, videoSrc, posterSrc }: Interview) {
   const isPlaceholder = !videoSrc;
   const poster = posterSrc ?? FALLBACK_POSTER;
+  const heading = name ? `Interview with ${name}` : "Coming Soon";
 
   return (
     <article className="flex flex-col rounded-[15px] overflow-hidden shadow-md bg-white border border-[var(--color-gray-200)]">
@@ -56,8 +59,7 @@ function InterviewCard({ name, videoSrc, posterSrc }: Interview) {
             className="absolute inset-0 w-full h-full object-cover"
           >
             <source src={videoSrc} type="video/mp4" />
-            Your browser doesn&rsquo;t support inline video. Download the file
-            from the link above.
+            Your browser doesn&rsquo;t support inline video.
           </video>
         ) : (
           <>
@@ -85,15 +87,10 @@ function InterviewCard({ name, videoSrc, posterSrc }: Interview) {
         )}
       </div>
       <div className="bg-[var(--color-primary-dark)] text-white px-4 py-4 sm:py-5 text-center">
-        <p className="text-lg sm:text-xl font-medium">
-          {isPlaceholder ? (
-            <>Video coming soon</>
-          ) : (
-            <>
-              Interview with <span className="font-bold">{name}</span>
-            </>
-          )}
-        </p>
+        <p className="text-lg sm:text-xl font-bold">{heading}</p>
+        {isPlaceholder && (
+          <p className="text-sm text-white/70 mt-1">Coming soon</p>
+        )}
       </div>
     </article>
   );
@@ -115,24 +112,43 @@ export default function VoicesPage() {
         </h1>
       </header>
 
-      {/* ── Hero photo ─────────────────────────────────────────────── */}
+      {/* ── Photo carousel ─────────────────────────────────────────── */}
       <section className="mt-10">
-        <div className="flex justify-end mb-4">
-          <h2 className="text-3xl sm:text-4xl font-black text-[var(--color-gray-900)]">
-            Photo Carousel
-          </h2>
-        </div>
-        {/* TODO: replace with real hero image (drop at /public/images/voices/hero.jpg) */}
-        <div className="rounded-[20px] overflow-hidden">
-          <Image
-            src="/images/UILC_classroom014.jpg"
-            alt="Members of the Utah Independent Living Center participating in a classroom session."
-            width={1486}
-            height={700}
-            className="w-full h-auto object-cover"
-            priority
-          />
-        </div>
+        <ModelPhotoCarousel
+          title="UILC community photos"
+          slides={[
+            {
+              img: "/images/voices/UILC_classroom06.jpg",
+              title: "Community Class",
+              text: "Members participating in a classroom session at UILC.",
+              alt: "Closeup photos of Utah Independent Living Center members participating in a classroom session.",
+            },
+            {
+              img: "/images/voices/UILC_classroom04.jpg",
+              title: "Connecting Together",
+              text: "UILC members building independent living skills as a group.",
+              alt: "Closeup photos of Utah Independent Living Center members participating in a classroom session.",
+            },
+            {
+              img: "/images/voices/UILC_classroom_closeups012.jpg",
+              title: "Members in Conversation",
+              text: "Peer support is at the heart of what UILC does.",
+              alt: "Utah Independent Living Center classrooms where members learn different skills from professionals.",
+            },
+            {
+              img: "/images/voices/UILC_classroom08.jpg",
+              title: "Skills Workshop",
+              text: "Hands-on learning at the Utah Independent Living Center.",
+              alt: "Closeup photos of Utah Independent Living Center members participating in a classroom session.",
+            },
+            {
+              img: "/images/voices/UILC_walking_in_staged025.jpg",
+              title: "Coming Together",
+              text: "Members arriving for a UILC class.",
+              alt: "Utah Independent Living Center members walking into the building before a professional development class.",
+            },
+          ]}
+        />
       </section>
 
       {/* ── Interview grid ─────────────────────────────────────────── */}

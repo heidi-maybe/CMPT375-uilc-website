@@ -30,23 +30,21 @@ const quickLinks = [
 export default function AboutPage() {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
             { label: "About Us" },
           ]}
         />
-      </div>
 
-      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-        <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
-          About Us
-        </h1>
-      </header>
+        <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+          <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+            About Us
+          </h1>
+        </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <p className="text-[var(--color-gray-900)] leading-relaxed">
+        <p className="mt-6 text-[var(--color-gray-900)] leading-relaxed">
           The Utah Independent Living Center (UILC) is part of a nationwide network of community-based, non-residential organizations that empower people with disabilities to live independently and participate fully in their communities.
         </p>
       </div>

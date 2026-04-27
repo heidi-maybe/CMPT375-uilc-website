@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -19,11 +19,13 @@ export default function EventsPage() {
         ]}
       />
 
-      <h1 className="text-4xl font-bold text-[var(--color-gray-900)] mt-6 mb-2">
-        Events & Workshops
-      </h1>
-      <hr className="border-t-2 border-[var(--color-primary)] w-64 mb-4" />
-      <p className="text-[var(--color-gray-600)] mb-10 max-w-2xl">
+      <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+        <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+          Events & Workshops
+        </h1>
+      </header>
+
+      <p className="mt-6 text-[var(--color-gray-700)] mb-10 max-w-3xl text-lg leading-relaxed">
         Join us for workshops, training sessions, and community events. All
         events are free and open to the public unless otherwise noted. Contact us
         at{' '}

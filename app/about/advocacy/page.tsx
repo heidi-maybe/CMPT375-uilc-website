@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function AdvocacyPage() {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -28,15 +28,14 @@ export default function AdvocacyPage() {
             { label: "Advocacy" },
           ]}
         />
-      </div>
-      
-      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
+
+        <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+          <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
             Advocacy
           </h1>
-      </header>
+        </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mt-8">
           <div className="gap-4 grid grid-cols-1 md:grid-cols-2">
             <div className="min-w-[200] max-w-[500]">
               <Image
@@ -59,6 +58,7 @@ export default function AdvocacyPage() {
               </p>
             </div>
           </div>
+        </div>
       </div>
     </>
   );

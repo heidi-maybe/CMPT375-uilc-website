@@ -31,7 +31,7 @@ const quickLinks = [
 export default function MissionPage() {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -39,15 +39,14 @@ export default function MissionPage() {
             { label: "Our Mission & History" },
           ]}
         />
-      </div>
 
-      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-        <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
-          Mission & History
-        </h1>
-      </header>
+        <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+          <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+            Mission & History
+          </h1>
+        </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mt-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_180px] gap-6 items-center">
           
@@ -67,7 +66,7 @@ export default function MissionPage() {
         </div>
 
         <section className="mt-8">
-          <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
+          <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
             <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">OUR STORY</h2>
           </header>
           <h3 className="text-2xl md:text-2xl font-semibold text-[var(--color-gray-900)] mb-4">
@@ -85,7 +84,7 @@ export default function MissionPage() {
         </section>
 
         <section className="mt-8">
-          <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
+          <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
             <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">OUR MISSION</h2>
           </header>
           <h3 className="text-2xl md:text-2xl font-semibold text-[var(--color-gray-900)] mb-4">
@@ -100,7 +99,7 @@ export default function MissionPage() {
         </section>
 
         <section className="mt-8">
-          <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
+          <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
             <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">OUR VISION</h2>
           </header>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
@@ -109,7 +108,7 @@ export default function MissionPage() {
         </section>
 
         <section className="mt-8">
-          <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
+          <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
             <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">OUR VALUES</h2>
           </header>
           <h3 className="text-2xl md:text-2xl font-semibold text-[var(--color-gray-900)] mb-4">
@@ -134,6 +133,7 @@ export default function MissionPage() {
             <strong>Systems change:</strong> We don&apos;t just help individuals navigate barriers — we work to tear those barriers down. Through advocacy, public policy, and grassroots organizing, we fight for a world that works for everyone.
           </p>
         </section>
+        </div>
       </div>
     </>
   );

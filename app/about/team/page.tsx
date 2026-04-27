@@ -24,6 +24,14 @@ interface StaffMember {
   image?: string;
 }
 
+/**
+ * Headshots are hidden until real photos arrive (placeholder graphics look
+ * worse than no photo at all). Each member entry already carries an `image`
+ * path so flipping this to true plus dropping real photos at /public/images/
+ * is enough to re-enable.
+ */
+const SHOW_HEADSHOTS = false;
+
 interface Department {
   name: string;
   members: StaffMember[];
@@ -82,24 +90,26 @@ const departments: Department[] = [
 function StaffCard({ member }: { member: StaffMember }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="flex-shrink-0 bg-[var(--color-gray-200)] rounded overflow-hidden">
-        {member.image ? (
-          <Image
-            src={member.image}
-            alt={member.name}
-            width={250}
-            height={250}
-            className="object-cover"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="w-24 h-24 text-[var(--color-gray-400)]" fill="currentColor">
-              <circle cx="50" cy="35" r="20" />
-              <ellipse cx="50" cy="85" rx="35" ry="25" />
-            </svg>
-          </div>
-        )}
-      </div>
+      {SHOW_HEADSHOTS && (
+        <div className="flex-shrink-0 bg-[var(--color-gray-200)] rounded overflow-hidden">
+          {member.image ? (
+            <Image
+              src={member.image}
+              alt={member.name}
+              width={250}
+              height={250}
+              className="object-cover"
+            />
+          ) : (
+            <div className="w-[250px] h-[250px] flex items-center justify-center">
+              <svg viewBox="0 0 100 100" className="w-24 h-24 text-[var(--color-gray-400)]" fill="currentColor">
+                <circle cx="50" cy="35" r="20" />
+                <ellipse cx="50" cy="85" rx="35" ry="25" />
+              </svg>
+            </div>
+          )}
+        </div>
+      )}
       <div className="pt-2">
         <p className="font-semibold text-[var(--color-gray-900)]">{member.name}</p>
         <p className="text-sm text-[var(--color-gray-600)]">{member.title}</p>
@@ -118,7 +128,7 @@ function StaffCard({ member }: { member: StaffMember }) {
 export default function TeamPage() {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -126,17 +136,17 @@ export default function TeamPage() {
             { label: "Our Team" },
           ]}
         />
-      </div>
-      <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-        <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
-          Our Team
-        </h1>
-      </header>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="space-y-12">
+
+        <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+          <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+            Our Team
+          </h1>
+        </header>
+
+        <div className="mt-8 space-y-12">
           {departments.map((dept) => (
             <div key={dept.name}>
-              <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
+              <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
                 <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
                   {dept.name}
                 </h2>

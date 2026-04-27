@@ -4,9 +4,11 @@ import { useState } from "react";
 import Image, { StaticImageData } from "next/image";
 
 interface Slide {
-  img: string| StaticImageData;
+  img: string | StaticImageData;
   title: string;
   text: string;
+  /** Screen-reader description of the image. Falls back to title if omitted. */
+  alt?: string;
 }
 
 export default function ModelPhotoCarousel({ slides, title }: { slides: Slide[], title: string }) {
@@ -24,9 +26,8 @@ export default function ModelPhotoCarousel({ slides, title }: { slides: Slide[],
       <div className="relative aspect-[16/9] w-full bg-gray-800 overflow-hidden">
         <Image
           src={slides[index].img}
-          alt={slides[index].title}
-          
-          fill 
+          alt={slides[index].alt ?? slides[index].title}
+          fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           priority={index === 0}

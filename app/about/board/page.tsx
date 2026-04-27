@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   description: "Meet the Board of Directors of the Utah Independent Living Center.",
 };
 
+/**
+ * Board member headshots are hidden until real photos arrive (placeholder
+ * graphics look worse than no photo at all). Each member entry already carries
+ * an `img` path so flipping this to true is enough to re-enable.
+ */
+const SHOW_HEADSHOTS = false;
+
 export default function BoardPage() {
   const boardMembers = [
     { id: 1, name: "Nedra Carrol", role: "Role Title", bio: "Bio", img: "/images/headshot-placeholder.png" },
@@ -32,7 +39,7 @@ export default function BoardPage() {
 
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -40,14 +47,14 @@ export default function BoardPage() {
             { label: "Board of Directors" },
           ]}
         />
-      </div>
-      <section>
-        <header className="w-full max-w-[65%] h-auto border-b-[5px] border-[var(--color-primary-dark)] pb-2">
-          <h1 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-4xl md:text-5xl font-black text-[var(--color-gray-900)] inline-block">
+
+        <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+          <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
             Board of Directors
           </h1>
         </header>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
+
+        <div className="mt-8">
           <div className="overflow-hidden shadow-xl mb-12">
             <Image
               src="/images/board-of-directors.png"
@@ -65,28 +72,28 @@ export default function BoardPage() {
             We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565">801-466-5565</a>.
           </p>
         </div>
-      </section>
 
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8  ">
-        <header className="max-w-[65%] border-b-[3px] border-secondary-light pb-2 mb-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
-            Board Members
-          </h2>
-        </header>
+        <section className="mt-12">
+          <header className="border-b-[3px] border-[var(--color-secondary-light)] pb-2 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-gray-900)]">
+              Board Members
+            </h2>
+          </header>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
           {boardMembers.map((member) => (
-            <div key={member.id} className="flex flex-col items-center">
-              <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)]">
-                <Image
-                  src={member.img}
-                  alt={member.name}
-                  width={250}
-                  height={250}
-                  className="object-cover"
-                />
-              </div>
+            <div key={member.id} className="flex flex-col items-center text-center">
+              {SHOW_HEADSHOTS && (
+                <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)] w-[250px]">
+                  <Image
+                    src={member.img}
+                    alt={member.name}
+                    width={250}
+                    height={250}
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
                 {member.name}
               </h3>
@@ -99,7 +106,8 @@ export default function BoardPage() {
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

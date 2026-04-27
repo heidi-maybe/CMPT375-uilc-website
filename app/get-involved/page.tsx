@@ -37,13 +37,13 @@ export default function GetInvolvedPage() {
       <h1 className="sr-only">Get Involved</h1>
 
       {/* ── Hero image ─────────────────────────────────────────────── */}
-      <div className="mt-6 rounded-[15px] overflow-hidden">
+      <div className="mt-6 relative w-full aspect-[3/2] sm:aspect-[2/1] rounded-[15px] overflow-hidden">
         <Image
           src="/images/UILC_walking_in_staged07.jpg"
           alt="Utah Independent Living Center members walking into the building."
-          width={1486}
-          height={660}
-          className="w-full h-auto object-cover"
+          fill
+          className="object-cover object-bottom"
+          sizes="100vw"
           priority
         />
       </div>

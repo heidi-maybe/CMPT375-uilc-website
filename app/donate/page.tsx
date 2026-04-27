@@ -11,7 +11,7 @@ const DONATE_URL =
 
 export default function DonatePage() {
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -19,19 +19,17 @@ export default function DonatePage() {
         ]}
       />
 
-      <section className="mt-6">
-        <h1 className="text-3xl sm:text-4xl font-bold text-[var(--color-primary)]">
+      <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
+        <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
           Donate
         </h1>
+      </header>
 
-        <div className="mt-3 h-1 w-24 bg-[var(--color-primary)]" />
-
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-700">
-          Your support helps the Utah Independent Living Center empower people
-          with disabilities to live independently, access resources, and stay
-          connected to their community.
-        </p>
-      </section>
+      <p className="mt-6 max-w-3xl text-lg text-[var(--color-gray-700)] leading-relaxed">
+        Your support helps the Utah Independent Living Center empower people
+        with disabilities to live independently, access resources, and stay
+        connected to their community.
+      </p>
 
       <section className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_0.9fr]">
         <div className="border border-gray-200 bg-white p-8 shadow-sm">
