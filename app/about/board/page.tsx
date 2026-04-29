@@ -54,14 +54,14 @@ export default function BoardPage() {
           </h1>
         </header>
 
-        <div className="mt-8">
+        <div className="mt-8 w-full" >
           <div className="overflow-hidden shadow-xl mb-12">
             <Image
               src="/images/board-of-directors.png"
               alt="UILC Board of Directors"
               width={1215}
               height={500}
-              className="object-cover"
+              className="object-cover w-full h-auto"
             />
           </div>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
