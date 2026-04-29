@@ -69,7 +69,7 @@ export default function BoardPage() {
             Membership must be at least 51% people with disabilities.
           </p>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
-            We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565">801-466-5565</a>.
+            We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565" className="underline">801-466-5565</a>.
           </p>
         </div>
 
