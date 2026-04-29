@@ -2,6 +2,7 @@
 import Alert from '@/components/shared/Alert';
 import Breadcrumb from '@/components/shared/Breadcrumb';
 import { EquipmentList } from '@/components/help/EquipmentList';
+import { ScrollToTopButton } from '@/components/help/ScrollToTopButton';
 import { getAvailableEquipment } from '@/lib/airtable';
 import type { Metadata } from 'next';
 
@@ -22,7 +23,7 @@ export default async function EquipmentLoansPage() {
   const equipment = await getAvailableEquipment();
 
   return (
-    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
+    <div id="top" className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -55,6 +56,8 @@ export default async function EquipmentLoansPage() {
           <EquipmentList equipment={equipment} />
         )}
       </div>
+
+      <ScrollToTopButton />
     </div>
   );
 }
