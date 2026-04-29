@@ -80,32 +80,27 @@ export default function BoardPage() {
             </h2>
           </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
-          {boardMembers.map((member) => (
-            <div key={member.id} className="flex flex-col items-center text-center">
-              {SHOW_HEADSHOTS && (
-                <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)] w-[250px]">
-                  <Image
-                    src={member.img}
-                    alt={member.name}
-                    width={250}
-                    height={250}
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                {member.name}
-              </h3>
-              <p className="text-[var(--color-gray-800)] font-medium italic">
-                {member.role}
-              </p>
-              <p className="text-[var(--color-gray-800)] font-medium italic">
-                {member.bio}
-              </p>
-            </div>
-          ))}
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
+            {boardMembers.map((member) => (
+              <div key={member.id} className="flex flex-col items-center text-center">
+                {SHOW_HEADSHOTS && (
+                  <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)] w-[250px]">
+                    <Image
+                      src={member.img}
+                      alt={member.name}
+                      width={250}
+                      height={250}
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                  {member.name}
+                </h3>
+
+              </div>
+            ))}
+          </div>
         </section>
       </div>
     </>
