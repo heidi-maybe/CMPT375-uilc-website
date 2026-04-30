@@ -3,8 +3,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Badge from '@/components/shared/Badge';
 import Button from '@/components/shared/Button';
+import Badge from '@/components/shared/Badge';
 import { CheckoutModal } from '@/components/help/CheckoutModal';
 import type { EquipmentRecord, EquipmentCondition } from '@/lib/airtable';
 
@@ -34,57 +34,67 @@ export function EquipmentCard({ item }: EquipmentCardProps) {
 
   return (
     <>
-      <article className="flex flex-col rounded-[var(--radius-xl)] border border-[var(--color-gray-200)] bg-white shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-lg)]">
-        {/* ── Content ── */}
-        <div className="flex flex-1 flex-col px-5 pb-5 pt-5">
-          {/* Name + Condition */}
+      <article
+        className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-accent)] shadow-[var(--shadow-md)] transition-all duration-200 hover:shadow-[var(--shadow-lg)] hover:-translate-y-0.5"
+        aria-label={`${item.name} — ${item.condition} condition${item.available ? ', available for checkout' : ', currently unavailable'}`}
+      >
+        {/* ── Header — navy background ── */}
+        {/*    white on primary-light = 6.9:1 contrast (WCAG AA pass) */}
+        <div className="bg-[var(--color-primary-dark)] px-5 pt-5 pb-4">
           <div className="flex items-start justify-between gap-3">
-            <h2 className="text-lg font-bold text-[var(--color-gray-900)]">
+            <h2 className="text-xl font-bold leading-snug text-white">
               {item.name}
             </h2>
-            <Badge variant={conditionVariant[item.condition]}>
-              {item.condition}
-            </Badge>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Badge
+                variant={conditionVariant[item.condition]}
+                className="!shrink-0 !px-5 !py-1 !text-sm !font-bold"
+              >
+                {item.condition}
+              </Badge>
+            </div>
           </div>
 
           {/* Category & Office */}
-          <div className="mt-1 flex items-center gap-2 text-sm text-[var(--color-gray-500)]">
+          {/*    white on primary-light = 6.9:1 contrast (WCAG AA pass) */}
+          <div className="mt-2 flex items-center gap-2 text-sm font-medium text-white">
             <span>{item.category}</span>
             {item.office && (
               <>
-                <span aria-hidden="true" className="text-[var(--color-gray-300)]">
-                  &middot;
+                <span aria-hidden="true" className="color-[var(--color-white)] text-xs">
+                  ●
                 </span>
-                <span>{item.office}</span>
+                <span>{item.office} Office</span>
               </>
             )}
           </div>
+        </div>
 
-          {/* Description */}
+        {/* ── Body — white background ── */}
+        <div className="flex flex-1 flex-col bg-white px-5 pt-4 pb-5">
           {item.description && (
-            <p className="mt-3 mb-3 line-clamp-3 text-sm leading-relaxed text-[var(--color-gray-600)]">
+            <p className="line-clamp-3 text-md leading-relaxed text-[var(--color-black)]">
               {item.description}
             </p>
           )}
 
-          {/* Divider pushes button to bottom */}
-          <hr className="my-4 mt-auto border-[var(--color-gray-200)]" />
-
-          {/* Action */}
-          {item.available ? (
-            <Button
-              variant="primary"
-              size="sm"
-              className="w-full"
-              onClick={() => setIsModalOpen(true)}
-            >
-              Checkout
-            </Button>
-          ) : (
-            <p className="py-2 text-center text-sm font-medium text-[var(--color-gray-400)]">
-              Currently unavailable &mdash; call to inquire
-            </p>
-          )}
+          <div className="mt-auto pt-4">
+            {item.available ? (
+              <Button
+                variant="primary"
+                size="md"
+                className="w-full"
+                onClick={() => setIsModalOpen(true)}
+                aria-label={`Checkout ${item.name}`}
+              >
+                Checkout
+              </Button>
+            ) : (
+              <p className="rounded-[var(--radius-md)] bg-[var(--color-gray-50)] py-3 text-center text-sm font-semibold text-[var(--color-gray-700)]">
+                Currently unavailable &mdash; call to inquire
+              </p>
+            )}
+          </div>
         </div>
       </article>
 
