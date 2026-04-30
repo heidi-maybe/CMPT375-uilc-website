@@ -55,7 +55,7 @@ export function EquipmentList({ equipment }: EquipmentListProps) {
         <div className="flex w-full flex-col gap-1 sm:w-64">
           <label
             htmlFor="search-filter"
-            className="text-sm font-medium text-[var(--color-gray-700)]"
+            className="text-sm font-medium text-[var(--color-gray-700)] pl-1"
           >
             Search
           </label>
@@ -73,7 +73,7 @@ export function EquipmentList({ equipment }: EquipmentListProps) {
         <div className="flex flex-col gap-1">
           <label
             htmlFor="category-filter"
-            className="text-sm font-medium text-[var(--color-gray-700)]"
+            className="text-sm font-medium text-[var(--color-gray-700)] pl-1"
           >
             Category
           </label>
@@ -94,7 +94,7 @@ export function EquipmentList({ equipment }: EquipmentListProps) {
         <div className="flex flex-col gap-1">
           <label
             htmlFor="office-filter"
-            className="text-sm font-medium text-[var(--color-gray-700)]"
+            className="text-sm font-medium text-[var(--color-gray-700)] pl-1"
           >
             Office
           </label>
