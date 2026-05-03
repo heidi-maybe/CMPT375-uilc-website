@@ -54,14 +54,14 @@ export default function BoardPage() {
           </h1>
         </header>
 
-        <div className="mt-8">
+        <div className="mt-8 w-full" >
           <div className="overflow-hidden shadow-xl mb-12">
             <Image
               src="/images/board-of-directors.png"
               alt="UILC Board of Directors"
               width={1215}
               height={500}
-              className="object-cover"
+              className="object-cover w-full h-auto"
             />
           </div>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
@@ -69,7 +69,7 @@ export default function BoardPage() {
             Membership must be at least 51% people with disabilities.
           </p>
           <p className="text-[var(--color-gray-900)] leading-relaxed">
-            We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565">801-466-5565</a>.
+            We meet the 2nd Thursday of every month, at 4:00 PM in the UILC meeting Room.  If you or someone you know is interested in joining the UILC board, contact Justin at <a href="tel:801-466-5565" className="underline">801-466-5565</a>.
           </p>
         </div>
 
@@ -80,32 +80,27 @@ export default function BoardPage() {
             </h2>
           </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
-          {boardMembers.map((member) => (
-            <div key={member.id} className="flex flex-col items-center text-center">
-              {SHOW_HEADSHOTS && (
-                <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)] w-[250px]">
-                  <Image
-                    src={member.img}
-                    alt={member.name}
-                    width={250}
-                    height={250}
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
-                {member.name}
-              </h3>
-              <p className="text-[var(--color-gray-800)] font-medium italic">
-                {member.role}
-              </p>
-              <p className="text-[var(--color-gray-800)] font-medium italic">
-                {member.bio}
-              </p>
-            </div>
-          ))}
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
+            {boardMembers.map((member) => (
+              <div key={member.id} className="flex flex-col items-center text-center">
+                {SHOW_HEADSHOTS && (
+                  <div className="aspect-square overflow-hidden rounded-lg bg-[var(--color-gray-100)] mb-4 shadow-sm border border-[var(--color-gray-200)] w-[250px]">
+                    <Image
+                      src={member.img}
+                      alt={member.name}
+                      width={250}
+                      height={250}
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <h3 className="text-xl font-bold text-[var(--color-gray-900)]">
+                  {member.name}
+                </h3>
+
+              </div>
+            ))}
+          </div>
         </section>
       </div>
     </>
