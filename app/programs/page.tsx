@@ -1,7 +1,10 @@
+"use client";
+
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import Infocard from "@/components/shared/Infocard";
 import type { StaticImageData } from "next/image";
-import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 import advocacyIcon from "@/images/advocacy.svg";
 import techIcon from "@/images/assitive-technology.svg";
@@ -13,18 +16,20 @@ import youthIcon from "@/images/youth-programs.svg";
 import peerIcon from "@/images/peer-support.svg";
 import referralsIcon from "@/images/information-and-referrals.svg";
 
-export const metadata: Metadata = {
-  title: "Programs & Services",
-  description:
-    "Explore the free programs and services offered by the Utah Independent Living Center.",
-};
-
 type Service = {
   id: string;
   title: string;
   description: string;
   icon: StaticImageData;
 };
+
+const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
 const services: Service[] = [
   {
@@ -103,7 +108,7 @@ export default function ProgramsPage() {
       />
 
       <header className="mt-6 border-b-[5px] border-[var(--color-primary-dark)] pb-3">
-        <h1 className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
+        <h1 id="top" className="text-4xl md:text-5xl font-black text-[var(--color-gray-900)]">
           Programs & Services
         </h1>
       </header>
@@ -144,6 +149,26 @@ export default function ProgramsPage() {
             </Infocard>
           </div>
         ))}
+
+        <div className="col-span-full flex items-center justify-center min-h-[10vh]">
+          <div className="text-center">
+            <Image
+              src="/images/up-arrow.png"
+              alt="Up arrow in a circle."
+              width={28}
+              height={28}
+              className="mx-auto mb-1"
+            />
+
+            <Link
+              href="#top"
+              onClick={(e) => scrollToSection(e, "top")}
+              className="text-[var(--color-primary)] text-lg font-medium underline"
+            >
+              Scroll to top
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );
