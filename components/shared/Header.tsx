@@ -49,8 +49,7 @@ export default function Header() {
             {/* Right zone — Donate (search hidden until backlog item ships) */}
             <div className="flex items-center gap-3 flex-1 min-w-0 justify-end">
               <a
-                href="https://uilc.networkforgood.com/projects/264990-utah-independent-living-center"
-                target="_blank"
+                href="/donate"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-bold text-white bg-[var(--color-secondary)] rounded-[var(--radius-md)] shadow-md hover:bg-[var(--color-secondary-dark)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] focus-visible:ring-offset-2 whitespace-nowrap"
               >
