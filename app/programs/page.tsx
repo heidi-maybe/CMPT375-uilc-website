@@ -118,6 +118,8 @@ export default function ProgramsPage() {
         <LinkButton
           href="/calendar"
           variant="primary"
+          size="lg"
+          className="mr-50"
         >
           View upcoming classes
         </LinkButton>
