@@ -49,8 +49,8 @@ export default function MissionPage() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
-            Main Office (SLC)
+          <LinkButton href="/donate" variant="secondary" size="lg" className="w-full">
+            Donate
           </LinkButton>
           <LinkButton href="/about/team" variant="primary" size="lg" className="w-full">
             Staff Members
@@ -58,8 +58,8 @@ export default function MissionPage() {
           <LinkButton href="/about/board" variant="primary" size="lg" className="w-full">
             Board of Directors
           </LinkButton>
-          <LinkButton href="/donate" variant="primary" size="lg" className="w-full">
-            Donate
+          <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
+            Main Office (SLC)
           </LinkButton>
           <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
             Tooele Office
