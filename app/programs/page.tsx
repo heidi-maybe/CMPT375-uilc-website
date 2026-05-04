@@ -12,6 +12,7 @@ import transitionIcon from "@/images/nursing-home-transition.svg";
 import youthIcon from "@/images/youth-programs.svg";
 import peerIcon from "@/images/peer-support.svg";
 import referralsIcon from "@/images/information-and-referrals.svg";
+import LinkButton from "@/components/shared/LinkButton";
 
 export const metadata: Metadata = {
   title: "Programs & Services",
@@ -108,10 +109,21 @@ export default function ProgramsPage() {
         </h1>
       </header>
 
-      <p className="mt-6 max-w-3xl text-lg text-[var(--color-gray-700)] leading-relaxed">
-        Every UILC service is free. Browse our full list of programs below — or
-        jump straight to the one you&rsquo;re looking for.
-      </p>
+      <div className="mt-6 lg:flex items-start justify-between gap-8">
+        <p className="max-w-3xl text-lg text-[var(--color-gray-700)] leading-relaxed">
+          Every UILC service is free. Browse our full list of programs below — or
+          jump straight to the one you&rsquo;re looking for.
+        </p>
+
+        <LinkButton
+          href="/calendar"
+          variant="primary"
+          size="lg"
+          className="mr-0 md:mr-20 lg:mr-50 text-center mt-10 lg:mt-0 mb-2 lg:mb-0"
+        >
+          View upcoming classes
+        </LinkButton>
+      </div>
 
       {/* Pill index — replaces the old sticky sidebar */}
       <nav
