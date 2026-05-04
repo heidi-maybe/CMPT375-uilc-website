@@ -32,7 +32,7 @@ export default function DonatePage() {
       </p>
 
       <section className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_0.9fr]">
-        <div className="border border-gray-200 bg-white p-8 shadow-sm">
+        <div className="border rounded-2xl border-gray-200 bg-white p-8 shadow-sm">
           <h2 className="text-2xl font-semibold text-gray-900">
             Make a secure donation
           </h2>
@@ -48,14 +48,14 @@ export default function DonatePage() {
               href={DONATE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-[var(--color-primary)] px-6 py-3 text-base font-semibold text-white transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2"
+              className="inline-flex items-center justify-center bg-[var(--color-primary)] px-6 py-3 text-base font-semibold text-white transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2 rounded-2xl"
             >
               Donate Now
             </a>
           </div>
         </div>
 
-        <aside className=" bg-gray-50 border border-gray-200 p-8">
+        <aside className=" rounded-2xl bg-gray-50 border border-gray-200 p-8">
           <h2 className="text-xl font-semibold text-gray-900">
             Why give?
           </h2>
