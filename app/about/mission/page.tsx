@@ -39,7 +39,7 @@ export default function MissionPage() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px] mt-8">
-        <div className="relative w-full h-56 md:h-72 rounded-xl overflow-hidden">
+        <div className="relative w-full h-auto md:h-72 rounded-xl overflow-hidden">
           <Image
             src="/images/uilc-utah-banner.jpg"
             alt="UILC staff and community members"
