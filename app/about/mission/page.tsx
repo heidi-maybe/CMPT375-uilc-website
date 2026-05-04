@@ -39,7 +39,7 @@ export default function MissionPage() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px] mt-8">
-        <div className="relative w-full h-56 md:h-72 rounded-xl overflow-hidden">
+        <div className="relative w-full h-auto md:h-72 rounded-xl overflow-hidden">
           <Image
             src="/images/uilc-utah-banner.jpg"
             alt="UILC staff and community members"
@@ -49,8 +49,8 @@ export default function MissionPage() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
-            Main Office (SLC)
+          <LinkButton href="/donate" variant="secondary" size="lg" className="w-full">
+            Donate
           </LinkButton>
           <LinkButton href="/about/team" variant="primary" size="lg" className="w-full">
             Staff Members
@@ -58,8 +58,8 @@ export default function MissionPage() {
           <LinkButton href="/about/board" variant="primary" size="lg" className="w-full">
             Board of Directors
           </LinkButton>
-          <LinkButton href="/donate" variant="primary" size="lg" className="w-full">
-            Donate
+          <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
+            Main Office (SLC)
           </LinkButton>
           <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
             Tooele Office
@@ -152,7 +152,7 @@ export default function MissionPage() {
             OUR VISION
           </h2>
         </header>
-        <div className="rounded-2xl bg-[var(--color-gray-400)]/10 border border-[var(--color-gray-400)]/20 p-6 md:p-8">
+        <div className="rounded-2xl bg-white border border-[var(--color-gray-400)]/20 p-6 md:p-8">
           <p className="leading-relaxed">
             A Utah where every person with a disability has the resources,
             support, and opportunity to live fully and independently — on their

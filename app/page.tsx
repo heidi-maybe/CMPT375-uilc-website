@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import Button from "@/components/shared/Button";
 import Section from "@/components/shared/Section";
 import Infocard from "@/components/shared/Infocard";
+import LinkButton from "@/components/shared/LinkButton";
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -32,12 +32,12 @@ export default function HomePage() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
             <div className="max-w-5xl">
-              <p role="note" className="text-center text-white text-3xl md:text-4xl font-extrabold">
+              <p role="note" className="text-center text-white text-2xl md:text-3xl font-extrabold">
                 DISABILITY LED + PEER DRIVEN
                 <br/>
                 DRIVEN SINCE 1982
               </p>
-              <h1 id="top" className="text-center justify-start text-white text-6xl md:text-8xl font-black my-10">
+              <h1 id="top" className="text-center justify-start text-white text-5xl md:text-7xl font-black my-10">
                 Live Without Limits!
               </h1>
               <p className="justify-start text-center text-white text-2xl font-medium mx-22">
@@ -45,16 +45,12 @@ export default function HomePage() {
                 to help you live independently on your own terms
               </p>
               <div className="flex gap-20 md:gap-50 lg:gap-80 flex-wrap flex items-center justify-center mt-20">
-                <Link href="/programs">
-                  <Button variant="rounded" size="lg">
-                    Explore Our Services
-                  </Button>
-                </Link>
-                <Link href="/contact">
-                  <Button variant="rounded" size="lg">
-                    Talk To A Peer Specialist
-                  </Button>
-                </Link>
+                <LinkButton href="/programs" variant="rounded" size="lg">
+                  Explore Our Services
+                </LinkButton>
+                <LinkButton href="/contact" variant="rounded" size="lg">
+                  Talk To A Peer Specialist
+                </LinkButton>
               </div>
             </div>
         </div>
@@ -82,11 +78,11 @@ export default function HomePage() {
               nationwide network of 400+ Centers for Independent Living since 1981 —
               one of six serving Utah.
             </p>
-            <Link href="/about/mission">
-              <Button variant="rounded" size="md">
+            <div>
+              <LinkButton href="/about/mission" variant="rounded" size="lg">
                 Learn More About Us
-              </Button>
-            </Link>
+              </LinkButton>
+            </div>
           </div>
         </div>
       </section>
@@ -102,12 +98,19 @@ export default function HomePage() {
               Resources built around you and the community
             </h2>
           </header>
-          <div className="ml-15">
-            <p className="text-black text-xl font-medium mb-10">
-              Whatever you need, we&apos;ll help you find the path forward — because when people have the right support,
-              there&apos;s no limit to what&apos;s possible.
-            </p>
+          <div className="ml-15 mb-10">
+            <div className="md:max-w-[65%]">
+              <p className="text-black text-xl font-medium mb-10">
+                Whatever you need, we&apos;ll help you find the path forward — because when people have the right support,
+                there&apos;s no limit to what&apos;s possible.
+              </p>
+            </div>
           </div>
+          <div className="ml-15 mb-10">
+              <LinkButton href="/calendar" variant="rounded" size="lg">
+                View Upcoming Classes
+              </LinkButton>
+            </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Infocard
               title="Services & Programs"
@@ -156,11 +159,9 @@ export default function HomePage() {
             Need to rent equipment?
           </p>
           <div className="flex justify-center items-center mb-10 max-w[50%]">
-          <Link href="/equipment-loans">
-            <Button variant="rounded" size="lg" className="w-full">
+            <LinkButton href="/equipment-loans" variant="rounded" size="lg" className="text-center">
               Go to Equipment Loans
-            </Button>
-          </Link>
+            </LinkButton>
           </div>
         </div>
       </section>
@@ -215,11 +216,9 @@ export default function HomePage() {
               </div>
             </div>
             <div className="mt-20 md:mt-10 flex justify-center">
-              <Link href="/about/mission">
-                <Button variant="light" size="lg">
-                  SUCCESS STORIES
-                </Button>
-              </Link>
+              <LinkButton href="/voices" variant="light" size="lg">
+                Success Stories
+              </LinkButton>
             </div>
           </div>
         </div>

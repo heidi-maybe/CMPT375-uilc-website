@@ -109,7 +109,7 @@ export default function ProgramsPage() {
         </h1>
       </header>
 
-      <div className="mt-6 flex items-start justify-between gap-8">
+      <div className="mt-6 lg:flex items-start justify-between gap-8">
         <p className="max-w-3xl text-lg text-[var(--color-gray-700)] leading-relaxed">
           Every UILC service is free. Browse our full list of programs below — or
           jump straight to the one you&rsquo;re looking for.
@@ -118,6 +118,8 @@ export default function ProgramsPage() {
         <LinkButton
           href="/calendar"
           variant="primary"
+          size="lg"
+          className="mr-0 md:mr-20 lg:mr-50 text-center mt-10 lg:mt-0 mb-2 lg:mb-0"
         >
           View upcoming classes
         </LinkButton>

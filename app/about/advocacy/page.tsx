@@ -37,12 +37,12 @@ export default function AdvocacyPage() {
 
         <div className="mt-8">
           <div className="gap-4 grid grid-cols-1 md:grid-cols-2">
-            <div className="min-w-[200] max-w-[500]">
+            <div className="min-w-[200] max-w-[700]">
               <Image
-              src="/images/sample-advocacy.png"
-              alt="Group of people, some in wheelchairs, holding up signs advocating for disability rights."
-              width={500}
-              height={500}
+              src="/images/DSC_0097.jpg"
+              alt="Pink blossom tree in front of a single floor building with brown and tan bricks."
+              width={700}
+              height={700}
               className="w-full h-auto"
               />
             </div>
