@@ -152,7 +152,7 @@ export default function MissionPage() {
             OUR VISION
           </h2>
         </header>
-        <div className="rounded-2xl bg-[var(--color-gray-400)]/10 border border-[var(--color-gray-400)]/20 p-6 md:p-8">
+        <div className="rounded-2xl bg-white border border-[var(--color-gray-400)]/20 p-6 md:p-8">
           <p className="leading-relaxed">
             A Utah where every person with a disability has the resources,
             support, and opportunity to live fully and independently — on their
