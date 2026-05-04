@@ -146,7 +146,7 @@ export default function ProgramsPage() {
           <div
             key={service.id}
             id={service.id}
-            className="scroll-mt-28"
+            className="scroll-mt-28 transition-all duration-500 rounded-xl target:ring-4 target:ring-[var(--color-primary)] target:ring-offset-4 target:bg-[var(--color-primary-light)]"
           >
             <Infocard
               title={service.title}
