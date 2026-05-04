@@ -38,7 +38,7 @@ export default function MissionPage() {
         </h1>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_220px] mt-8">
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px] mt-8">
         <div className="relative w-full h-56 md:h-72 rounded-xl overflow-hidden">
           <Image
             src="/images/uilc-utah-banner.jpg"
@@ -49,19 +49,19 @@ export default function MissionPage() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <LinkButton href="/contact" variant="primary" size="md" className="w-full">
+          <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
             Main Office (SLC)
           </LinkButton>
-          <LinkButton href="/about/team" variant="primary" size="md" className="w-full">
+          <LinkButton href="/about/team" variant="primary" size="lg" className="w-full">
             Staff Members
           </LinkButton>
-          <LinkButton href="/about/board" variant="primary" size="md" className="w-full">
+          <LinkButton href="/about/board" variant="primary" size="lg" className="w-full">
             Board of Directors
           </LinkButton>
-          <LinkButton href="/donate" variant="primary" size="md" className="w-full">
+          <LinkButton href="/donate" variant="primary" size="lg" className="w-full">
             Donate
           </LinkButton>
-          <LinkButton href="/contact" variant="primary" size="md" className="w-full">
+          <LinkButton href="/contact" variant="primary" size="lg" className="w-full">
             Tooele Office
           </LinkButton>
         </div>
@@ -152,8 +152,8 @@ export default function MissionPage() {
             OUR VISION
           </h2>
         </header>
-        <div className="rounded-2xl bg-[var(--color-primary-dark)] px-8 py-8 md:py-10">
-          <p className="text-white leading-relaxed">
+        <div className="rounded-2xl bg-[var(--color-gray-400)]/10 border border-[var(--color-gray-400)]/20 p-6 md:p-8">
+          <p className="leading-relaxed">
             A Utah where every person with a disability has the resources,
             support, and opportunity to live fully and independently — on their
             own terms.
@@ -172,28 +172,28 @@ export default function MissionPage() {
             Guided by the independent living philosophy.
           </h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-xl bg-[var(--color-primary-dark)]/8 border border-[var(--color-primary-dark)]/15 p-5 flex items-center">
-              <p className="text-[var(--color-gray-900)] leading-relaxed text-sm">
+            <div className="rounded-xl bg-white border border-[var(--color-primary-dark)]/15 p-5 flex items-center">
+              <p className="text-[var(--color-gray-900)] leading-relaxed">
                 The independent living movement was built by disabled people, for
                 disabled people. These core values shape everything we do.
               </p>
             </div>
 
             <Card>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
+              <p className="font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
                 Self-determination
               </p>
-              <p className="leading-relaxed text-sm">
+              <p className="leading-relaxed">
                 You are the expert on your own life. We support your goals — not ours.
                 Every service, every interaction, and every decision at UILC starts with that.
               </p>
             </Card>
 
             <Card>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
+              <p className="font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
                 Disability-led
               </p>
-              <p className="leading-relaxed text-sm">
+              <p className="leading-relaxed">
                 At least 51% of our staff and board are people with disabilities. This
                 isn&apos;t just a federal requirement — it&apos;s who we are. Lived experience
                 isn&apos;t a bonus here, it&apos;s the foundation.
@@ -201,30 +201,30 @@ export default function MissionPage() {
             </Card>
 
             <Card>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
+              <p className="font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
                 Inclusion
               </p>
-              <p className="leading-relaxed text-sm">
+              <p className="leading-relaxed">
                 We believe every person belongs fully in their community — not in an
                 institution, not on the margins, but right in the middle of everyday life.
               </p>
             </Card>
 
             <Card>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
+              <p className="font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
                 Peer support
               </p>
-              <p className="leading-relaxed text-sm">
+              <p className="leading-relaxed">
                 Some of the most powerful guidance comes from someone who has been there.
                 Peer support is at the heart of everything we do.
               </p>
             </Card>
 
             <Card>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
+              <p className="font-bold uppercase tracking-widest text-[var(--color-primary)] mb-2">
                 Systems change
               </p>
-              <p className="leading-relaxed text-sm">
+              <p className="leading-relaxed">
                 We don&apos;t just help individuals navigate barriers — we work to tear those
                 barriers down. Through advocacy, public policy, and grassroots organizing,
                 we fight for a world that works for everyone.
