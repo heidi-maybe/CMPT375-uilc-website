@@ -37,7 +37,7 @@ export default function GetInvolvedPage() {
       <h1 className="sr-only">Get Involved</h1>
 
       {/* ── Hero image ─────────────────────────────────────────────── */}
-      <div className="mt-6 relative w-full aspect-[3/2] sm:aspect-[2/1] rounded-[15px] overflow-hidden">
+      <div className="mt-6 mx-auto max-w-4xl relative w-full aspect-[3/2] sm:aspect-[9/4] rounded-[15px] overflow-hidden">
         <Image
           src="/images/UILC_walking_in_staged07.jpg"
           alt="Utah Independent Living Center members walking into the building."
@@ -96,9 +96,14 @@ export default function GetInvolvedPage() {
         id="volunteer-events"
         className="scroll-mt-24 mt-20 pt-16 border-t border-[var(--color-gray-200)]"
       >
-        <h2 className="text-3xl font-bold text-[var(--color-gray-900)] mb-2">
-          Volunteer Roles
-        </h2>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-2">
+          <h2 className="text-3xl font-bold text-[var(--color-gray-900)]">
+            Volunteer Roles
+          </h2>
+          <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
+            RSVP/Sign up
+          </LinkButton>
+        </div>
         <div className="w-full h-[3px] bg-[var(--color-secondary)] mb-8" />
 
         {[
@@ -121,21 +126,14 @@ export default function GetInvolvedPage() {
         ].map((role) => (
           <div
             key={role.title}
-            className="border-t border-[var(--color-gray-300)] py-6 md:py-8 md:flex md:items-center md:justify-between md:gap-8"
+            className="border-t border-[var(--color-gray-300)] py-6 md:py-8"
           >
-            <div className="md:flex-1">
-              <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
-                {role.title}
-              </h3>
-              <p className="text-[var(--color-gray-600)] leading-relaxed">
-                {role.body}
-              </p>
-            </div>
-            <div className="mt-4 md:mt-0 md:shrink-0">
-              <LinkButton href="mailto:hjuarez@uilc.org" variant="primary">
-                RSVP/Sign up
-              </LinkButton>
-            </div>
+            <h3 className="text-2xl font-bold text-[var(--color-gray-900)] mb-2">
+              {role.title}
+            </h3>
+            <p className="text-[var(--color-gray-600)] leading-relaxed">
+              {role.body}
+            </p>
           </div>
         ))}
       </section>
