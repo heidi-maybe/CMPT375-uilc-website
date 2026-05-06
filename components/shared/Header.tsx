@@ -31,19 +31,29 @@ export default function Header() {
             </div>
 
             {/* Center — Logo */}
-            <Link href="/" className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/"
+              aria-label="Utah Independent Living Center — Home"
+              className="flex items-center shrink-0"
+            >
+              {/* Horizontal lockup on sm+ — full wordmark + Utah graphic */}
               <Image
-                src="/images/current-logo.png"
-                alt="UILC Logo"
-                width={52}
-                height={52}
-                className="rounded-sm"
+                src="/images/uilc-logo-horizontal.svg"
+                alt="Utah Independent Living Center"
+                width={432}
+                height={152}
                 priority
+                className="hidden sm:block h-12 md:h-14 w-auto"
               />
-              <div className="hidden sm:block">
-                <div className="text-3xl font-bold text-[var(--color-primary)] leading-tight">UILC</div>
-                <div className="text-xs text-[var(--color-gray-600)]">Utah Independent Living Center</div>
-              </div>
+              {/* Compact mark on mobile — just the Utah graphic */}
+              <Image
+                src="/images/uilc-logo-mark.svg"
+                alt="Utah Independent Living Center"
+                width={288}
+                height={368}
+                priority
+                className="sm:hidden h-12 w-auto"
+              />
             </Link>
 
             {/* Right zone — Donate (search hidden until backlog item ships) */}
